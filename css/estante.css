@@ -74,13 +74,3 @@
  #demoBooks .shelf-line{scroll-behavior:auto}
 }
 
-/* Inclinação sutil de alguns volumes; o livro selecionado se endireita ao abrir. */
-#demoBooks .b3d-scene{
-  transform:rotateZ(var(--lean,0deg));
-  transform-origin:50% 100%;
-  transition:transform .78s cubic-bezier(.2,.7,.2,1);
-}
-#demoBooks .b3d-slot.is-active .b3d-scene{transform:rotateZ(0deg)}
-@media(prefers-reduced-motion:reduce){
-  #demoBooks .b3d-scene{transition-duration:.01ms!important}
-}

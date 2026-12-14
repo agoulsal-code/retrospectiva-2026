@@ -9,15 +9,15 @@ body{max-width:none;margin:0;padding:0;background:#fff;color:#252525}
 }
 .hero-heading{position:relative;z-index:1;padding:0 14px}
 .hero-title{
-  display:flex;align-items:baseline;justify-content:center;gap:.22em;flex-wrap:nowrap;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.04em;
   white-space:nowrap;margin:0;color:#141414;line-height:1;
 }
 .hero-title-main{
-  font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,4.6vw,66px);
+  font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,5.52vw,79px);
   font-weight:400;letter-spacing:-.055em;
 }
 .hero-title-year{
-  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(60px,6.6vw,94px);
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(72px,7.92vw,113px);
   font-weight:750;letter-spacing:-.075em;line-height:.9;
 }
 .hero-shelf{position:relative;z-index:2;width:100%;margin-top:clamp(-34px,-2.3vw,-20px)}
@@ -41,9 +41,9 @@ body>section{max-width:1000px;margin:0 auto;padding:35px 22px 40px}
 body>.footer{max-width:1000px;margin:0 auto;padding:25px 22px}
 @media(max-width:700px){
   .hero-header{padding-top:36px;padding-bottom:24px}
-  .hero-title{gap:.18em}
-  .hero-title-main{font-size:clamp(27px,7.7vw,36px);letter-spacing:-.055em}
-  .hero-title-year{font-size:clamp(44px,12vw,56px);letter-spacing:-.075em}
+  .hero-title{gap:.04em}
+  .hero-title-main{font-size:clamp(32px,9.24vw,43px);letter-spacing:-.055em}
+  .hero-title-year{font-size:clamp(53px,14.4vw,67px);letter-spacing:-.075em}
   .hero-shelf{margin-top:-22px}
   .hero-shelf-viewport{padding-left:8px;padding-right:8px}
   #demoBooks.book-row.motion-row{

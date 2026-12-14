@@ -313,7 +313,6 @@ function getBookThickness(pages){
   return 34;
 }
 const items=[]; let active=null;
-const leanPattern=[-2.2,0,1.4,0,-3,0,2.2,0,-1.5,0,2.8,0,-1.8,0,1.2,0,-2.4,0,1.8,0,-1.3,0,2.5,0,-2,0,1.6,0,-2.6,0,1.3,0,-1.7];
 const baseThicknessTotal=data.reduce((sum,book)=>sum+getBookThickness(book.pages),0);
 function getDisplayThicknessScale(){
   if(window.matchMedia('(max-width:700px)').matches)return 1.5;
@@ -337,7 +336,7 @@ data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,pages},i)=>{
   const open=Math.ceil(w*Math.cos(a)+t*Math.sin(a))+6;
   const slot=document.createElement('button');
   slot.type='button'; slot.className='b3d-slot';
-  slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink};--lean:${leanPattern[i]||0}deg`;
+  slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink}`;
   if(coverUrl) slot.style.setProperty('--cover-img',`url("${coverUrl}")`);
   if(spineUrl) slot.style.setProperty('--spine-img',`url("${spineUrl}")`);
   slot.setAttribute('aria-label','Selecionar '+title); slot.setAttribute('aria-pressed','false');
