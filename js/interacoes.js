@@ -354,6 +354,23 @@ function getBookThickness(pages){
   if(pages<=520)return 29;
   return 34;
 }
+const spineFitConfig={
+  "Eu que Nunca Conheci os Homens":{font:16,family:'Georgia,"Times New Roman",serif',weight:400,italic:true,letterSpacing:-.035,uppercase:false},
+  "Guia Prático do Eneagrama":{font:12,family:'"Arial Narrow",Impact,Arial,sans-serif',weight:900,italic:false,letterSpacing:-.045,uppercase:true},
+  "Sociedade do Cansaço":{font:14,family:'"Arial Narrow",Impact,Arial,sans-serif',weight:900,italic:false,letterSpacing:-.055,uppercase:true}
+};
+function fitSpineTitle(element,title,height,config){
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  const displayTitle=config.uppercase?title.toLocaleUpperCase('pt-BR'):title;
+  const italic=config.italic?'italic ':'';
+  ctx.font=`${italic}${config.weight} ${config.font}px ${config.family}`;
+  const measured=ctx.measureText(displayTitle).width+
+    Math.max(0,displayTitle.length-1)*config.font*config.letterSpacing;
+  const available=height*.74;
+  const fitted=Math.min(config.font,config.font*(available/Math.max(1,measured))*.97);
+  element.style.setProperty('--spine-fit-size',Math.max(7.5,fitted).toFixed(2)+'px');
+}
 const items=[]; let active=null;
 const spineStyles=["editorial","bold","serif","band","minimal","graphic","serif","bold","editorial","band","graphic","minimal","serif","bold","editorial","graphic","serif","bold","band","editorial","minimal","bold","graphic","serif","editorial","band","bold","serif","minimal","graphic","editorial","bold","serif"];
 const baseThicknessTotal=data.reduce((sum,book)=>sum+getBookThickness(book.pages),0);
@@ -380,6 +397,7 @@ data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,
   const slot=document.createElement('button');
   slot.type='button'; slot.className='b3d-slot';
   const spineStyle=spineStyles[i]||'editorial';
+  const spineFit=spineFitConfig[title]||null;
   slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink};--spine-accent:${spineAccent||ink}`;
   if(spineUrl) slot.style.setProperty('--spine-img',`url("${spineUrl}")`);
   slot.setAttribute('aria-label','Selecionar '+title); slot.setAttribute('aria-pressed','false');
@@ -388,10 +406,11 @@ data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,
     <span class="b3d-face b3d-bottom"></span>
     <span class="b3d-face b3d-fore"></span>
     <span class="b3d-face b3d-top"></span>
-    <span class="b3d-face b3d-spine spine-style-${spineStyle}${spineUrl?' has-image':''}"><span class="spine-title">${escapeHTML(title)}</span><span class="spine-rule"></span><span class="spine-mark" aria-hidden="true"></span></span>
+    <span class="b3d-face b3d-spine spine-style-${spineStyle}${spineFit?' spine-fit':''}${spineUrl?' has-image':''}"><span class="spine-title">${escapeHTML(title)}</span><span class="spine-rule"></span><span class="spine-mark" aria-hidden="true"></span></span>
     <span class="b3d-face b3d-cover${coverUrl?' has-image':''}">${coverUrl?`<img class="b3d-cover-image" src="${escapeHTML(coverUrl)}" alt="" aria-hidden="true" draggable="false">`:''}<strong>${escapeHTML(title)}</strong><small class="b3d-author">${escapeHTML(author)}</small></span>
   </span></span>`;
   row.appendChild(slot);
+  if(spineFit)fitSpineTitle(slot.querySelector('.spine-title'),title,h,spineFit);
   const item={slot,book:slot.querySelector('.b3d-book'),title,baseThickness,width:w};
   items.push(item); slot.onclick=()=>select(item);
 });
