@@ -431,11 +431,22 @@ data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,
   </span></span>`;
   slot.querySelector('.spine-title').style.setProperty('--spine-fit-size',spineFit.size.toFixed(2)+'px');
   row.appendChild(slot);
-  const item={slot,book:slot.querySelector('.b3d-book'),title,baseThickness,width:w};
+  const item={slot,book:slot.querySelector('.b3d-book'),spine:slot.querySelector('.b3d-spine'),spineTitle:slot.querySelector('.spine-title'),title,height:h,baseThickness,width:w};
   items.push(item); slot.onclick=()=>select(item);
 });
 applyDisplayThicknessScale();
-window.addEventListener('resize',applyDisplayThicknessScale,{passive:true});
+function updateSpineTypography(){
+  const scale=getDisplayThicknessScale();
+  items.forEach(item=>{
+    const fit=fitSpineTypography(item.title,item.height,item.baseThickness*scale);
+    item.spine.classList.remove('spine-short','spine-medium','spine-long');
+    item.spine.classList.add('spine-'+fit.kind);
+    item.spineTitle.innerHTML=fit.lines.map(line=>'<span>'+escapeHTML(line)+'</span>').join('');
+    item.spineTitle.style.setProperty('--spine-fit-size',fit.size.toFixed(2)+'px');
+  });
+}
+document.fonts.ready.then(updateSpineTypography);
+window.addEventListener('resize',()=>{applyDisplayThicknessScale();updateSpineTypography()},{passive:true});
 function clearScrub(){items.forEach(i=>{i.slot.classList.remove('is-scrubbing');i.book.style.removeProperty('--ry');i.book.style.removeProperty('--rx')})}
 function select(item){
   clearScrub();
