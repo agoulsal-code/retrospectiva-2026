@@ -248,8 +248,8 @@
   {
     "title": "Storytelling com Dados",
     "author": "Cole Nussbaumer Knaflic",
-    "color": "#F5F6F4",
-    "ink": "#14558A",
+    "color": "#14558A",
+    "ink": "#FFFFFF",
     "cover": "imagens/capa-02.webp",
     "spine": null,
     "spineAccent": "#A8C8E8",
