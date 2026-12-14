@@ -69,6 +69,14 @@ p,li,small,.note,.eyebrow,.lead{font-family:var(--font-calm)}
 .book b{font-family:var(--font-editorial);font-weight:600;font-size:1.08em}
 blockquote,blockquote p{font-family:var(--font-editorial);font-style:italic;font-weight:400}
 .post-it,.postit{font-family:var(--font-expressive);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em;transform:rotate(-2deg)}
-.hero-title-main{font-family:var(--font-calm);font-weight:700}
+.hero-title-main{font-family:var(--font-editorial);font-weight:600}
 .hero-title-year{font-family:var(--font-expressive);font-weight:800;font-stretch:125%;letter-spacing:-.03em}
 .hero-header .lead{font-family:var(--font-calm);font-size:16px;line-height:1.55}
+
+/* Ajuste fino da abertura: Fraunces no título e 2026 mais presente atrás da estante */
+.hero-title-year{font-size:clamp(120px,13.2vw,190px)}
+.hero-shelf{margin-top:clamp(-40px,-2.7vw,-24px)}
+@media(max-width:700px){
+  .hero-title-year{font-size:clamp(88px,23.8vw,112px)}
+  .hero-shelf{margin-top:-26px}
+}
