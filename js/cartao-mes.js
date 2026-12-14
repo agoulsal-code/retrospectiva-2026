@@ -95,14 +95,14 @@
   }
   function resumo(indice){
     const livros=livrosDoMes(indice),n=livros.length;
-    if(!n)return '<div class="cartao-mes__ficha"><p class="cartao-mes__aviso-num">0 livros</p>'+
+    if(!n)return '<p class="cartao-mes__aviso-num">0 livros</p>'+
       '<p class="cartao-mes__aviso-sub">em '+MESES[indice].nome.toLowerCase()+'</p>'+
-      '<p class="cartao-mes__resumo">Nenhuma leitura concluída registrada</p></div>';
+      '<p class="cartao-mes__resumo">Nenhuma leitura concluída registrada</p>';
     const media=livros.reduce((s,l)=>s+l.nota,0)/n;
-    return '<div class="cartao-mes__ficha"><p class="cartao-mes__aviso-num">'+n+' livro'+(n===1?"":"s")+'</p>'+
+    return '<p class="cartao-mes__aviso-num">'+n+' livro'+(n===1?"":"s")+'</p>'+
       '<p class="cartao-mes__aviso-sub">em '+MESES[indice].nome.toLowerCase()+'</p>'+
       '<p class="cartao-mes__resumo">Média '+num(media)+' ★</p>'+
-      '<p class="cartao-mes__aviso-dica"><span>Clique num livro para ver os detalhes</span><span class="cartao-mes__seta" aria-hidden="true"></span></p></div>';
+      '<p class="cartao-mes__aviso-dica"><span>Clique num livro para ver os detalhes</span><span class="cartao-mes__seta" aria-hidden="true"></span></p>';
   }
   function desenharCalendario(indice){
     nome.textContent=MESES[indice].nome;
