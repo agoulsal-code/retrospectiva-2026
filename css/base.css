@@ -171,3 +171,57 @@ body>section.year-stats-section{
   .year-stats-section .months{gap:2px}
   .year-stats-section .month span{font-size:8px;letter-spacing:0}
 }
+
+
+/* ===== Gráfico mensal clicável: vermelho vivo e marrom profundo ===== */
+.year-stats-section .months{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch;
+  gap:clamp(4px,.9vw,12px);height:190px;margin:0;padding:0;
+}
+.year-stats-section .month{
+  appearance:none;border:0;background:transparent;padding:0;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:8px;height:100%;min-width:0;color:#F2F2F0;font-size:12px;cursor:pointer;
+}
+.year-stats-section .month-plot{
+  position:relative;display:flex;align-items:flex-end;justify-content:center;
+  flex:1 1 auto;width:100%;min-height:0;
+}
+.year-stats-section .month-bar{
+  display:block;width:min(100%,52px);height:calc(var(--count,0)*22px);
+  background:#F04335;border-radius:1px 1px 0 0;
+  transition:height .35s cubic-bezier(.2,.7,.2,1),filter .2s ease;
+}
+.year-stats-section .month-count{
+  position:absolute;bottom:calc(var(--count,0)*22px - 18px);
+  color:#2B130C;font-family:var(--font-expressive);font-size:clamp(12px,1.45vw,17px);
+  font-style:normal;font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:1;
+  pointer-events:none;
+}
+.year-stats-section .month.is-zero .month-count{bottom:0}
+.year-stats-section .month-name{
+  color:#D5D5D0;font-family:var(--font-calm);font-size:11px;
+  font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  transition:color .2s ease;
+}
+.year-stats-section .month[aria-pressed="true"] .month-name{color:#F2F2F0}
+.year-stats-section .month[aria-pressed="true"] .month-name::after{
+  content:"";display:block;width:100%;height:2px;margin-top:5px;background:#F04335;
+}
+.year-stats-section .month:hover .month-bar{filter:brightness(1.12)}
+.year-stats-section .month:focus-visible{outline:2px solid #F2F2F0;outline-offset:3px;border-radius:3px}
+.year-stats-section .month.is-zero .month-bar{height:0;background:transparent}
+.month-detail-stage{min-height:0;margin-top:30px}
+@media(max-width:700px){
+  .year-stats-section .months{height:178px;gap:3px}
+  .year-stats-section .month{gap:7px}
+  .year-stats-section .month-bar{height:calc(var(--count,0)*19px)}
+  .year-stats-section .month-count{bottom:calc(var(--count,0)*19px - 16px);font-size:clamp(11px,3.4vw,14px)}
+  .year-stats-section .month.is-zero .month-count{bottom:0}
+  .year-stats-section .month-name{font-size:9px;letter-spacing:.035em}
+  .month-detail-stage{margin-top:26px}
+}
+@media(max-width:360px){
+  .year-stats-section .months{gap:2px}
+  .year-stats-section .month-name{font-size:8px;letter-spacing:0}
+}
