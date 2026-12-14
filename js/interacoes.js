@@ -313,16 +313,31 @@ function getBookThickness(pages){
   return 34;
 }
 const items=[]; let active=null;
+const leanPattern=[-2.2,0,1.4,0,-3,0,2.2,0,-1.5,0,2.8,0,-1.8,0,1.2,0,-2.4,0,1.8,0,-1.3,0,2.5,0,-2,0,1.6,0,-2.6,0,1.3,0,-1.7];
+const baseThicknessTotal=data.reduce((sum,book)=>sum+getBookThickness(book.pages),0);
+function getDisplayThicknessScale(){
+  if(window.matchMedia('(max-width:700px)').matches)return 1.5;
+  return Math.min(2.2,(window.innerWidth*.82)/baseThicknessTotal);
+}
+function applyDisplayThicknessScale(){
+  const scale=getDisplayThicknessScale();
+  items.forEach(item=>{
+    const t=Math.max(1,Math.round(item.baseThickness*scale));
+    item.slot.style.setProperty('--t',t+'px');
+    item.slot.style.setProperty('--open',(item.width+6)+'px');
+  });
+}
 
 data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,pages},i)=>{
-  // Espessuras visuais: ajustáveis individualmente sem alterar o prisma 3D.
-  // Espessura visual derivada da paginação de referência, em faixas suaves.
-  const t=getBookThickness(pages), h=195+(i*37%110), w=Math.round(h*.66);   // espessura, altura, largura da capa
+  // A proporção entre livros continua baseada nas páginas; a escala de exibição
+  // amplia o conjunto para ocupar melhor a largura disponível na tela.
+  const baseThickness=getBookThickness(pages), h=195+(i*37%110), w=Math.round(h*.66);
+  const t=Math.round(baseThickness*getDisplayThicknessScale());
   const a=OPEN_RY*Math.PI/180;
-  const open=Math.ceil(w*Math.cos(a)+t*Math.sin(a))+6;          // largura projetada do livro aberto
+  const open=Math.ceil(w*Math.cos(a)+t*Math.sin(a))+6;
   const slot=document.createElement('button');
   slot.type='button'; slot.className='b3d-slot';
-  slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink}`;
+  slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink};--lean:${leanPattern[i]||0}deg`;
   if(coverUrl) slot.style.setProperty('--cover-img',`url("${coverUrl}")`);
   if(spineUrl) slot.style.setProperty('--spine-img',`url("${spineUrl}")`);
   slot.setAttribute('aria-label','Selecionar '+title); slot.setAttribute('aria-pressed','false');
@@ -335,9 +350,11 @@ data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,pages},i)=>{
     <span class="b3d-face b3d-cover${coverUrl?' has-image':''}"><small>LEITURAS / 2026</small><strong>${escapeHTML(title)}</strong><small>CAPA · DEMONSTRAÇÃO</small></span>
   </span></span>`;
   row.appendChild(slot);
-  const item={slot,book:slot.querySelector('.b3d-book'),title};
+  const item={slot,book:slot.querySelector('.b3d-book'),title,baseThickness,width:w};
   items.push(item); slot.onclick=()=>select(item);
 });
+applyDisplayThicknessScale();
+window.addEventListener('resize',applyDisplayThicknessScale,{passive:true});
 function clearScrub(){items.forEach(i=>{i.slot.classList.remove('is-scrubbing');i.book.style.removeProperty('--ry');i.book.style.removeProperty('--rx')})}
 function select(item){
   clearScrub();

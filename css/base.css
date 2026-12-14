@@ -4,36 +4,56 @@ body{font-family:Arial,sans-serif;color:#252525;background:#fff;max-width:1000px
 /* ===== Abertura editorial: Minhas Leituras 2026 ===== */
 body{max-width:none;margin:0;padding:0;background:#fff;color:#252525}
 .hero-header{
-  position:relative;max-width:none;margin:0;padding:clamp(42px,5.5vw,78px) 0 36px;
-  background:#f1f0e9;color:#141414;text-align:center;isolation:isolate;
+  position:relative;max-width:none;margin:0;padding:clamp(48px,5vw,70px) 0 34px;
+  background:#f1f0e9;color:#141414;text-align:center;isolation:isolate;overflow:hidden;
 }
-.hero-heading{position:relative;z-index:1;padding:0 18px}
-.hero-kicker{margin:0 0 8px;color:#141414;font:700 clamp(16px,1.8vw,24px)/1.1 Arial,sans-serif;letter-spacing:.12em}
-.hero-year{position:relative;z-index:1;margin:0;color:#141414;font:900 clamp(130px,27vw,380px)/.78 Arial,sans-serif;letter-spacing:-.095em}
-.hero-shelf{position:relative;z-index:2;width:100%;margin-top:clamp(-76px,-5.5vw,-28px)}
+.hero-heading{position:relative;z-index:1;padding:0 14px}
+.hero-title{
+  display:flex;align-items:baseline;justify-content:center;gap:.22em;flex-wrap:nowrap;
+  white-space:nowrap;margin:0;color:#141414;line-height:1;
+}
+.hero-title-main{
+  font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,4.6vw,66px);
+  font-weight:400;letter-spacing:-.055em;
+}
+.hero-title-year{
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(60px,6.6vw,94px);
+  font-weight:750;letter-spacing:-.075em;line-height:.9;
+}
+.hero-shelf{position:relative;z-index:2;width:100%;margin-top:clamp(-34px,-2.3vw,-20px)}
 .hero-shelf-viewport{
-  width:100%;overflow-x:auto;overflow-y:hidden;box-sizing:border-box;padding:0 18px 4px;
+  width:100%;overflow-x:auto;overflow-y:hidden;box-sizing:border-box;padding:0 clamp(10px,2vw,28px) 4px;
   scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
 }
 .hero-shelf-viewport::-webkit-scrollbar{display:none}
 #demoBooks.book-row.motion-row{
-  width:max-content;min-width:100%;height:clamp(210px,24vw,290px);min-height:0;
-  padding:0 10px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;
-  gap:2px;overflow:visible;--k:.85;
+  width:100%;min-width:100%;height:clamp(300px,27vw,340px);min-height:0;
+  padding:0 clamp(8px,1.5vw,22px);box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;
+  gap:3px;overflow:visible;--k:1;
 }
-#demoBooks .b3d-slot{flex:0 0 calc(var(--t) * var(--k));}
-.hero-header .lead{max-width:680px;margin:22px auto 0;padding:0 22px;color:#34322e;font-size:clamp(15px,1.35vw,18px);line-height:1.55}
+#demoBooks .b3d-slot{flex:0 0 calc(var(--t) * var(--k));flex-shrink:0}
+#demoBooks .b3d-slot.is-active{
+  flex-basis:calc(var(--open) * var(--k));margin:0 calc(14px * var(--k));
+  flex-shrink:0;z-index:10;
+}
+.hero-header .lead{max-width:680px;margin:20px auto 0;padding:0 22px;color:#34322e;font-size:clamp(15px,1.35vw,18px);line-height:1.55}
 body>section{max-width:1000px;margin:0 auto;padding:35px 22px 40px}
 body>.footer{max-width:1000px;margin:0 auto;padding:25px 22px}
 @media(max-width:700px){
-  .hero-header{padding-top:44px;padding-bottom:28px}
-  .hero-kicker{font-size:16px;margin-bottom:7px}
-  .hero-year{font-size:clamp(130px,31vw,210px);letter-spacing:-.09em}
-  .hero-shelf{margin-top:-30px}
-  .hero-shelf-viewport{padding-left:12px;padding-right:12px}
+  .hero-header{padding-top:36px;padding-bottom:24px}
+  .hero-title{gap:.18em}
+  .hero-title-main{font-size:clamp(27px,7.7vw,36px);letter-spacing:-.055em}
+  .hero-title-year{font-size:clamp(44px,12vw,56px);letter-spacing:-.075em}
+  .hero-shelf{margin-top:-22px}
+  .hero-shelf-viewport{padding-left:8px;padding-right:8px}
   #demoBooks.book-row.motion-row{
-    width:max-content;min-width:100%;height:220px;justify-content:flex-start;
-    padding:0 6px;--k:.72;
+    width:max-content;min-width:100%;height:248px;justify-content:flex-start;
+    padding:0 8px;--k:.78;
+  }
+  #demoBooks .b3d-slot{flex:0 0 calc(var(--t) * var(--k))}
+  #demoBooks .b3d-slot.is-active{
+    flex-basis:calc(var(--open) * var(--k));margin:0 calc(12px * var(--k));
   }
   .hero-header .lead{margin-top:16px}
 }
+
