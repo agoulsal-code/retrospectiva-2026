@@ -146,3 +146,27 @@
   font-size:calc(var(--spine-fit-size,12px) * var(--k));
 }
 .b3d-spine.spine-fit .spine-rule,.b3d-spine.spine-fit .spine-mark{display:none}
+
+.demo-nav,.demo-wrap,.demo-stage,.demo-sub,.demo-controls,.demo-foot,.envelope-note{font-family:var(--font-calm)}
+.demo-stage h2{font-family:var(--font-editorial);font-weight:600}
+.b3d-cover{font-family:var(--font-editorial)}
+.b3d-cover strong{font-family:var(--font-editorial);font-weight:600}
+.b3d-cover .b3d-author{font-family:var(--font-calm);font-weight:500}
+.b3d-spine{writing-mode:horizontal-tb;text-orientation:mixed}
+.b3d-spine .spine-title{
+ position:absolute;left:50%;top:50%;width:calc(var(--h)*var(--k)*.88);height:calc(var(--t)*var(--k)*.86);
+ max-width:none;max-height:none;margin:0;padding:0;transform:translate(-50%,-50%) rotate(-90deg);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+ overflow:visible;text-overflow:clip;white-space:normal;text-align:center;line-height:1.02;letter-spacing:0
+}
+.b3d-spine .spine-title span{display:block;max-width:100%;white-space:nowrap}
+.b3d-spine.spine-short .spine-title{font-family:var(--font-expressive);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em;font-size:calc(var(--spine-fit-size,18px)*var(--k))}
+.b3d-spine.spine-medium .spine-title{font-family:var(--font-editorial);font-weight:600;text-transform:none;letter-spacing:-.015em;font-size:calc(var(--spine-fit-size,15px)*var(--k))}
+.b3d-spine.spine-long .spine-title{font-family:var(--font-calm);font-weight:500;text-transform:uppercase;letter-spacing:-.035em;font-size:calc(var(--spine-fit-size,11px)*var(--k))}
+.b3d-spine .spine-rule,.b3d-spine .spine-mark{display:none!important}
+.b3d-spine.has-image .spine-title{display:flex!important}
+.book-selection{display:flex;align-items:baseline;justify-content:flex-end;gap:10px;min-height:25px;margin:2px clamp(12px,2vw,28px) 0;color:#24221e;text-align:right}
+.book-selection[hidden]{display:none}
+.book-selection-label{flex:0 0 auto;font:500 10px/1.2 var(--font-calm);letter-spacing:.13em;text-transform:uppercase;opacity:.62}
+.book-selection strong{font:600 15px/1.25 var(--font-editorial)}
+@media(max-width:700px){.book-selection{justify-content:center;flex-wrap:wrap;gap:4px 8px;margin:8px 12px 0;text-align:center}.book-selection strong{font-size:14px}}

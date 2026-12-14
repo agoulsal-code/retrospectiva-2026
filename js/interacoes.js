@@ -354,25 +354,46 @@ function getBookThickness(pages){
   if(pages<=520)return 29;
   return 34;
 }
-const spineFitConfig={
-  "Eu que Nunca Conheci os Homens":{font:16,family:'Georgia,"Times New Roman",serif',weight:400,italic:true,letterSpacing:-.035,uppercase:false},
-  "Guia Prático do Eneagrama":{font:12,family:'"Arial Narrow",Impact,Arial,sans-serif',weight:900,italic:false,letterSpacing:-.045,uppercase:true},
-  "Sociedade do Cansaço":{font:14,family:'"Arial Narrow",Impact,Arial,sans-serif',weight:900,italic:false,letterSpacing:-.055,uppercase:true}
-};
-function fitSpineTitle(element,title,height,config){
-  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-  if(!ctx)return;
-  const displayTitle=config.uppercase?title.toLocaleUpperCase('pt-BR'):title;
-  const italic=config.italic?'italic ':'';
-  ctx.font=`${italic}${config.weight} ${config.font}px ${config.family}`;
-  const measured=ctx.measureText(displayTitle).width+
-    Math.max(0,displayTitle.length-1)*config.font*config.letterSpacing;
-  const available=height*.88;
-  const fitted=Math.min(config.font,config.font*(available/Math.max(1,measured))*.97);
-  element.style.setProperty('--spine-fit-size',Math.max(7.5,fitted).toFixed(2)+'px');
+
+function editorialSpineTitle(title){
+ return title.replace(/^(A|O|As|Os|Um|Uma|Uns|Umas)\s+/i,"").trim();
+}
+function measureTextWidth(ctx,text,family,size,weight){
+ ctx.font=weight+" "+size+"px \""+family+"\"";
+ const width=ctx.measureText(text).width;
+ return family==="Archivo"?width*1.08:width;
+}
+function balancedTwoLines(ctx,text,family,size,weight){
+ const words=text.split(/\s+/);if(words.length<4)return null;
+ let best=null;
+ for(let cut=1;cut<words.length;cut++){
+  const a=words.slice(0,cut).join(" "),b=words.slice(cut).join(" ");
+  const wa=measureTextWidth(ctx,a,family,size,weight),wb=measureTextWidth(ctx,b,family,size,weight);
+  const score=Math.max(wa,wb)+Math.abs(wa-wb)*.12;
+  if(!best||score<best.score)best={lines:[a,b],score,maxWidth:Math.max(wa,wb)};
+ }
+ return best;
+}
+function fitSpineTypography(title,height,thickness){
+ const ctx=document.createElement("canvas").getContext("2d");
+ const label=editorialSpineTitle(title),length=label.length;
+ const kind=length<=12?"short":length<=25?"medium":"long";
+ const cfg={short:{family:"Archivo",weight:800,base:18,min:10.5},medium:{family:"Fraunces",weight:600,base:15,min:9.5},long:{family:"Space Grotesk",weight:500,base:12,min:8}}[kind];
+ const availableLength=height*.88,availableAcross=thickness*.86;
+ const oneWidth=measureTextWidth(ctx,label,cfg.family,cfg.base,cfg.weight);
+ const oneSize=Math.min(cfg.base,cfg.base*availableLength/Math.max(1,oneWidth),availableAcross/1.08);
+ let lines=[label],size=oneSize;
+ if(kind==="long"&&thickness>=27){
+  const two=balancedTwoLines(ctx,label,cfg.family,cfg.base,cfg.weight);
+  if(two){
+   const twoSize=Math.min(cfg.base,cfg.base*availableLength/Math.max(1,two.maxWidth),availableAcross/2.16);
+   if(twoSize>oneSize+.4&&twoSize>=cfg.min){lines=two.lines;size=twoSize}
+  }
+ }
+ size=Math.max(cfg.min,size);
+ return {kind,label,lines,size};
 }
 const items=[]; let active=null;
-const spineStyles=["editorial","bold","serif","band","minimal","graphic","serif","bold","editorial","band","graphic","minimal","serif","bold","editorial","graphic","serif","bold","band","editorial","minimal","bold","graphic","serif","editorial","band","bold","serif","minimal","graphic","editorial","bold","serif"];
 const baseThicknessTotal=data.reduce((sum,book)=>sum+getBookThickness(book.pages),0);
 function getDisplayThicknessScale(){
   if(window.matchMedia('(max-width:700px)').matches)return 1.5;
@@ -396,8 +417,7 @@ data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,
   const open=Math.ceil(w*Math.cos(a)+t*Math.sin(a))+6;
   const slot=document.createElement('button');
   slot.type='button'; slot.className='b3d-slot';
-  const spineStyle=spineStyles[i]||'editorial';
-  const spineFit=spineFitConfig[title]||null;
+  const spineFit=fitSpineTypography(title,h,t);
   slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink};--spine-accent:${spineAccent||ink}`;
   if(spineUrl) slot.style.setProperty('--spine-img',`url("${spineUrl}")`);
   slot.setAttribute('aria-label','Selecionar '+title); slot.setAttribute('aria-pressed','false');
@@ -406,11 +426,11 @@ data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,
     <span class="b3d-face b3d-bottom"></span>
     <span class="b3d-face b3d-fore"></span>
     <span class="b3d-face b3d-top"></span>
-    <span class="b3d-face b3d-spine spine-style-${spineStyle}${spineFit?' spine-fit':''}${spineUrl?' has-image':''}"><span class="spine-title">${escapeHTML(title)}</span><span class="spine-rule"></span><span class="spine-mark" aria-hidden="true"></span></span>
+    <span class="b3d-face b3d-spine spine-${spineFit.kind}${spineUrl?' has-image':''}"><span class="spine-title">${spineFit.lines.map(line=>'<span>'+escapeHTML(line)+'</span>').join('')}</span></span>
     <span class="b3d-face b3d-cover${coverUrl?' has-image':''}">${coverUrl?`<img class="b3d-cover-image" src="${escapeHTML(coverUrl)}" alt="" aria-hidden="true" draggable="false">`:''}<strong>${escapeHTML(title)}</strong><small class="b3d-author">${escapeHTML(author)}</small></span>
   </span></span>`;
+  slot.querySelector('.spine-title').style.setProperty('--spine-fit-size',spineFit.size.toFixed(2)+'px');
   row.appendChild(slot);
-  if(spineFit)fitSpineTitle(slot.querySelector('.spine-title'),title,h,spineFit);
   const item={slot,book:slot.querySelector('.b3d-book'),title,baseThickness,width:w};
   items.push(item); slot.onclick=()=>select(item);
 });
@@ -422,6 +442,9 @@ function select(item){
   active=(active===item)?null:item;               // clicar no aberto fecha; clicar em outro troca
   items.forEach(i=>{const on=i===active;i.slot.classList.toggle('is-active',on);i.slot.setAttribute('aria-pressed',String(on))});
   
+  const selection=document.getElementById('bookSelection');
+  const selectedTitle=document.getElementById('selectedBookTitle');
+  if(selection&&selectedTitle){selection.hidden=!active;selectedTitle.textContent=active?active.title:''}
   if(active && window.matchMedia('(max-width:700px)').matches){
     active.slot.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
   }
