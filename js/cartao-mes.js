@@ -147,6 +147,13 @@
       camada.appendChild(b);
     });
   }
+  function limparSelecao(){
+    ativo=null;card.classList.remove("tem-ativo");
+    camada.querySelectorAll(".cartao-mes__livro").forEach(b=>{
+      b.classList.remove("is-ativo");b.setAttribute("aria-pressed","false");
+    });
+    trocarPainel(resumo(mesAtual));
+  }
   function escolherLivro(indice,livros){
     ativo=ativo===indice?null:indice;
     card.classList.toggle("tem-ativo",ativo!==null);
@@ -178,7 +185,7 @@
     else aplicar();
   }
   card.addEventListener("click",e=>{
-    if(ativo!==null&&!e.target.closest(".cartao-mes__livro")){ativo=null;card.classList.remove("tem-ativo");trocarPainel(resumo(mesAtual))}
+    if(ativo!==null&&!e.target.closest(".cartao-mes__livro"))limparSelecao();
   });
   chart.querySelectorAll(".month").forEach(btn=>{
     const indice=Number(btn.dataset.month),qtd=livrosDoMes(indice).length;
@@ -189,7 +196,7 @@
     btn.addEventListener("click",()=>selecionarMes(indice,true));
   });
   document.addEventListener("keydown",e=>{
-    if(e.key==="Escape"&&ativo!==null){ativo=null;card.classList.remove("tem-ativo");trocarPainel(resumo(mesAtual))}
+    if(e.key==="Escape"&&ativo!==null)limparSelecao();
   });
   selecionarMes(MES_INICIAL,false);
 })();
