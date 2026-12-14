@@ -1,0 +1,211 @@
+(function () {
+  // ============ DADOS: edite aqui ============
+  // rótulo, porcentagem (não precisa somar 100: o gráfico normaliza) e cor da fatia
+  // 33 livros lidos em 2026 (planilha leituras_2026). pct = nº de livros; o gráfico calcula o %
+  // imagem (opcional): link da foto que preenche a fatia, ex.: imagem: '/img/ficcao.jpg'.
+  // Se qualquer fatia tiver foto, todos os textos vão para fora do leque.
+  // foco: [x, y] (0 a 1) = ponto da foto a centralizar na fatia; zoom: aproxima a foto (ex.: 1.5)
+  const DADOS = [
+    { rotulo: 'Ficção literária',            pct: 9, cor: '#ff542e', imagem: 'imagens/generos/ficcao_literaria.webp', foco: [.35, .38], zoom: 1 }, // Dieta da Poesia, A Desumanização, Um Sopro de Vida, O Nariz, Capitães da Areia, As Intermitências da Morte, Diário do Subsolo, A Cabeça do Santo, Fausto (adaptação)
+    { rotulo: 'Comportamento e carreira',    pct: 5, cor: '#e0b8db', imagem: 'imagens/generos/comportamento_carreira.webp', foco: [.42, .72], zoom: 1.6 }, // O Animal Social, A Coragem de Envelhecer, Guia Prático do Eneagrama, Storytelling com Dados, A Arte da Guerra
+    { rotulo: 'Distopia e ficção científica', pct: 6, cor: '#f6a13e', imagem: 'imagens/generos/distopia.webp' }, // A Estrada, O Conto da Aia, Eu que Nunca Conheci os Homens, Vamos Comprar um Poeta, Duna, Blade Runner
+    { rotulo: 'Sociedade e história',        pct: 4, cor: '#f6eb65', imagem: 'imagens/generos/sociedade.webp', foco: [.6, .45], zoom: 1.4 }, // Sapiens, E Eu Não Sou uma Mulher?, Conversas sobre Política, Sociedade do Cansaço
+    { rotulo: 'Terror, mistério e fantasia', pct: 4, cor: '#ff8aab', imagem: 'imagens/generos/terror_misterio_fantasia.webp', foco: [.32, .44], zoom: 1.5 }, // Drácula, A Cor que Caiu do Espaço, E Não Sobrou Nenhum, A Lâmina Mais Cortante
+    { rotulo: 'Fé cristã',                   pct: 5, cor: '#b9e44d', imagem: 'imagens/generos/fe_crista.webp' }, // Em Guarda, O Deus Pródigo, A Arte e a Bíblia, Até que Nada Mais Importe, O Deus que Destrói Sonhos
+  ];
+  const COR_CAPA  = '#171719';
+  const COR_PAG   = '#ffffff';
+  const COR_LINHA = '#171719';
+  const COR_TEXTO = '#171719';
+  const DURACAO   = 1500;
+  const ATRASO_FOTO = 0;
+  const FADE_FOTO   = 450;
+  const MODO_AJUSTE = false;
+  const ESPESSURA_CAPA = 6;
+  const IRREGULAR = 1;
+  const SEMENTE   = 7;
+  // ==========================================
+  const raizes = document.querySelectorAll('.livro-leque');
+  const raiz = raizes[raizes.length - 1];
+  const btn = raiz.querySelector('.livro-leque__btn'), svg = raiz.querySelector('svg');
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; };
+  const CX = 450, CY = 488, R = 340, T = 104;
+  const PAG_PONTA = 6, PAG_MEIO = 7;
+  let sem = SEMENTE * 9301 + 49297;
+  const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+  const ANG_PONTA = 5, ANG_MEIO = 6;
+  const total = DADOS.reduce((s, d) => s + Math.max(0, d.pct), 0) || 1;
+  const livre = 180 - 2 * ANG_PONTA - (DADOS.length - 1) * ANG_MEIO;
+  const linhas = [], macos = [], fatias = [];
+  let ang = 180;
+  function maco(n, larg, capaIni, capaFim) {
+    const ini = linhas.length;
+    n = Math.max(3, n + Math.round((rnd() * 2 - 1) * IRREGULAR));
+    const pos = [0, 1], fase = .6 + rnd() * 1.2;
+    for (let j = 1; j < n - 1; j++) pos.push(Math.min(1, Math.max(0, (j + (rnd() - .5) * .8 * IRREGULAR) / (n - 1))));
+    pos.sort((a, b) => a - b);
+    pos.forEach((f, j) => {
+      const capa = (capaIni && j === 0) || (capaFim && j === n - 1);
+      const varia = capa ? 0 : ((Math.sin(f * Math.PI * fase + fase) * .018) + (rnd() - .5) * .012 - .01) * IRREGULAR;
+      linhas.push({ a: ang - larg * f, capa, varia });
+    });
+    ang -= larg;
+    macos.push([ini, linhas.length - 1]);
+  }
+  maco(PAG_PONTA + 1, ANG_PONTA, true, false);
+  DADOS.forEach((d, k) => {
+    const esq = linhas.length - 1;
+    ang -= livre * Math.max(0, d.pct) / total;
+    if (k < DADOS.length - 1) maco(PAG_MEIO, ANG_MEIO); else maco(PAG_PONTA + 1, ANG_PONTA, false, true);
+    fatias.push(Object.assign({}, d, { esq, dir: macos[macos.length - 1][0] }));
+  });
+  const N = linhas.length;
+  const rad = g => g * Math.PI / 180;
+  function geo(i, t) {
+    const L = linhas[i], off = (i / (N - 1) - .5) * T * (1 - t);
+    const a = 90 + (L.a - 90) * t, len = L.capa ? R + 12 : R * (1 + L.varia * t);
+    const bx = CX + off, by = CY;
+    return { bx, by, fx: bx + Math.cos(rad(a)) * len, fy: by - Math.sin(rad(a)) * len, a, len: L.capa ? R : len };
+  }
+  const ponta = (g, r) => [g.bx + Math.cos(rad(g.a)) * r, g.by - Math.sin(rad(g.a)) * r];
+  const papel = (G, a, b) => { let d = `M${G[a].bx},${G[a].by}`;
+    for (let i = a; i <= b; i++) { const [x, y] = G[i].len === undefined ? [G[i].fx, G[i].fy] : ponta(G[i], G[i].len); d += ` L${x},${y}`; }
+    return d + ` L${G[b].bx},${G[b].by} Z`; };
+  const cunha = (g1, g2, r) => { const [x1, y1] = ponta(g1, r), [x2, y2] = ponta(g2, r);
+    return `M${g1.bx},${g1.by} L${x1},${y1} A${r},${r} 0 0 1 ${x2},${y2} L${g2.bx},${g2.by} Z`; };
+  const g = el('g', { class: 'livro-leque__lift' });
+  const COM_FOTO = fatias.some(f => f.imagem);
+  const uid = 'll' + Math.random().toString(36).slice(2, 8);
+  const defs = el('defs', {});
+  const sFatias = fatias.map(f => el('path', { fill: f.cor }, g));
+  const sFotos = fatias.map((f, k) => {
+    if (!f.imagem) return null;
+    const clip = el('clipPath', { id: `${uid}-${k}` }, defs), forma = el('path', {}, clip);
+    const a1 = linhas[f.esq].a, a2 = linhas[f.dir].a, angs = [a1, a2].concat([90, 180, 0].filter(a => a < a1 && a > a2));
+    const xs = [CX].concat(angs.map(a => CX + Math.cos(rad(a)) * R)), ys = [CY].concat(angs.map(a => CY - Math.sin(rad(a)) * R));
+    const bx = Math.min(...xs), by = Math.min(...ys), bw = Math.max(...xs) - bx, bh = Math.max(...ys) - by;
+    const m = (a1 + a2) / 2, mx = CX + Math.cos(rad(m)) * R * .6, my = CY - Math.sin(rad(m)) * R * .6;
+    const img = el('image', { href: f.imagem, preserveAspectRatio: 'none', 'clip-path': `url(#${uid}-${k})`, opacity: 0 }, g);
+    img.style.transition = `opacity ${FADE_FOTO}ms ease`;
+    g.insertBefore(img, sFatias[k].nextSibling);
+    const foto = { img, forma, f, z: f.zoom || 1, fx: (f.foco || [.5, .5])[0], fy: (f.foco || [.5, .5])[1], iw: bw, ih: bh,
+      posiciona() {
+        this.z = Math.max(1, this.z);
+        const esc = Math.max(bw / this.iw, bh / this.ih) * this.z, w = this.iw * esc, h = this.ih * esc;
+        const x = Math.min(bx, Math.max(bx + bw - w, mx - this.fx * w)), y = Math.min(by, Math.max(by + bh - h, my - this.fy * h));
+        this.fx = (mx - x) / w; this.fy = (my - y) / h;
+        Object.entries({ x, y, width: w, height: h }).forEach(([k2, v]) => img.setAttribute(k2, v));
+        this.w = w; this.h = h;
+      } };
+    const pre = new Image();
+    pre.onload = () => { foto.iw = pre.naturalWidth; foto.ih = pre.naturalHeight; foto.posiciona(); };
+    pre.src = f.imagem; foto.posiciona();
+    return foto;
+  });
+  const sMacos  = macos.map(() => el('path', { fill: COR_PAG }, g));
+  const sLinhas = linhas.map(L => el('line', L.capa
+    ? { stroke: COR_CAPA, 'stroke-width': ESPESSURA_CAPA, 'stroke-linecap': 'butt' }
+    : { stroke: COR_LINHA, 'stroke-width': 1.2 }, g));
+  const sLombada = el('path', { fill: 'none', stroke: COR_CAPA, 'stroke-width': ESPESSURA_CAPA, 'stroke-linecap': 'round' }, g);
+  function quebra(t, rotulo, lim) {
+    t.querySelectorAll('.livro-leque__txt').forEach(n => n.remove());
+    rotulo.split(' ').reduce((acc, w) => { const u = acc[acc.length - 1];
+      if (u && (u + ' ' + w).length <= lim) acc[acc.length - 1] = u + ' ' + w; else acc.push(w); return acc; }, [])
+      .forEach((l, j) => { el('text', { class: 'livro-leque__txt', y: 16 + j * 15 }, t).textContent = l; });
+  }
+  const sRotulos = fatias.map(f => {
+    const t = el('g', { opacity: 0, 'text-anchor': 'middle', fill: COR_TEXTO }, g);
+    el('text', { class: 'livro-leque__pct', y: -2 }, t).textContent = (f.pct / total * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+    quebra(t, f.rotulo, 20);
+    return t;
+  });
+  const MARGEM = 2.5;
+  const posRotulos = fatias.map((f, k) => {
+    let caixa = sRotulos[k].getBBox();
+    const esqA = linhas[f.esq].a - MARGEM, dirA = linhas[f.dir].a + MARGEM;
+    const meio = (linhas[f.esq].a + linhas[f.dir].a) / 2, c = Math.cos(rad(meio)), sn = Math.sin(rad(meio));
+    const cabe = (px, py) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([sx, sy]) => {
+      const x = px + sx * caixa.width / 2 - CX, y = CY - (py + sy * caixa.height / 2);
+      const a = Math.atan2(y, x) * 180 / Math.PI;
+      return y > 0 && a > dirA && a < esqA && Math.hypot(x, y) < R - 14;
+    });
+    for (const lim of COM_FOTO ? [] : [20, 12, 9]) {
+      quebra(sRotulos[k], f.rotulo, lim); caixa = sRotulos[k].getBBox();
+      for (let r = R * .45; r <= R * .85; r += R * .02) {
+        const px = CX + c * r, py = CY - sn * r;
+        if (cabe(px, py)) return { anchor: 'middle', x: px - (caixa.x + caixa.width / 2), y: py - (caixa.y + caixa.height / 2) };
+      }
+    }
+    quebra(sRotulos[k], f.rotulo, 20); caixa = sRotulos[k].getBBox();
+    const r = R + 26, dy = -caixa.height / 2 * (1 + sn) - caixa.y;
+    return { anchor: Math.abs(c) < .3 ? 'middle' : c > 0 ? 'start' : 'end', x: CX + c * r, y: CY - sn * r + dy };
+  });
+  posRotulos.forEach((p, k) => {
+    sRotulos[k].setAttribute('text-anchor', p.anchor);
+    sRotulos[k].setAttribute('transform', `translate(${p.x},${p.y})`);
+  });
+  function desenha(t) {
+    const G = linhas.map((_, i) => geo(i, t));
+    G.forEach((p, i) => { const s = sLinhas[i]; s.setAttribute('x1', p.bx); s.setAttribute('y1', p.by); s.setAttribute('x2', p.fx); s.setAttribute('y2', p.fy); });
+    macos.forEach(([a, b], k) => sMacos[k].setAttribute('d', papel(G, a, b)));
+    fatias.forEach((f, k) => {
+      sFatias[k].setAttribute('d', cunha(G[f.esq], G[f.dir], R));
+      sFatias[k].setAttribute('opacity', Math.min(1, t * 1.6));
+      if (sFotos[k]) sFotos[k].forma.setAttribute('d', cunha(G[f.esq], G[f.dir], R));
+      sRotulos[k].setAttribute('opacity', Math.max(0, (t - .8) / .2));
+    });
+    const h = T / 2 * (1 - t) + 9 * t + 4, bulge = 22 * (1 - t) + 9 * t;
+    sLombada.setAttribute('d', `M${CX - h},${CY} C${CX - h},${CY + bulge * 1.3} ${CX + h},${CY + bulge * 1.3} ${CX + h},${CY}`);
+  }
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t = 0, alvo = 0, raf = 0, inicio = 0, de = 0;
+  function anima(now) {
+    if (!inicio) inicio = now;
+    const p = reduz ? 1 : Math.min(1, (now - inicio) / DURACAO);
+    t = de + (alvo - de) * ease(p);
+    desenha(t);
+    if (alvo && p >= .85 && !fotosPedidas) { fotosPedidas = true; timerFoto = setTimeout(() => mostraFotos(true), reduz ? 0 : ATRASO_FOTO); }
+    if (p < 1) raf = requestAnimationFrame(anima);
+  }
+  let timerFoto = 0, fotosPedidas = false;
+  function mostraFotos(on) {
+    clearTimeout(timerFoto);
+    sFotos.forEach(f => { if (!f) return;
+      f.img.style.transition = `opacity ${on ? FADE_FOTO : 150}ms ease`;
+      f.img.style.opacity = on ? 1 : 0; });
+  }
+  btn.addEventListener('click', () => {
+    alvo = alvo ? 0 : 1; de = t; inicio = 0;
+    mostraFotos(false); fotosPedidas = false;
+    btn.classList.toggle('is-open', !!alvo);
+    btn.setAttribute('aria-pressed', String(!!alvo));
+    btn.setAttribute('aria-label', alvo ? 'Fechar o livro' : 'Abrir o livro e ver o gráfico');
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(anima);
+  });
+  desenha(0);
+  if (MODO_AJUSTE && sFotos.some(Boolean)) {
+    const painel = document.createElement('pre');
+    painel.style.cssText = 'font:12px/1.5 monospace;background:#fff;border:1px dashed #999;padding:10px;margin:8px 0 0;white-space:pre-wrap;user-select:all';
+    raiz.appendChild(painel);
+    const fmt = v => +v.toFixed(2);
+    const mostra = () => { painel.textContent = 'Ajuste das fotos (copie para DADOS):\n' + sFotos.filter(Boolean)
+      .map(o => `${o.f.rotulo}: foco: [${fmt(o.fx)}, ${fmt(o.fy)}], zoom: ${fmt(o.z)}`).join('\n'); };
+    let arrastou = false;
+    sFotos.forEach(o => { if (!o) return;
+      o.img.style.cursor = 'move';
+      o.img.addEventListener('pointerdown', ev => {
+        ev.preventDefault(); arrastou = false;
+        const ctm = svg.getScreenCTM(), x0 = ev.clientX, y0 = ev.clientY, fx0 = o.fx, fy0 = o.fy;
+        const move = e => { arrastou = true;
+          o.fx = fx0 - (e.clientX - x0) / ctm.a / o.w; o.fy = fy0 - (e.clientY - y0) / ctm.d / o.h; o.posiciona(); mostra(); };
+        const solta = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', solta); };
+        addEventListener('pointermove', move); addEventListener('pointerup', solta);
+      });
+      o.img.addEventListener('wheel', ev => { ev.preventDefault(); o.z *= ev.deltaY < 0 ? 1.08 : 1 / 1.08; o.posiciona(); mostra(); }, { passive: false });
+    });
+    btn.addEventListener('click', ev => { if (arrastou) { ev.stopImmediatePropagation(); arrastou = false; } }, true);
+    setTimeout(mostra, 300);
+  }
+})();
