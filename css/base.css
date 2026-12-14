@@ -1,2 +1,39 @@
 body{font-family:Arial,sans-serif;color:#252525;background:#fff;max-width:1000px;margin:auto;padding:36px 22px;line-height:1.55}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(38px,7vw,76px);margin:12px 0}h2{font-size:31px;margin:0 0 12px}h3{font-size:20px;margin:20px 0 5px}section{border-top:2px solid #333;padding:35px 0 40px}small,.eyebrow,.note{color:#666} .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.1em}.lead{font-size:19px;max-width:680px}.wire{border:1px dashed #aaa;padding:12px 15px;margin:15px 0;background:#fafafa}.wire b{font-size:12px;text-transform:uppercase;color:#555} .stats{display:flex;flex-wrap:wrap;gap:24px}.stat{min-width:125px}.stat strong{font:40px Georgia;display:block}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.book{display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid #ddd;padding:12px 0}.book img{width:46px;height:66px;object-fit:cover}.cover{width:46px;height:66px;border:1px solid #ccc;flex-shrink:0;display:grid;place-items:center;color:#777;font-size:10px;text-align:center}.book div{flex:1}.book b{display:block}.book small{display:block} .bar{display:flex;align-items:center;gap:10px;margin:5px 0}.bar span{width:80px}.bar i{display:block;background:#999;height:12px}.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:120px}.month{display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;font-size:11px}.month i{display:block;background:#777;width:100%;max-width:32px}.month em{font-style:normal}.muted{color:#666} .footer{font-size:12px;color:#666;padding:25px 0}@media(max-width:550px){.months{gap:3px}.month{font-size:9px}.stats{gap:16px}.stat strong{font-size:30px}}
 
+
+/* ===== Abertura editorial: Minhas Leituras 2026 ===== */
+body{max-width:none;margin:0;padding:0;background:#fff;color:#252525}
+.hero-header{
+  position:relative;max-width:none;margin:0;padding:clamp(42px,5.5vw,78px) 0 36px;
+  background:#f1f0e9;color:#141414;text-align:center;isolation:isolate;
+}
+.hero-heading{position:relative;z-index:1;padding:0 18px}
+.hero-kicker{margin:0 0 8px;color:#141414;font:700 clamp(16px,1.8vw,24px)/1.1 Arial,sans-serif;letter-spacing:.12em}
+.hero-year{position:relative;z-index:1;margin:0;color:#141414;font:900 clamp(130px,27vw,380px)/.78 Arial,sans-serif;letter-spacing:-.095em}
+.hero-shelf{position:relative;z-index:2;width:100%;margin-top:clamp(-76px,-5.5vw,-28px)}
+.hero-shelf-viewport{
+  width:100%;overflow-x:auto;overflow-y:hidden;box-sizing:border-box;padding:0 18px 4px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+}
+.hero-shelf-viewport::-webkit-scrollbar{display:none}
+#demoBooks.book-row.motion-row{
+  width:max-content;min-width:100%;height:clamp(210px,24vw,290px);min-height:0;
+  padding:0 10px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;
+  gap:2px;overflow:visible;--k:.85;
+}
+#demoBooks .b3d-slot{flex:0 0 calc(var(--t) * var(--k));}
+.hero-header .lead{max-width:680px;margin:22px auto 0;padding:0 22px;color:#34322e;font-size:clamp(15px,1.35vw,18px);line-height:1.55}
+body>section{max-width:1000px;margin:0 auto;padding:35px 22px 40px}
+body>.footer{max-width:1000px;margin:0 auto;padding:25px 22px}
+@media(max-width:700px){
+  .hero-header{padding-top:44px;padding-bottom:28px}
+  .hero-kicker{font-size:16px;margin-bottom:7px}
+  .hero-year{font-size:clamp(130px,31vw,210px);letter-spacing:-.09em}
+  .hero-shelf{margin-top:-30px}
+  .hero-shelf-viewport{padding-left:12px;padding-right:12px}
+  #demoBooks.book-row.motion-row{
+    width:max-content;min-width:100%;height:220px;justify-content:flex-start;
+    padding:0 6px;--k:.72;
+  }
+  .hero-header .lead{margin-top:16px}
+}

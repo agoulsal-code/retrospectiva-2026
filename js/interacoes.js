@@ -300,7 +300,7 @@
 ];
 // ===== Estante 3D =====
 // data: [título, cor, cor do texto, (opcional) URL da foto da capa]
-const row=document.getElementById('demoBooks'), slider=document.getElementById('angleInspector'), out=document.getElementById('angleReadout');
+const row=document.getElementById('demoBooks');
 const OPEN_RY=0, OPEN_RX=0;      // pose final (capa de frente, giro completo de 90°): manter igual ao CSS .is-active .b3d-book
 const escapeHTML=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function getBookThickness(pages){
@@ -313,15 +313,6 @@ function getBookThickness(pages){
   return 34;
 }
 const items=[]; let active=null;
-const rows=[];
-for(let shelfIndex=0;shelfIndex<3;shelfIndex++){
-  const shelf=document.createElement('div');
-  shelf.className='shelf-line book-row motion-row';
-  shelf.setAttribute('role','group');
-  shelf.setAttribute('aria-label',`Fileira ${shelfIndex+1} de 3`);
-  row.appendChild(shelf);
-  rows.push(shelf);
-}
 
 data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,pages},i)=>{
   // Espessuras visuais: ajustáveis individualmente sem alterar o prisma 3D.
@@ -343,7 +334,7 @@ data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,pages},i)=>{
     <span class="b3d-face b3d-spine${spineUrl?' has-image':''}"><span>${escapeHTML(title)}</span></span>
     <span class="b3d-face b3d-cover${coverUrl?' has-image':''}"><small>LEITURAS / 2026</small><strong>${escapeHTML(title)}</strong><small>CAPA · DEMONSTRAÇÃO</small></span>
   </span></span>`;
-  rows[Math.floor(i/11)].appendChild(slot);
+  row.appendChild(slot);
   const item={slot,book:slot.querySelector('.b3d-book'),title};
   items.push(item); slot.onclick=()=>select(item);
 });
@@ -352,20 +343,9 @@ function select(item){
   clearScrub();
   active=(active===item)?null:item;               // clicar no aberto fecha; clicar em outro troca
   items.forEach(i=>{const on=i===active;i.slot.classList.toggle('is-active',on);i.slot.setAttribute('aria-pressed',String(on))});
-  const v=active?90:0; slider.value=v; out.textContent=v+'°';
+  
   if(active && window.matchMedia('(max-width:700px)').matches){
     active.slot.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
   }
 }
-// Inspetor: 0° = só lombada, 90° = capa de frente. Move o mesmo prisma, sem trocar de face.
-slider.addEventListener('input',()=>{
-  if(!active) select(items[16]);
-  const p=Number(slider.value)/90;
-  active.slot.classList.add('is-scrubbing');
-  active.book.style.setProperty('--ry',(90-(90-OPEN_RY)*p)+'deg');
-  active.book.style.setProperty('--rx',(OPEN_RX*p)+'deg');
-  out.textContent=slider.value+'°';
-});
-document.getElementById('inspectSample').onclick=()=>{if(active!==items[16])select(items[16]);else{clearScrub();slider.value=90;out.textContent='90°'}};
-document.getElementById('resetShelf').onclick=()=>{if(active)select(active)};
 const env=document.getElementById('demoEnvelope');function flip(){env.classList.toggle('open');env.setAttribute('aria-pressed',String(env.classList.contains('open')))}env.onclick=flip;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};document.getElementById('resetEnvelope').onclick=()=>{env.classList.remove('open');env.setAttribute('aria-pressed','false')}})();
