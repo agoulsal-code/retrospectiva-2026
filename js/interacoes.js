@@ -1,28 +1,13 @@
 
 (()=>{const base=document.getElementById('baseTab'),test=document.getElementById('testTab'),wrap=document.getElementById('demoWrap');const original=[...document.body.children].filter(e=>e!==wrap&&e!==document.querySelector('.demo-nav')&&e.tagName!=='SCRIPT'&&e.tagName!=='STYLE');function switchTab(on){wrap.classList.toggle('on',on);original.forEach(e=>e.hidden=on);base.setAttribute('aria-selected',String(!on));test.setAttribute('aria-selected',String(on));window.scrollTo(0,0)}base.onclick=()=>switchTab(false);test.onclick=()=>switchTab(true);document.querySelectorAll('.demo-switch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.demo-switch button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.demo-panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.panel))});const data=[
   {
-    "title": "Dieta da Poesia",
-    "color": "#f6a13e",
-    "ink": "#241b16",
-    "cover": null,
-    "spine": null,
-    "thickness": "fino"
-  },
-  {
     "title": "A Arte e a Bíblia",
     "color": "#d46628",
     "ink": "#fff5df",
     "cover": null,
     "spine": null,
-    "thickness": "fino"
-  },
-  {
-    "title": "A Estrada",
-    "color": "#e5d7bd",
-    "ink": "#29261e",
-    "cover": "imagens/capa-01.webp",
-    "spine": null,
-    "thickness": "grosso"
+    "thickness": 12,
+    "pages": 80
   },
   {
     "title": "A Desumanização",
@@ -30,7 +15,8 @@
     "ink": "#fff",
     "cover": null,
     "spine": null,
-    "thickness": "medio"
+    "thickness": 18,
+    "pages": 194
   },
   {
     "title": "A Lâmina Mais Cortante",
@@ -38,55 +24,8 @@
     "ink": "#111",
     "cover": null,
     "spine": null,
-    "thickness": "grosso"
-  },
-  {
-    "title": "Conversas sobre Política",
-    "color": "#f04335",
-    "ink": "#fff",
-    "cover": null,
-    "spine": null,
-    "thickness": "medio"
-  },
-  {
-    "title": "Storytelling com Dados",
-    "color": "#242e70",
-    "ink": "#fff",
-    "cover": "imagens/capa-02.webp",
-    "spine": null,
-    "thickness": "grosso"
-  },
-  {
-    "title": "O Animal Social",
-    "color": "#f6eb65",
-    "ink": "#111",
-    "cover": "imagens/capa-03.jpg",
-    "spine": null,
-    "thickness": "grosso"
-  },
-  {
-    "title": "Um Sopro de Vida",
-    "color": "#f1f0e9",
-    "ink": "#141414",
-    "cover": "imagens/capa-04.jpg",
-    "spine": null,
-    "thickness": "medio"
-  },
-  {
-    "title": "Drácula",
-    "color": "#4a6b65",
-    "ink": "#fff",
-    "cover": null,
-    "spine": null,
-    "thickness": "grosso"
-  },
-  {
-    "title": "O Deus Pródigo",
-    "color": "#e0b8db",
-    "ink": "#1b1620",
-    "cover": "imagens/capa-05.jpg",
-    "spine": null,
-    "thickness": "fino"
+    "thickness": 22,
+    "pages": 272
   },
   {
     "title": "E Eu Não Sou uma Mulher?",
@@ -94,7 +33,8 @@
     "ink": "#fff",
     "cover": null,
     "spine": null,
-    "thickness": "medio"
+    "thickness": 18,
+    "pages": 216
   },
   {
     "title": "A Cor que Caiu do Espaço",
@@ -102,55 +42,8 @@
     "ink": "#fff",
     "cover": null,
     "spine": null,
-    "thickness": "fino"
-  },
-  {
-    "title": "Blade Runner",
-    "color": "#b9e44d",
-    "ink": "#111",
-    "cover": null,
-    "spine": null,
-    "thickness": "medio"
-  },
-  {
-    "title": "O Nariz",
-    "color": "#ff8aab",
-    "ink": "#111",
-    "cover": null,
-    "spine": null,
-    "thickness": "fino"
-  },
-  {
-    "title": "Fausto (adaptação)",
-    "color": "#40367e",
-    "ink": "#fff",
-    "cover": null,
-    "spine": null,
-    "thickness": "medio"
-  },
-  {
-    "title": "Vamos Comprar um Poeta",
-    "color": "#f6a13e",
-    "ink": "#241b16",
-    "cover": null,
-    "spine": null,
-    "thickness": "fino"
-  },
-  {
-    "title": "A Coragem de Envelhecer",
-    "color": "#d46628",
-    "ink": "#fff5df",
-    "cover": null,
-    "spine": null,
-    "thickness": "fino"
-  },
-  {
-    "title": "Eu que Nunca Conheci os Homens",
-    "color": "#e5d7bd",
-    "ink": "#29261e",
-    "cover": "imagens/capa-06.jpg",
-    "spine": null,
-    "thickness": "medio"
+    "thickness": 12,
+    "pages": 120
   },
   {
     "title": "Sapiens",
@@ -158,7 +51,8 @@
     "ink": "#fff",
     "cover": null,
     "spine": null,
-    "thickness": "grosso"
+    "thickness": 34,
+    "pages": 532
   },
   {
     "title": "A Arte da Guerra",
@@ -166,15 +60,8 @@
     "ink": "#111",
     "cover": null,
     "spine": null,
-    "thickness": "fino"
-  },
-  {
-    "title": "Até que Nada Mais Importe",
-    "color": "#f04335",
-    "ink": "#fff",
-    "cover": null,
-    "spine": null,
-    "thickness": "medio"
+    "thickness": 15,
+    "pages": 132
   },
   {
     "title": "Capitães da Areia",
@@ -182,23 +69,8 @@
     "ink": "#fff",
     "cover": null,
     "spine": null,
-    "thickness": "grosso"
-  },
-  {
-    "title": "Guia Prático do Eneagrama",
-    "color": "#f6eb65",
-    "ink": "#111",
-    "cover": null,
-    "spine": null,
-    "thickness": "medio"
-  },
-  {
-    "title": "O Deus que Destrói Sonhos",
-    "color": "#f1f0e9",
-    "ink": "#141414",
-    "cover": null,
-    "spine": null,
-    "thickness": "medio"
+    "thickness": 22,
+    "pages": 288
   },
   {
     "title": "O Conto da Aia",
@@ -206,31 +78,8 @@
     "ink": "#fff",
     "cover": null,
     "spine": null,
-    "thickness": "grosso"
-  },
-  {
-    "title": "Duna",
-    "color": "#e0b8db",
-    "ink": "#1b1620",
-    "cover": null,
-    "spine": null,
-    "thickness": "grosso"
-  },
-  {
-    "title": "As Intermitências da Morte",
-    "color": "#cf4c31",
-    "ink": "#fff",
-    "cover": null,
-    "spine": null,
-    "thickness": "medio"
-  },
-  {
-    "title": "Em Guarda",
-    "color": "#2265b3",
-    "ink": "#fff",
-    "cover": "imagens/capa-07.jpg",
-    "spine": null,
-    "thickness": "medio"
+    "thickness": 25,
+    "pages": 368
   },
   {
     "title": "Diário do Subsolo",
@@ -238,23 +87,8 @@
     "ink": "#111",
     "cover": null,
     "spine": null,
-    "thickness": "fino"
-  },
-  {
-    "title": "E Não Sobrou Nenhum",
-    "color": "#ff8aab",
-    "ink": "#111",
-    "cover": "imagens/capa-08.jpg",
-    "spine": null,
-    "thickness": "grosso"
-  },
-  {
-    "title": "Sociedade do Cansaço",
-    "color": "#40367e",
-    "ink": "#fff",
-    "cover": null,
-    "spine": null,
-    "thickness": "fino"
+    "thickness": 15,
+    "pages": 151
   },
   {
     "title": "A Cabeça do Santo",
@@ -262,7 +96,206 @@
     "ink": "#241b16",
     "cover": "imagens/capa-09.webp",
     "spine": null,
-    "thickness": "medio"
+    "thickness": 18,
+    "pages": 176
+  },
+  {
+    "title": "Conversas sobre Política",
+    "color": "#f04335",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": 15,
+    "pages": 134
+  },
+  {
+    "title": "Um Sopro de Vida",
+    "color": "#f1f0e9",
+    "ink": "#141414",
+    "cover": "imagens/capa-04.jpg",
+    "spine": null,
+    "thickness": 18,
+    "pages": 172
+  },
+  {
+    "title": "Blade Runner",
+    "color": "#b9e44d",
+    "ink": "#111",
+    "cover": null,
+    "spine": null,
+    "thickness": 22,
+    "pages": 288
+  },
+  {
+    "title": "O Nariz",
+    "color": "#ff8aab",
+    "ink": "#111",
+    "cover": null,
+    "spine": null,
+    "thickness": 15,
+    "pages": 128
+  },
+  {
+    "title": "Vamos Comprar um Poeta",
+    "color": "#f6a13e",
+    "ink": "#241b16",
+    "cover": null,
+    "spine": null,
+    "thickness": 12,
+    "pages": 96
+  },
+  {
+    "title": "Eu que Nunca Conheci os Homens",
+    "color": "#e5d7bd",
+    "ink": "#29261e",
+    "cover": "imagens/capa-06.jpg",
+    "spine": null,
+    "thickness": 18,
+    "pages": 192
+  },
+  {
+    "title": "Até que Nada Mais Importe",
+    "color": "#f04335",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": 15,
+    "pages": 157
+  },
+  {
+    "title": "Guia Prático do Eneagrama",
+    "color": "#f6eb65",
+    "ink": "#111",
+    "cover": null,
+    "spine": null,
+    "thickness": 22,
+    "pages": 288
+  },
+  {
+    "title": "Duna",
+    "color": "#e0b8db",
+    "ink": "#1b1620",
+    "cover": null,
+    "spine": null,
+    "thickness": 34,
+    "pages": 680
+  },
+  {
+    "title": "Em Guarda",
+    "color": "#2265b3",
+    "ink": "#fff",
+    "cover": "imagens/capa-07.jpg",
+    "spine": null,
+    "thickness": 25,
+    "pages": 320
+  },
+  {
+    "title": "Sociedade do Cansaço",
+    "color": "#40367e",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": 15,
+    "pages": 132
+  },
+  {
+    "title": "Dieta da Poesia",
+    "color": "#f6a13e",
+    "ink": "#241b16",
+    "cover": null,
+    "spine": null,
+    "thickness": 12,
+    "pages": 96
+  },
+  {
+    "title": "A Estrada",
+    "color": "#e5d7bd",
+    "ink": "#29261e",
+    "cover": "imagens/capa-01.webp",
+    "spine": null,
+    "thickness": 18,
+    "pages": 220
+  },
+  {
+    "title": "Storytelling com Dados",
+    "color": "#242e70",
+    "ink": "#fff",
+    "cover": "imagens/capa-02.webp",
+    "spine": null,
+    "thickness": 25,
+    "pages": 304
+  },
+  {
+    "title": "O Animal Social",
+    "color": "#f6eb65",
+    "ink": "#111",
+    "cover": "imagens/capa-03.jpg",
+    "spine": null,
+    "thickness": 29,
+    "pages": 504
+  },
+  {
+    "title": "Drácula",
+    "color": "#4a6b65",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": 18,
+    "pages": 168
+  },
+  {
+    "title": "O Deus Pródigo",
+    "color": "#e0b8db",
+    "ink": "#1b1620",
+    "cover": "imagens/capa-05.jpg",
+    "spine": null,
+    "thickness": 12,
+    "pages": 112
+  },
+  {
+    "title": "Fausto (adaptação)",
+    "color": "#40367e",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": 15,
+    "pages": 160
+  },
+  {
+    "title": "A Coragem de Envelhecer",
+    "color": "#d46628",
+    "ink": "#fff5df",
+    "cover": null,
+    "spine": null,
+    "thickness": 22,
+    "pages": 272
+  },
+  {
+    "title": "O Deus que Destrói Sonhos",
+    "color": "#f1f0e9",
+    "ink": "#141414",
+    "cover": null,
+    "spine": null,
+    "thickness": 15,
+    "pages": 158
+  },
+  {
+    "title": "As Intermitências da Morte",
+    "color": "#cf4c31",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": 18,
+    "pages": 220
+  },
+  {
+    "title": "E Não Sobrou Nenhum",
+    "color": "#ff8aab",
+    "ink": "#111",
+    "cover": "imagens/capa-08.jpg",
+    "spine": null,
+    "thickness": 25,
+    "pages": 349
   }
 ];
 // ===== Estante 3D =====
@@ -270,6 +303,15 @@
 const row=document.getElementById('demoBooks'), slider=document.getElementById('angleInspector'), out=document.getElementById('angleReadout');
 const OPEN_RY=0, OPEN_RX=0;      // pose final (capa de frente, giro completo de 90°): manter igual ao CSS .is-active .b3d-book
 const escapeHTML=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function getBookThickness(pages){
+  if(pages<=120)return 12;
+  if(pages<=160)return 15;
+  if(pages<=220)return 18;
+  if(pages<=300)return 22;
+  if(pages<=380)return 25;
+  if(pages<=520)return 29;
+  return 34;
+}
 const items=[]; let active=null;
 const rows=[];
 for(let shelfIndex=0;shelfIndex<3;shelfIndex++){
@@ -281,11 +323,10 @@ for(let shelfIndex=0;shelfIndex<3;shelfIndex++){
   rows.push(shelf);
 }
 
-data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,thickness},i)=>{
+data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,pages},i)=>{
   // Espessuras visuais: ajustáveis individualmente sem alterar o prisma 3D.
-  const thicknessPx={fino:13,medio:23,grosso:36};
-
-  const t=thicknessPx[thickness]??23, h=195+(i*37%110), w=Math.round(h*.66);   // espessura, altura, largura da capa
+  // Espessura visual derivada da paginação de referência, em faixas suaves.
+  const t=getBookThickness(pages), h=195+(i*37%110), w=Math.round(h*.66);   // espessura, altura, largura da capa
   const a=OPEN_RY*Math.PI/180;
   const open=Math.ceil(w*Math.cos(a)+t*Math.sin(a))+6;          // largura projetada do livro aberto
   const slot=document.createElement('button');
