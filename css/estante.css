@@ -39,3 +39,37 @@
 .b3d-slot.is-active .b3d-spine::after{opacity:.22}
 @media(max-width:700px){.book-row.motion-row{justify-content:flex-start;overflow-x:auto!important;min-height:290px;--k:.78}}
 @media(prefers-reduced-motion:reduce){.b3d-slot,.b3d-book,.b3d-face::after{transition-duration:.01ms!important}}
+
+/* ===== 33 livros / 3 fileiras invisíveis / responsividade ===== */
+#demoBooks.shelf-three-rows{
+  display:flex;flex-direction:column;align-items:stretch;gap:28px;
+  width:100%;height:auto;min-height:0;max-width:100%;
+}
+.shelf-demo.shelf-three-stage{
+  display:block;min-height:0;padding:48px 22px 26px;overflow:visible;
+}
+.shelf-demo.shelf-three-stage::after{display:none}
+#demoBooks .shelf-line.book-row.motion-row{
+  height:auto;min-height:338px;width:100%;
+  padding:22px 16px 22px;justify-content:center;gap:3px;
+  flex:0 0 auto;overflow:visible!important;
+}
+#demoBooks .b3d-spine.has-image span{display:none}
+#demoBooks .b3d-slot:not(.is-active) .b3d-book{will-change:auto}
+#demoBooks .b3d-slot.is-active .b3d-book{will-change:transform}
+@media(max-width:700px){
+ .shelf-demo.shelf-three-stage{padding:36px 0 22px;overflow:hidden}
+ #demoBooks.shelf-three-rows{gap:12px}
+ #demoBooks .shelf-line.book-row.motion-row{
+  justify-content:flex-start;min-height:274px;
+  padding:24px 18px 22px;
+  --k:.78;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
+  scrollbar-width:none;
+ }
+ #demoBooks .shelf-line::-webkit-scrollbar{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #demoBooks .shelf-line{scroll-behavior:auto}
+}

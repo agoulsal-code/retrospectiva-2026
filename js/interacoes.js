@@ -1,29 +1,308 @@
 
-(()=>{const base=document.getElementById('baseTab'),test=document.getElementById('testTab'),wrap=document.getElementById('demoWrap');const original=[...document.body.children].filter(e=>e!==wrap&&e!==document.querySelector('.demo-nav')&&e.tagName!=='SCRIPT'&&e.tagName!=='STYLE');function switchTab(on){wrap.classList.toggle('on',on);original.forEach(e=>e.hidden=on);base.setAttribute('aria-selected',String(!on));test.setAttribute('aria-selected',String(on));window.scrollTo(0,0)}base.onclick=()=>switchTab(false);test.onclick=()=>switchTab(true);document.querySelectorAll('.demo-switch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.demo-switch button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.demo-panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.panel))});const data=[['A Cabeça do Santo','#f6a13e','#241b16'],['Duna','#d46628','#fff5df'],['A Estrada','#e5d7bd','#29261e'],['Drácula','#ad2428','#fff'],['Sapiens','#f4e2c4','#111'],['O Conto da Aia','#f04335','#fff'],['Blade Runner','#242e70','#fff'],['O Nariz','#f6eb65','#111'],['Storytelling com Dados','#f1f0e9','#141414'],['A Desumanização','#4a6b65','#fff'],['O Deus Pródigo','#e0b8db','#1b1620'],['A Arte da Guerra','#cf4c31','#fff'],['Capitães da Areia','#2265b3','#fff'],['Sociedade do Cansaço','#b9e44d','#111'],['Um Sopro de Vida','#ff8aab','#111'],['A Cor que Caiu do Espaço','#40367e','#fff']];
+(()=>{const base=document.getElementById('baseTab'),test=document.getElementById('testTab'),wrap=document.getElementById('demoWrap');const original=[...document.body.children].filter(e=>e!==wrap&&e!==document.querySelector('.demo-nav')&&e.tagName!=='SCRIPT'&&e.tagName!=='STYLE');function switchTab(on){wrap.classList.toggle('on',on);original.forEach(e=>e.hidden=on);base.setAttribute('aria-selected',String(!on));test.setAttribute('aria-selected',String(on));window.scrollTo(0,0)}base.onclick=()=>switchTab(false);test.onclick=()=>switchTab(true);document.querySelectorAll('.demo-switch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.demo-switch button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.demo-panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.panel))});const data=[
+  {
+    "title": "Dieta da Poesia",
+    "color": "#f6a13e",
+    "ink": "#241b16",
+    "cover": null,
+    "spine": null,
+    "thickness": "fino"
+  },
+  {
+    "title": "A Arte e a Bíblia",
+    "color": "#d46628",
+    "ink": "#fff5df",
+    "cover": null,
+    "spine": null,
+    "thickness": "fino"
+  },
+  {
+    "title": "A Estrada",
+    "color": "#e5d7bd",
+    "ink": "#29261e",
+    "cover": "imagens/capa-01.webp",
+    "spine": null,
+    "thickness": "grosso"
+  },
+  {
+    "title": "A Desumanização",
+    "color": "#ad2428",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "A Lâmina Mais Cortante",
+    "color": "#f4e2c4",
+    "ink": "#111",
+    "cover": null,
+    "spine": null,
+    "thickness": "grosso"
+  },
+  {
+    "title": "Conversas sobre Política",
+    "color": "#f04335",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "Storytelling com Dados",
+    "color": "#242e70",
+    "ink": "#fff",
+    "cover": "imagens/capa-02.webp",
+    "spine": null,
+    "thickness": "grosso"
+  },
+  {
+    "title": "O Animal Social",
+    "color": "#f6eb65",
+    "ink": "#111",
+    "cover": "imagens/capa-03.jpg",
+    "spine": null,
+    "thickness": "grosso"
+  },
+  {
+    "title": "Um Sopro de Vida",
+    "color": "#f1f0e9",
+    "ink": "#141414",
+    "cover": "imagens/capa-04.jpg",
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "Drácula",
+    "color": "#4a6b65",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "grosso"
+  },
+  {
+    "title": "O Deus Pródigo",
+    "color": "#e0b8db",
+    "ink": "#1b1620",
+    "cover": "imagens/capa-05.jpg",
+    "spine": null,
+    "thickness": "fino"
+  },
+  {
+    "title": "E Eu Não Sou uma Mulher?",
+    "color": "#cf4c31",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "A Cor que Caiu do Espaço",
+    "color": "#2265b3",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "fino"
+  },
+  {
+    "title": "Blade Runner",
+    "color": "#b9e44d",
+    "ink": "#111",
+    "cover": null,
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "O Nariz",
+    "color": "#ff8aab",
+    "ink": "#111",
+    "cover": null,
+    "spine": null,
+    "thickness": "fino"
+  },
+  {
+    "title": "Fausto (adaptação)",
+    "color": "#40367e",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "Vamos Comprar um Poeta",
+    "color": "#f6a13e",
+    "ink": "#241b16",
+    "cover": null,
+    "spine": null,
+    "thickness": "fino"
+  },
+  {
+    "title": "A Coragem de Envelhecer",
+    "color": "#d46628",
+    "ink": "#fff5df",
+    "cover": null,
+    "spine": null,
+    "thickness": "fino"
+  },
+  {
+    "title": "Eu que Nunca Conheci os Homens",
+    "color": "#e5d7bd",
+    "ink": "#29261e",
+    "cover": "imagens/capa-06.jpg",
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "Sapiens",
+    "color": "#ad2428",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "grosso"
+  },
+  {
+    "title": "A Arte da Guerra",
+    "color": "#f4e2c4",
+    "ink": "#111",
+    "cover": null,
+    "spine": null,
+    "thickness": "fino"
+  },
+  {
+    "title": "Até que Nada Mais Importe",
+    "color": "#f04335",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "Capitães da Areia",
+    "color": "#242e70",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "grosso"
+  },
+  {
+    "title": "Guia Prático do Eneagrama",
+    "color": "#f6eb65",
+    "ink": "#111",
+    "cover": null,
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "O Deus que Destrói Sonhos",
+    "color": "#f1f0e9",
+    "ink": "#141414",
+    "cover": null,
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "O Conto da Aia",
+    "color": "#4a6b65",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "grosso"
+  },
+  {
+    "title": "Duna",
+    "color": "#e0b8db",
+    "ink": "#1b1620",
+    "cover": null,
+    "spine": null,
+    "thickness": "grosso"
+  },
+  {
+    "title": "As Intermitências da Morte",
+    "color": "#cf4c31",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "Em Guarda",
+    "color": "#2265b3",
+    "ink": "#fff",
+    "cover": "imagens/capa-07.jpg",
+    "spine": null,
+    "thickness": "medio"
+  },
+  {
+    "title": "Diário do Subsolo",
+    "color": "#b9e44d",
+    "ink": "#111",
+    "cover": null,
+    "spine": null,
+    "thickness": "fino"
+  },
+  {
+    "title": "E Não Sobrou Nenhum",
+    "color": "#ff8aab",
+    "ink": "#111",
+    "cover": "imagens/capa-08.jpg",
+    "spine": null,
+    "thickness": "grosso"
+  },
+  {
+    "title": "Sociedade do Cansaço",
+    "color": "#40367e",
+    "ink": "#fff",
+    "cover": null,
+    "spine": null,
+    "thickness": "fino"
+  },
+  {
+    "title": "A Cabeça do Santo",
+    "color": "#f6a13e",
+    "ink": "#241b16",
+    "cover": "imagens/capa-09.webp",
+    "spine": null,
+    "thickness": "medio"
+  }
+];
 // ===== Estante 3D =====
 // data: [título, cor, cor do texto, (opcional) URL da foto da capa]
 const row=document.getElementById('demoBooks'), slider=document.getElementById('angleInspector'), out=document.getElementById('angleReadout');
 const OPEN_RY=0, OPEN_RX=0;      // pose final (capa de frente, giro completo de 90°): manter igual ao CSS .is-active .b3d-book
 const escapeHTML=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const items=[]; let active=null;
-data.forEach(([title,color,ink,coverUrl],i)=>{
-  const t=22+(i*13%22), h=195+(i*37%110), w=Math.round(h*.66);   // espessura, altura, largura da capa
+const rows=[];
+for(let shelfIndex=0;shelfIndex<3;shelfIndex++){
+  const shelf=document.createElement('div');
+  shelf.className='shelf-line book-row motion-row';
+  shelf.setAttribute('role','group');
+  shelf.setAttribute('aria-label',`Fileira ${shelfIndex+1} de 3`);
+  row.appendChild(shelf);
+  rows.push(shelf);
+}
+
+data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,thickness},i)=>{
+  // Espessuras visuais: ajustáveis individualmente sem alterar o prisma 3D.
+  const thicknessPx={fino:13,medio:23,grosso:36};
+
+  const t=thicknessPx[thickness]??23, h=195+(i*37%110), w=Math.round(h*.66);   // espessura, altura, largura da capa
   const a=OPEN_RY*Math.PI/180;
   const open=Math.ceil(w*Math.cos(a)+t*Math.sin(a))+6;          // largura projetada do livro aberto
   const slot=document.createElement('button');
   slot.type='button'; slot.className='b3d-slot';
   slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink}`;
   if(coverUrl) slot.style.setProperty('--cover-img',`url("${coverUrl}")`);
+  if(spineUrl) slot.style.setProperty('--spine-img',`url("${spineUrl}")`);
   slot.setAttribute('aria-label','Selecionar '+title); slot.setAttribute('aria-pressed','false');
   slot.innerHTML=`<span class="b3d-scene"><span class="b3d-book">
     <span class="b3d-face b3d-back"></span>
     <span class="b3d-face b3d-bottom"></span>
     <span class="b3d-face b3d-fore"></span>
     <span class="b3d-face b3d-top"></span>
-    <span class="b3d-face b3d-spine"><span>${escapeHTML(title)}</span></span>
+    <span class="b3d-face b3d-spine${spineUrl?' has-image':''}"><span>${escapeHTML(title)}</span></span>
     <span class="b3d-face b3d-cover${coverUrl?' has-image':''}"><small>LEITURAS / 2026</small><strong>${escapeHTML(title)}</strong><small>CAPA · DEMONSTRAÇÃO</small></span>
   </span></span>`;
-  row.appendChild(slot);
+  rows[Math.floor(i/11)].appendChild(slot);
   const item={slot,book:slot.querySelector('.b3d-book'),title};
   items.push(item); slot.onclick=()=>select(item);
 });
@@ -33,16 +312,19 @@ function select(item){
   active=(active===item)?null:item;               // clicar no aberto fecha; clicar em outro troca
   items.forEach(i=>{const on=i===active;i.slot.classList.toggle('is-active',on);i.slot.setAttribute('aria-pressed',String(on))});
   const v=active?90:0; slider.value=v; out.textContent=v+'°';
+  if(active && window.matchMedia('(max-width:700px)').matches){
+    active.slot.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  }
 }
 // Inspetor: 0° = só lombada, 90° = capa de frente. Move o mesmo prisma, sem trocar de face.
 slider.addEventListener('input',()=>{
-  if(!active) select(items[7]);
+  if(!active) select(items[16]);
   const p=Number(slider.value)/90;
   active.slot.classList.add('is-scrubbing');
   active.book.style.setProperty('--ry',(90-(90-OPEN_RY)*p)+'deg');
   active.book.style.setProperty('--rx',(OPEN_RX*p)+'deg');
   out.textContent=slider.value+'°';
 });
-document.getElementById('inspectSample').onclick=()=>{if(active!==items[7])select(items[7]);else{clearScrub();slider.value=90;out.textContent='90°'}};
+document.getElementById('inspectSample').onclick=()=>{if(active!==items[16])select(items[16]);else{clearScrub();slider.value=90;out.textContent='90°'}};
 document.getElementById('resetShelf').onclick=()=>{if(active)select(active)};
 const env=document.getElementById('demoEnvelope');function flip(){env.classList.toggle('open');env.setAttribute('aria-pressed',String(env.classList.contains('open')))}env.onclick=flip;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};document.getElementById('resetEnvelope').onclick=()=>{env.classList.remove('open');env.setAttribute('aria-pressed','false')}})();
