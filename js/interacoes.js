@@ -289,7 +289,7 @@
     "pages": 112
   },
   {
-    "title": "Fausto (adaptação)",
+    "title": "Fausto",
     "author": "Del Candeias",
     "color": "#40367e",
     "ink": "#fff",
@@ -356,12 +356,19 @@ function getBookThickness(pages){
 }
 
 function editorialSpineTitle(title){
+ if(title==="O Deus Pródigo")return "Deus Pródigo";
+ return title.trim();
+}
+function hasLeadingArticle(title){
+ return /^(A|O|As|Os|Um|Uma|Uns|Umas)\s+/i.test(title);
+}
+function withoutLeadingArticle(title){
  return title.replace(/^(A|O|As|Os|Um|Uma|Uns|Umas)\s+/i,"").trim();
 }
 function measureTextWidth(ctx,text,family,size,weight){
  ctx.font=weight+" "+size+"px \""+family+"\"";
  const width=ctx.measureText(text).width;
- return family==="Archivo"?width*1.08:width;
+ return family==="Archivo"?width*1.25:width;
 }
 function balancedTwoLines(ctx,text,family,size,weight){
  const words=text.split(/\s+/);if(words.length<4)return null;
@@ -374,11 +381,13 @@ function balancedTwoLines(ctx,text,family,size,weight){
  }
  return best;
 }
-function fitSpineTypography(title,height,thickness){
+function fitSpineCandidate(label,height,thickness,forcedKind=null,baseOverride=null){
+ const length=label.length;
+ const kind=forcedKind||(length<=12?"short":length<=25?"medium":"long");
+ const defaults={short:{family:"Archivo",weight:800,base:18,min:10.5},medium:{family:"Fraunces",weight:600,base:15,min:9.5},long:{family:"Space Grotesk",weight:500,base:12,min:8}};
+ const cfg={...defaults[kind]};
+ if(baseOverride)cfg.base=baseOverride;
  const ctx=document.createElement("canvas").getContext("2d");
- const label=editorialSpineTitle(title),length=label.length;
- const kind=length<=12?"short":length<=25?"medium":"long";
- const cfg={short:{family:"Archivo",weight:800,base:18,min:10.5},medium:{family:"Fraunces",weight:600,base:15,min:9.5},long:{family:"Space Grotesk",weight:500,base:12,min:8}}[kind];
  const availableLength=height*.88,availableAcross=thickness*.86;
  const oneWidth=measureTextWidth(ctx,label,cfg.family,cfg.base,cfg.weight);
  const oneSize=Math.min(cfg.base,cfg.base*availableLength/Math.max(1,oneWidth),availableAcross/1.08);
@@ -390,8 +399,21 @@ function fitSpineTypography(title,height,thickness){
    if(twoSize>oneSize+.4&&twoSize>=cfg.min){lines=two.lines;size=twoSize}
   }
  }
- size=Math.max(cfg.min,size);
- return {kind,label,lines,size};
+ return {kind,label,lines,size:Math.max(cfg.min,size),rawSize:size,min:cfg.min};
+}
+function fitSpineTypography(title,height,thickness){
+ const label=editorialSpineTitle(title);
+ const isAnimalSocial=title==="O Animal Social";
+ const forcedKind=isAnimalSocial?"short":null;
+ let fit=fitSpineCandidate(label,height,thickness,forcedKind,isAnimalSocial?20:null);
+ // Só remove artigo quando o título completo realmente fica pequeno demais
+ // e a redução gera um ganho perceptível de legibilidade.
+ if(title!=="O Deus Pródigo"&&hasLeadingArticle(label)){
+  const shorter=withoutLeadingArticle(label);
+  const alternative=fitSpineCandidate(shorter,height,thickness,forcedKind,isAnimalSocial?20:null);
+  if(fit.rawSize<fit.min+.75&&alternative.size>=alternative.min&&alternative.size>fit.size+1.25)fit=alternative;
+ }
+ return fit;
 }
 const items=[]; let active=null;
 const baseThicknessTotal=data.reduce((sum,book)=>sum+getBookThickness(book.pages),0);
