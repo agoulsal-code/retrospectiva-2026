@@ -337,7 +337,6 @@ data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,pages},i)=>{
   const slot=document.createElement('button');
   slot.type='button'; slot.className='b3d-slot';
   slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink}`;
-  if(coverUrl) slot.style.setProperty('--cover-img',`url("${coverUrl}")`);
   if(spineUrl) slot.style.setProperty('--spine-img',`url("${spineUrl}")`);
   slot.setAttribute('aria-label','Selecionar '+title); slot.setAttribute('aria-pressed','false');
   slot.innerHTML=`<span class="b3d-scene"><span class="b3d-book">
@@ -346,7 +345,7 @@ data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,pages},i)=>{
     <span class="b3d-face b3d-fore"></span>
     <span class="b3d-face b3d-top"></span>
     <span class="b3d-face b3d-spine${spineUrl?' has-image':''}"><span>${escapeHTML(title)}</span></span>
-    <span class="b3d-face b3d-cover${coverUrl?' has-image':''}"><small>LEITURAS / 2026</small><strong>${escapeHTML(title)}</strong><small>CAPA · DEMONSTRAÇÃO</small></span>
+    <span class="b3d-face b3d-cover${coverUrl?' has-image':''}">${coverUrl?`<img class="b3d-cover-image" src="${escapeHTML(coverUrl)}" alt="" aria-hidden="true" draggable="false">`:''}<small>LEITURAS / 2026</small><strong>${escapeHTML(title)}</strong><small>CAPA · DEMONSTRAÇÃO</small></span>
   </span></span>`;
   row.appendChild(slot);
   const item={slot,book:slot.querySelector('.b3d-book'),title,baseThickness,width:w};
