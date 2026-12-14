@@ -81,11 +81,21 @@ blockquote,blockquote p{font-family:var(--font-editorial);font-style:italic;font
 .hero-shelf{margin-top:clamp(-150px,-10vw,-105px)}
 
 @media(max-width:700px){
-  .hero-title-main{font-size:clamp(38.4px,11.088vw,51.6px)}
-  .hero-title-year{font-size:clamp(105.6px,28.56vw,134.4px)}
-  .hero-shelf{margin-top:-90px}
+  /* Capa responsiva: tipografia proporcional com respiro lateral e superior. */
+  .hero-header{padding-top:clamp(52px,13vw,70px)}
+  .hero-heading{padding-inline:clamp(22px,6vw,34px)}
+  .hero-title{gap:.055em;max-width:100%}
+  .hero-title-main{font-size:clamp(26px,8.7vw,47px)}
+  .hero-title-year{font-size:clamp(76px,24.5vw,124px)}
+  /* Mantém a sobreposição editorial, sem empurrar os livros para cima do título inteiro. */
+  .hero-shelf{margin-top:-76px}
   /* A altura acompanha o maior livro para evitar que o topo seja recortado */
   #demoBooks.book-row.motion-row{height:304px}
+}
+@media(max-width:360px){
+  .hero-title-main{font-size:8.3vw}
+  .hero-title-year{font-size:23.5vw}
+  .hero-shelf{margin-top:-68px}
 }
 
 
