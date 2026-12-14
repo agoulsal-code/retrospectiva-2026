@@ -529,14 +529,14 @@ data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,
   }
   if(spineUrl) slot.style.setProperty('--spine-img',`url("${spineUrl}")`);
   slot.setAttribute('aria-label','Selecionar '+title); slot.setAttribute('aria-pressed','false');
-  slot.innerHTML=`<span class="b3d-tilt"><span class="b3d-scene"><span class="b3d-book">
+  slot.innerHTML=`<span class="b3d-scene"><span class="b3d-book">
     <span class="b3d-face b3d-back"></span>
     <span class="b3d-face b3d-bottom"></span>
     <span class="b3d-face b3d-fore"></span>
     <span class="b3d-face b3d-top"></span>
     <span class="b3d-face b3d-spine spine-${spineFit.kind}${spineUrl?' has-image':''}"><span class="spine-title">${spineFit.lines.map(line=>'<span>'+escapeHTML(line)+'</span>').join('')}</span></span>
     <span class="b3d-face b3d-cover${coverUrl?' has-image':''}">${coverUrl?`<img class="b3d-cover-image" src="${escapeHTML(coverUrl)}" alt="" aria-hidden="true" draggable="false">`:''}<strong>${escapeHTML(title)}</strong><small class="b3d-author">${escapeHTML(author)}</small></span>
-  </span></span></span>`;
+  </span></span>`;
   slot.querySelector('.spine-title').style.setProperty('--spine-fit-size',spineFit.size.toFixed(2)+'px');
   row.appendChild(slot);
   const item={slot,book:slot.querySelector('.b3d-book'),spine:slot.querySelector('.b3d-spine'),spineTitle:slot.querySelector('.spine-title'),title,height:h,heightRatio:heightRatios[i],baseThickness,width:w};

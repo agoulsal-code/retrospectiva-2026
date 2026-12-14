@@ -171,18 +171,15 @@
 .book-selection strong{font:600 15px/1.25 var(--font-editorial)}
 @media(max-width:700px){.book-selection{justify-content:center;flex-wrap:wrap;gap:4px 8px;margin:8px 12px 0;text-align:center}.book-selection strong{font-size:14px}}
 
-/* Estante da capa: inclinações discretas com pivô no canto inferior. */
-.b3d-tilt{
-  position:absolute;left:50%;bottom:0;
-  width:calc(var(--w) * var(--k));height:calc(var(--h) * var(--k));
-  margin-left:calc(var(--w) * var(--k) / -2);
+/* Estante da capa: inclinações discretas com pivô no canto inferior da lombada. */
+.b3d-slot.is-tilted{
+  margin-left:3px;margin-right:3px;
   transform:rotate(var(--tilt,0deg));
   transform-origin:var(--tilt-origin,50% 100%);
-  transform-style:preserve-3d;
 }
-.b3d-tilt .b3d-scene{left:50%;bottom:0;width:0;height:100%}
-.b3d-slot.is-tilted{margin-left:3px;margin-right:3px}
 @media(max-width:700px){
-  .b3d-slot.is-tilted{margin-left:2px;margin-right:2px}
-  .b3d-tilt{transform:rotate(clamp(-5deg,var(--tilt,0deg),5deg))}
+  .b3d-slot.is-tilted{
+    margin-left:2px;margin-right:2px;
+    transform:rotate(clamp(-5deg,var(--tilt,0deg),5deg));
+  }
 }
