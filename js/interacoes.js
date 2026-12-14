@@ -367,7 +367,7 @@ function fitSpineTitle(element,title,height,config){
   ctx.font=`${italic}${config.weight} ${config.font}px ${config.family}`;
   const measured=ctx.measureText(displayTitle).width+
     Math.max(0,displayTitle.length-1)*config.font*config.letterSpacing;
-  const available=height*.74;
+  const available=height*.88;
   const fitted=Math.min(config.font,config.font*(available/Math.max(1,measured))*.97);
   element.style.setProperty('--spine-fit-size',Math.max(7.5,fitted).toFixed(2)+'px');
 }

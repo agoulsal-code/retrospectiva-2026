@@ -142,5 +142,7 @@
 /* Teste de legibilidade: ajuste proporcional para títulos completos em três lombadas. */
 .b3d-spine.spine-fit .spine-title{
   max-width:none;max-height:none;overflow:visible;text-overflow:clip;
-  white-space:nowrap;font-size:calc(var(--spine-fit-size,12px) * var(--k));
+  white-space:nowrap;padding:calc(2px * var(--k)) calc(1px * var(--k));
+  font-size:calc(var(--spine-fit-size,12px) * var(--k));
 }
+.b3d-spine.spine-fit .spine-rule,.b3d-spine.spine-fit .spine-mark{display:none}
