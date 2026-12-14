@@ -1,0 +1,4 @@
+Teste de integração ChatGPT + GitHub
+Data: 2026-12-14
+Este arquivo confirma que o ChatGPT pode criar arquivos diretamente neste repositório.
+Nenhum código da retrospectiva foi alterado neste teste.
