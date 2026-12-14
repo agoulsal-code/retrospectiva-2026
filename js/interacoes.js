@@ -92,10 +92,11 @@
   },
   {
     "title": "A Cabeça do Santo",
-    "color": "#f6a13e",
-    "ink": "#241b16",
+    "color": "#FFD500",
+    "ink": "#171511",
     "cover": "imagens/capa-09.webp",
     "spine": null,
+    "spineAccent": "#171511",
     "thickness": 18,
     "pages": 176
   },
@@ -110,10 +111,11 @@
   },
   {
     "title": "Um Sopro de Vida",
-    "color": "#f1f0e9",
-    "ink": "#141414",
+    "color": "#B6A39A",
+    "ink": "#201A18",
     "cover": "imagens/capa-04.jpg",
     "spine": null,
+    "spineAccent": "#F1E8DC",
     "thickness": 18,
     "pages": 172
   },
@@ -146,10 +148,11 @@
   },
   {
     "title": "Eu que Nunca Conheci os Homens",
-    "color": "#e5d7bd",
-    "ink": "#29261e",
+    "color": "#F5E923",
+    "ink": "#29166D",
     "cover": "imagens/capa-06.jpg",
     "spine": null,
+    "spineAccent": "#E72D82",
     "thickness": 18,
     "pages": 192
   },
@@ -182,10 +185,11 @@
   },
   {
     "title": "Em Guarda",
-    "color": "#2265b3",
-    "ink": "#fff",
+    "color": "#080B2D",
+    "ink": "#F6F2E7",
     "cover": "imagens/capa-07.jpg",
     "spine": null,
+    "spineAccent": "#9BA5C8",
     "thickness": 25,
     "pages": 320
   },
@@ -209,28 +213,31 @@
   },
   {
     "title": "A Estrada",
-    "color": "#e5d7bd",
-    "ink": "#29261e",
+    "color": "#B0A6A1",
+    "ink": "#211D1A",
     "cover": "imagens/capa-01.webp",
     "spine": null,
+    "spineAccent": "#D52F2F",
     "thickness": 18,
     "pages": 220
   },
   {
     "title": "Storytelling com Dados",
-    "color": "#242e70",
-    "ink": "#fff",
+    "color": "#F5F6F4",
+    "ink": "#14558A",
     "cover": "imagens/capa-02.webp",
     "spine": null,
+    "spineAccent": "#A8C8E8",
     "thickness": 25,
     "pages": 304
   },
   {
     "title": "O Animal Social",
-    "color": "#f6eb65",
-    "ink": "#111",
+    "color": "#316879",
+    "ink": "#F4A071",
     "cover": "imagens/capa-03.jpg",
     "spine": null,
+    "spineAccent": "#F4A071",
     "thickness": 29,
     "pages": 504
   },
@@ -245,10 +252,11 @@
   },
   {
     "title": "O Deus Pródigo",
-    "color": "#e0b8db",
-    "ink": "#1b1620",
+    "color": "#E9E66D",
+    "ink": "#201C19",
     "cover": "imagens/capa-05.jpg",
     "spine": null,
+    "spineAccent": "#60482F",
     "thickness": 12,
     "pages": 112
   },
@@ -290,10 +298,11 @@
   },
   {
     "title": "E Não Sobrou Nenhum",
-    "color": "#ff8aab",
-    "ink": "#111",
+    "color": "#C51D50",
+    "ink": "#F8EBDD",
     "cover": "imagens/capa-08.jpg",
     "spine": null,
+    "spineAccent": "#A9CDBB",
     "thickness": 25,
     "pages": 349
   }
@@ -313,6 +322,7 @@ function getBookThickness(pages){
   return 34;
 }
 const items=[]; let active=null;
+const spineStyles=["editorial","bold","serif","band","minimal","graphic","serif","bold","editorial","band","graphic","minimal","serif","bold","editorial","graphic","serif","bold","band","editorial","minimal","bold","graphic","serif","editorial","band","bold","serif","minimal","graphic","editorial","bold","serif"];
 const baseThicknessTotal=data.reduce((sum,book)=>sum+getBookThickness(book.pages),0);
 function getDisplayThicknessScale(){
   if(window.matchMedia('(max-width:700px)').matches)return 1.5;
@@ -327,7 +337,7 @@ function applyDisplayThicknessScale(){
   });
 }
 
-data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,pages},i)=>{
+data.forEach(({title,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,pages},i)=>{
   // A proporção entre livros continua baseada nas páginas; a escala de exibição
   // amplia o conjunto para ocupar melhor a largura disponível na tela.
   const baseThickness=getBookThickness(pages), h=195+(i*37%110), w=Math.round(h*.66);
@@ -336,7 +346,8 @@ data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,pages},i)=>{
   const open=Math.ceil(w*Math.cos(a)+t*Math.sin(a))+6;
   const slot=document.createElement('button');
   slot.type='button'; slot.className='b3d-slot';
-  slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink}`;
+  const spineStyle=spineStyles[i]||'editorial';
+  slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink};--spine-accent:${spineAccent||ink}`;
   if(spineUrl) slot.style.setProperty('--spine-img',`url("${spineUrl}")`);
   slot.setAttribute('aria-label','Selecionar '+title); slot.setAttribute('aria-pressed','false');
   slot.innerHTML=`<span class="b3d-scene"><span class="b3d-book">
@@ -344,7 +355,7 @@ data.forEach(({title,color,ink,cover:coverUrl,spine:spineUrl,pages},i)=>{
     <span class="b3d-face b3d-bottom"></span>
     <span class="b3d-face b3d-fore"></span>
     <span class="b3d-face b3d-top"></span>
-    <span class="b3d-face b3d-spine${spineUrl?' has-image':''}"><span>${escapeHTML(title)}</span></span>
+    <span class="b3d-face b3d-spine spine-style-${spineStyle}${spineUrl?' has-image':''}"><span class="spine-kicker">2026 · LEITURAS</span><span class="spine-title">${escapeHTML(title)}</span><span class="spine-rule"></span><span class="spine-mark" aria-hidden="true"></span></span>
     <span class="b3d-face b3d-cover${coverUrl?' has-image':''}">${coverUrl?`<img class="b3d-cover-image" src="${escapeHTML(coverUrl)}" alt="" aria-hidden="true" draggable="false">`:''}<small>LEITURAS / 2026</small><strong>${escapeHTML(title)}</strong><small>CAPA · DEMONSTRAÇÃO</small></span>
   </span></span>`;
   row.appendChild(slot);
