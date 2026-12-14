@@ -33,11 +33,6 @@
 .b3d-spine{transform:rotateY(-90deg) translateZ(calc(var(--w) * var(--k) / 2 - .5px));background:var(--spine-img,none) center/cover no-repeat,var(--color);color:var(--ink);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:700 calc(13px * var(--k))/1.1 Arial,sans-serif;white-space:nowrap}
 /* ===== Lombadas híbridas: identidade editorial + acentos gráficos individuais ===== */
 .b3d-spine{position:absolute}
-.b3d-spine .spine-kicker{
-  position:absolute;top:calc(7px * var(--k));left:50%;transform:translateX(-50%);
-  max-width:90%;font:600 calc(5.5px * var(--k))/1 Arial,sans-serif;
-  letter-spacing:.14em;opacity:.68;white-space:nowrap;
-}
 .b3d-spine .spine-title{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   display:block;max-width:92%;max-height:78%;overflow:hidden;text-overflow:ellipsis;
@@ -88,9 +83,7 @@
   width:100%;height:calc(9px * var(--k));bottom:calc(14px * var(--k));
   border:0;border-radius:0;background:var(--spine-accent);
 }
-.b3d-spine.spine-style-minimal .spine-kicker{font-size:calc(4.8px * var(--k));letter-spacing:.08em}
-.b3d-spine.has-image .spine-kicker,.b3d-spine.has-image .spine-title,
-.b3d-spine.has-image .spine-rule,.b3d-spine.has-image .spine-mark{display:none}
+.b3d-spine.has-image .spine-title,.b3d-spine.has-image .spine-rule,.b3d-spine.has-image .spine-mark{display:none}
 
 .b3d-fore{transform:rotateY(90deg) translateZ(calc(var(--w) * var(--k) / 2 - .5px));background:repeating-linear-gradient(90deg,#efe7d6 0 2px,#ddd3bf 2px 3px);box-shadow:inset 2px 0 0 var(--color),inset -2px 0 0 var(--color)}
 .b3d-top,.b3d-bottom{width:calc(var(--w) * var(--k));height:calc(var(--t) * var(--k));margin:calc(var(--t) * var(--k) / -2) 0 0 calc(var(--w) * var(--k) / -2)}
@@ -136,3 +129,12 @@
  #demoBooks .shelf-line{scroll-behavior:auto}
 }
 
+
+/* Lombada: apenas o título. Capa tipográfica: título + autoria real. */
+.b3d-cover .b3d-author{
+  display:block;max-width:100%;margin-top:auto;
+  font:600 calc(9px * var(--k))/1.2 Arial,sans-serif;
+  letter-spacing:.015em;text-align:center;text-transform:none;
+  white-space:normal;overflow-wrap:anywhere;opacity:.88;
+}
+.b3d-cover.has-image .b3d-author{display:none}

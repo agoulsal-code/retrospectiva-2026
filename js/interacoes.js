@@ -2,6 +2,7 @@
 (()=>{const base=document.getElementById('baseTab'),test=document.getElementById('testTab'),wrap=document.getElementById('demoWrap');const original=[...document.body.children].filter(e=>e!==wrap&&e!==document.querySelector('.demo-nav')&&e.tagName!=='SCRIPT'&&e.tagName!=='STYLE');function switchTab(on){wrap.classList.toggle('on',on);original.forEach(e=>e.hidden=on);base.setAttribute('aria-selected',String(!on));test.setAttribute('aria-selected',String(on));window.scrollTo(0,0)}base.onclick=()=>switchTab(false);test.onclick=()=>switchTab(true);document.querySelectorAll('.demo-switch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.demo-switch button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.demo-panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.panel))});const data=[
   {
     "title": "A Arte e a Bíblia",
+    "author": "Francis A. Schaeffer",
     "color": "#d46628",
     "ink": "#fff5df",
     "cover": null,
@@ -11,6 +12,7 @@
   },
   {
     "title": "A Desumanização",
+    "author": "Valter Hugo Mãe",
     "color": "#ad2428",
     "ink": "#fff",
     "cover": null,
@@ -20,6 +22,7 @@
   },
   {
     "title": "A Lâmina Mais Cortante",
+    "author": "Rebeca Sousa",
     "color": "#f4e2c4",
     "ink": "#111",
     "cover": null,
@@ -29,6 +32,7 @@
   },
   {
     "title": "E Eu Não Sou uma Mulher?",
+    "author": "Sojourner Truth",
     "color": "#cf4c31",
     "ink": "#fff",
     "cover": null,
@@ -38,6 +42,7 @@
   },
   {
     "title": "A Cor que Caiu do Espaço",
+    "author": "H. P. Lovecraft",
     "color": "#2265b3",
     "ink": "#fff",
     "cover": null,
@@ -47,6 +52,7 @@
   },
   {
     "title": "Sapiens",
+    "author": "Yuval Noah Harari",
     "color": "#ad2428",
     "ink": "#fff",
     "cover": null,
@@ -56,6 +62,7 @@
   },
   {
     "title": "A Arte da Guerra",
+    "author": "Sun Tzu",
     "color": "#f4e2c4",
     "ink": "#111",
     "cover": null,
@@ -65,6 +72,7 @@
   },
   {
     "title": "Capitães da Areia",
+    "author": "Jorge Amado",
     "color": "#242e70",
     "ink": "#fff",
     "cover": null,
@@ -74,6 +82,7 @@
   },
   {
     "title": "O Conto da Aia",
+    "author": "Margaret Atwood",
     "color": "#4a6b65",
     "ink": "#fff",
     "cover": null,
@@ -83,6 +92,7 @@
   },
   {
     "title": "Diário do Subsolo",
+    "author": "Fiódor Dostoiévski",
     "color": "#b9e44d",
     "ink": "#111",
     "cover": null,
@@ -92,6 +102,7 @@
   },
   {
     "title": "A Cabeça do Santo",
+    "author": "Socorro Acioli",
     "color": "#FFD500",
     "ink": "#171511",
     "cover": "imagens/capa-09.webp",
@@ -102,6 +113,7 @@
   },
   {
     "title": "Conversas sobre Política",
+    "author": "Rubem Alves",
     "color": "#f04335",
     "ink": "#fff",
     "cover": null,
@@ -111,6 +123,7 @@
   },
   {
     "title": "Um Sopro de Vida",
+    "author": "Clarice Lispector",
     "color": "#B6A39A",
     "ink": "#201A18",
     "cover": "imagens/capa-04.jpg",
@@ -121,6 +134,7 @@
   },
   {
     "title": "Blade Runner",
+    "author": "Philip K. Dick",
     "color": "#b9e44d",
     "ink": "#111",
     "cover": null,
@@ -130,6 +144,7 @@
   },
   {
     "title": "O Nariz",
+    "author": "Nikolai Gógol",
     "color": "#ff8aab",
     "ink": "#111",
     "cover": null,
@@ -139,6 +154,7 @@
   },
   {
     "title": "Vamos Comprar um Poeta",
+    "author": "Afonso Cruz",
     "color": "#f6a13e",
     "ink": "#241b16",
     "cover": null,
@@ -148,6 +164,7 @@
   },
   {
     "title": "Eu que Nunca Conheci os Homens",
+    "author": "Jacqueline Harpman",
     "color": "#F5E923",
     "ink": "#29166D",
     "cover": "imagens/capa-06.jpg",
@@ -158,6 +175,7 @@
   },
   {
     "title": "Até que Nada Mais Importe",
+    "author": "Luciano Subirá",
     "color": "#f04335",
     "ink": "#fff",
     "cover": null,
@@ -167,6 +185,7 @@
   },
   {
     "title": "Guia Prático do Eneagrama",
+    "author": "Beatrice Chestnut e Urânio Paes",
     "color": "#f6eb65",
     "ink": "#111",
     "cover": null,
@@ -176,6 +195,7 @@
   },
   {
     "title": "Duna",
+    "author": "Frank Herbert",
     "color": "#e0b8db",
     "ink": "#1b1620",
     "cover": null,
@@ -185,6 +205,7 @@
   },
   {
     "title": "Em Guarda",
+    "author": "William Lane Craig",
     "color": "#080B2D",
     "ink": "#F6F2E7",
     "cover": "imagens/capa-07.jpg",
@@ -195,6 +216,7 @@
   },
   {
     "title": "Sociedade do Cansaço",
+    "author": "Byung-Chul Han",
     "color": "#40367e",
     "ink": "#fff",
     "cover": null,
@@ -204,6 +226,7 @@
   },
   {
     "title": "Dieta da Poesia",
+    "author": "Afonso Cruz",
     "color": "#f6a13e",
     "ink": "#241b16",
     "cover": null,
@@ -213,6 +236,7 @@
   },
   {
     "title": "A Estrada",
+    "author": "Cormac McCarthy",
     "color": "#B0A6A1",
     "ink": "#211D1A",
     "cover": "imagens/capa-01.webp",
@@ -223,6 +247,7 @@
   },
   {
     "title": "Storytelling com Dados",
+    "author": "Cole Nussbaumer Knaflic",
     "color": "#F5F6F4",
     "ink": "#14558A",
     "cover": "imagens/capa-02.webp",
@@ -233,6 +258,7 @@
   },
   {
     "title": "O Animal Social",
+    "author": "Elliot Aronson e Joshua Aronson",
     "color": "#316879",
     "ink": "#F4A071",
     "cover": "imagens/capa-03.jpg",
@@ -243,6 +269,7 @@
   },
   {
     "title": "Drácula",
+    "author": "Bram Stoker",
     "color": "#4a6b65",
     "ink": "#fff",
     "cover": null,
@@ -252,6 +279,7 @@
   },
   {
     "title": "O Deus Pródigo",
+    "author": "Timothy Keller",
     "color": "#E9E66D",
     "ink": "#201C19",
     "cover": "imagens/capa-05.jpg",
@@ -262,6 +290,7 @@
   },
   {
     "title": "Fausto (adaptação)",
+    "author": "Del Candeias",
     "color": "#40367e",
     "ink": "#fff",
     "cover": null,
@@ -271,6 +300,7 @@
   },
   {
     "title": "A Coragem de Envelhecer",
+    "author": "Becca Levy",
     "color": "#d46628",
     "ink": "#fff5df",
     "cover": null,
@@ -280,6 +310,7 @@
   },
   {
     "title": "O Deus que Destrói Sonhos",
+    "author": "Rodrigo Bibo",
     "color": "#f1f0e9",
     "ink": "#141414",
     "cover": null,
@@ -289,6 +320,7 @@
   },
   {
     "title": "As Intermitências da Morte",
+    "author": "José Saramago",
     "color": "#cf4c31",
     "ink": "#fff",
     "cover": null,
@@ -298,6 +330,7 @@
   },
   {
     "title": "E Não Sobrou Nenhum",
+    "author": "Agatha Christie",
     "color": "#C51D50",
     "ink": "#F8EBDD",
     "cover": "imagens/capa-08.jpg",
@@ -337,7 +370,7 @@ function applyDisplayThicknessScale(){
   });
 }
 
-data.forEach(({title,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,pages},i)=>{
+data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,pages},i)=>{
   // A proporção entre livros continua baseada nas páginas; a escala de exibição
   // amplia o conjunto para ocupar melhor a largura disponível na tela.
   const baseThickness=getBookThickness(pages), h=195+(i*37%110), w=Math.round(h*.66);
@@ -355,8 +388,8 @@ data.forEach(({title,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,pages},
     <span class="b3d-face b3d-bottom"></span>
     <span class="b3d-face b3d-fore"></span>
     <span class="b3d-face b3d-top"></span>
-    <span class="b3d-face b3d-spine spine-style-${spineStyle}${spineUrl?' has-image':''}"><span class="spine-kicker">2026 · LEITURAS</span><span class="spine-title">${escapeHTML(title)}</span><span class="spine-rule"></span><span class="spine-mark" aria-hidden="true"></span></span>
-    <span class="b3d-face b3d-cover${coverUrl?' has-image':''}">${coverUrl?`<img class="b3d-cover-image" src="${escapeHTML(coverUrl)}" alt="" aria-hidden="true" draggable="false">`:''}<small>LEITURAS / 2026</small><strong>${escapeHTML(title)}</strong><small>CAPA · DEMONSTRAÇÃO</small></span>
+    <span class="b3d-face b3d-spine spine-style-${spineStyle}${spineUrl?' has-image':''}"><span class="spine-title">${escapeHTML(title)}</span><span class="spine-rule"></span><span class="spine-mark" aria-hidden="true"></span></span>
+    <span class="b3d-face b3d-cover${coverUrl?' has-image':''}">${coverUrl?`<img class="b3d-cover-image" src="${escapeHTML(coverUrl)}" alt="" aria-hidden="true" draggable="false">`:''}<strong>${escapeHTML(title)}</strong><small class="b3d-author">${escapeHTML(author)}</small></span>
   </span></span>`;
   row.appendChild(slot);
   const item={slot,book:slot.querySelector('.b3d-book'),title,baseThickness,width:w};
