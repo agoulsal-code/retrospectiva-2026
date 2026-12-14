@@ -183,8 +183,8 @@
 #demoBooks .b3d-slot.is-tilted.tilt-right{margin-right:var(--tilt-clearance,0px)}
 /* Ao selecionar, o livro fica reto para que a capa abra sem inclinação,
    retomando a pose apoiada quando ele se fecha. */
-#demoBooks .b3d-slot.is-tilted.is-active{transform:rotate(0deg)}
+#demoBooks .b3d-slot.is-tilted.is-active{transform:rotate(0deg);margin:0 calc(14px * var(--k))}
 @media(max-width:700px){
   #demoBooks .b3d-slot.is-tilted{transform:rotate(clamp(-5deg,var(--tilt,0deg),5deg))}
-  #demoBooks .b3d-slot.is-tilted.is-active{transform:rotate(0deg)}
+  #demoBooks .b3d-slot.is-tilted.is-active{transform:rotate(0deg);margin:0 calc(12px * var(--k))}
 }
