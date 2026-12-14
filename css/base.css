@@ -102,3 +102,72 @@ blockquote,blockquote p{font-family:var(--font-editorial);font-style:italic;font
 /* Texto narrativo da seção Expectativa vs. realidade */
 .expectativa-copy{max-width:790px;margin:0;font-size:clamp(17px,1.7vw,19px);line-height:1.65}
 @media(max-width:700px){.expectativa-copy{font-size:16px;line-height:1.65}}
+
+
+/* ===== O ano em números: painel carvão + gráfico mensal ===== */
+body>section.year-stats-section{
+  width:100%;max-width:none;margin:0;padding:clamp(42px,5.5vw,68px) clamp(20px,5vw,72px) 0;
+  box-sizing:border-box;border-top:0;background:#171719;color:#F2F2F0;
+}
+.year-stats-inner{width:100%;max-width:1120px;margin:0 auto}
+.year-stats-section h2{margin:0 0 28px;color:#F2F2F0}
+.year-stats-section .stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,34px);
+  margin:0 0 clamp(38px,5vw,54px);padding:0;
+}
+.year-stats-section .stat{
+  min-width:0;color:#D5D5D0;font-size:14px;line-height:1.35;
+}
+.year-stats-section .stat strong{
+  display:block;margin-bottom:7px;color:#F2F2F0;
+  font-family:var(--font-expressive);font-size:clamp(42px,5.5vw,66px);
+  font-weight:800;font-stretch:125%;letter-spacing:-.04em;line-height:.9;
+}
+.year-stats-section h3{
+  margin:0 0 18px;color:#F2F2F0;font-family:var(--font-calm);
+  font-size:clamp(16px,1.8vw,19px);font-weight:500;letter-spacing:.01em;
+}
+.year-stats-section .months{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;
+  gap:clamp(4px,.9vw,12px);height:190px;margin:0;padding:0;
+}
+.year-stats-section .month{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:8px;height:100%;min-width:0;color:#F2F2F0;font-size:12px;
+}
+.year-stats-section .month i{
+  display:flex;align-items:flex-start;justify-content:center;
+  width:min(100%,52px);max-width:52px;height:calc(36px + var(--count,0)*20px);
+  box-sizing:border-box;padding-top:8px;background:#B9E44D;color:#171719;
+  border-radius:1px;font-style:normal;
+}
+.year-stats-section .month em{
+  color:#171719;font-family:var(--font-expressive);font-size:clamp(12px,1.45vw,17px);
+  font-style:normal;font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:1;
+}
+.year-stats-section .month span{
+  color:#D5D5D0;font-family:var(--font-calm);font-size:11px;
+  font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+}
+.month-detail-stage{
+  min-height:clamp(300px,32vw,380px);margin-top:30px;
+}
+@media(max-width:700px){
+  body>section.year-stats-section{padding:38px 18px 0}
+  .year-stats-section h2{margin-bottom:24px}
+  .year-stats-section .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px;margin-bottom:36px}
+  .year-stats-section .stat{font-size:13px}
+  .year-stats-section .stat strong{font-size:clamp(40px,12vw,54px)}
+  .year-stats-section h3{margin-bottom:16px}
+  .year-stats-section .months{height:178px;gap:3px}
+  .year-stats-section .month{gap:7px}
+  .year-stats-section .month i{padding-top:7px;width:100%;height:calc(34px + var(--count,0)*19px)}
+  .year-stats-section .month em{font-size:clamp(11px,3.4vw,14px)}
+  .year-stats-section .month span{font-size:9px;letter-spacing:.035em}
+  .month-detail-stage{min-height:300px;margin-top:26px}
+}
+@media(max-width:360px){
+  body>section.year-stats-section{padding-inline:14px}
+  .year-stats-section .months{gap:2px}
+  .year-stats-section .month span{font-size:8px;letter-spacing:0}
+}
