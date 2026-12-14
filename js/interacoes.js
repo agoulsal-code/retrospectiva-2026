@@ -467,11 +467,11 @@ function buildTiltPlan(books,ratios){
   books.forEach((book,index)=>{
     if(index===0||index===books.length-1)return;
     const thickness=getBookThickness(book.pages||0);
-    if((book.pages||0)<160||thickness<15||ratios[index]<.72||ratios[index]>.94)return;
+    if((book.pages||0)<168||thickness<18||ratios[index]<.72||ratios[index]>.94)return;
     const leftDrop=ratios[index]-ratios[index-1];
     const rightDrop=ratios[index]-ratios[index+1];
     const drop=Math.max(leftDrop,rightDrop);
-    if(drop<.015)return;
+    if(drop<.008)return;
     candidates.push({index,side:leftDrop>=rightDrop?'left':'right',drop,random:random()});
   });
   const selected=[];
