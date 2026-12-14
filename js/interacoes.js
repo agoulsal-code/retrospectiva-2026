@@ -31,6 +31,17 @@
     "pages": 272
   },
   {
+    "title": "Em Guarda",
+    "author": "William Lane Craig",
+    "color": "#080B2D",
+    "ink": "#F6F2E7",
+    "cover": "imagens/capa-07.jpg",
+    "spine": null,
+    "spineAccent": "#9BA5C8",
+    "thickness": 25,
+    "pages": 320
+  },
+  {
     "title": "E Eu Não Sou uma Mulher?",
     "author": "Sojourner Truth",
     "color": "#cf4c31",
@@ -202,17 +213,6 @@
     "spine": null,
     "thickness": 34,
     "pages": 680
-  },
-  {
-    "title": "Em Guarda",
-    "author": "William Lane Craig",
-    "color": "#080B2D",
-    "ink": "#F6F2E7",
-    "cover": "imagens/capa-07.jpg",
-    "spine": null,
-    "spineAccent": "#9BA5C8",
-    "thickness": 25,
-    "pages": 320
   },
   {
     "title": "Sociedade do Cansaço",
@@ -430,10 +430,90 @@ function applyDisplayThicknessScale(){
   });
 }
 
+function seededRandom(seed){
+  let state=seed>>>0;
+  return ()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
+}
+// Sete grupos de 2 a 4 alturas próximas, separados por destaques altos e baixos.
+// A semente fixa mantém a mesma composição em todos os carregamentos.
+function buildHeightRatios(){
+  const random=seededRandom(20261214);
+  const groupSizes=[4,4,4,4,4,4,3];
+  const highlights=[
+    {min:.95,max:1},{min:.62,max:.70},
+    {min:.95,max:1},{min:.62,max:.70},
+    {min:.95,max:1},{min:.62,max:.70}
+  ];
+  const ratios=[];
+  groupSizes.forEach((size,groupIndex)=>{
+    const center=.765+random()*.14;
+    const sorted=Array.from({length:size},()=>Math.max(.75,Math.min(.92,center+(random()-.5)*.028))).sort((a,b)=>a-b);
+    let group;
+    if(groupIndex===6) group=[sorted[2],sorted[0],sorted[1]];
+    else if(groupIndex%2===0) group=[sorted[3],sorted[0],sorted[2],sorted[1]];
+    else group=[sorted[0],sorted[3],sorted[1],sorted[2]];
+    ratios.push(...group);
+    if(groupIndex<highlights.length){
+      const highlight=highlights[groupIndex];
+      ratios.push(highlight.min+random()*(highlight.max-highlight.min));
+    }
+  });
+  return ratios;
+}
+const heightRatios=buildHeightRatios();
+function buildTiltPlan(books,ratios){
+  const random=seededRandom(20261215);
+  const candidates=[];
+  books.forEach((book,index)=>{
+    if(index===0||index===books.length-1)return;
+    const thickness=getBookThickness(book.pages||0);
+    if((book.pages||0)<160||thickness<15||ratios[index]<.72||ratios[index]>.94)return;
+    const leftDrop=ratios[index]-ratios[index-1];
+    const rightDrop=ratios[index]-ratios[index+1];
+    const drop=Math.max(leftDrop,rightDrop);
+    if(drop<.015)return;
+    candidates.push({index,side:leftDrop>=rightDrop?'left':'right',drop,random:random()});
+  });
+  const selected=[];
+  [[1,10],[11,21],[22,31]].forEach(([start,end])=>{
+    const options=candidates.filter(c=>c.index>=start&&c.index<=end&&!selected.some(s=>Math.abs(s.index-c.index)<=1));
+    options.sort((a,b)=>b.drop-a.drop||a.random-b.random);
+    if(options.length)selected.push(options[0]);
+  });
+  candidates.sort((a,b)=>b.drop-a.drop||a.random-b.random);
+  candidates.forEach(candidate=>{
+    if(selected.length>=3)return;
+    if(!selected.some(s=>Math.abs(s.index-candidate.index)<=1)&&!selected.includes(candidate))selected.push(candidate);
+  });
+  const plan=new Map();
+  selected.slice(0,3).forEach(item=>plan.set(item.index,{side:item.side,angle:4+random()*5}));
+  return plan;
+}
+const tiltPlan=buildTiltPlan(data,heightRatios);
+function getShelfScale(){
+  const scale=parseFloat(getComputedStyle(row).getPropertyValue('--k'));
+  return Number.isFinite(scale)&&scale>0?scale:1;
+}
+function getMaxBookHeight(){
+  const shelfHeight=row.getBoundingClientRect().height||340;
+  return shelfHeight/getShelfScale()*.9;
+}
+function applyShelfHeightScale(){
+  const maxHeight=getMaxBookHeight();
+  items.forEach(item=>{
+    const h=Math.round(maxHeight*item.heightRatio);
+    const w=Math.round(h*.66);
+    item.height=h;item.width=w;
+    item.slot.style.setProperty('--h',h+'px');
+    item.slot.style.setProperty('--w',w+'px');
+    item.slot.style.setProperty('--open',(w+6)+'px');
+  });
+}
+
 data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,pages},i)=>{
   // A proporção entre livros continua baseada nas páginas; a escala de exibição
   // amplia o conjunto para ocupar melhor a largura disponível na tela.
-  const baseThickness=getBookThickness(pages), h=195+(i*37%110), w=Math.round(h*.66);
+  const baseThickness=getBookThickness(pages), h=Math.round(getMaxBookHeight()*heightRatios[i]), w=Math.round(h*.66);
   const t=Math.round(baseThickness*getDisplayThicknessScale());
   const a=OPEN_RY*Math.PI/180;
   const open=Math.ceil(w*Math.cos(a)+t*Math.sin(a))+6;
@@ -441,21 +521,28 @@ data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,
   slot.type='button'; slot.className='b3d-slot';
   const spineFit=fitSpineTypography(title,h,t);
   slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink};--spine-accent:${spineAccent||ink}`;
+  const tilt=tiltPlan.get(i);
+  if(tilt){
+    slot.classList.add('is-tilted');
+    slot.style.setProperty('--tilt',(tilt.side==='right'?tilt.angle:-tilt.angle).toFixed(2)+'deg');
+    slot.style.setProperty('--tilt-origin',tilt.side==='right'?'left bottom':'right bottom');
+  }
   if(spineUrl) slot.style.setProperty('--spine-img',`url("${spineUrl}")`);
   slot.setAttribute('aria-label','Selecionar '+title); slot.setAttribute('aria-pressed','false');
-  slot.innerHTML=`<span class="b3d-scene"><span class="b3d-book">
+  slot.innerHTML=`<span class="b3d-tilt"><span class="b3d-scene"><span class="b3d-book">
     <span class="b3d-face b3d-back"></span>
     <span class="b3d-face b3d-bottom"></span>
     <span class="b3d-face b3d-fore"></span>
     <span class="b3d-face b3d-top"></span>
     <span class="b3d-face b3d-spine spine-${spineFit.kind}${spineUrl?' has-image':''}"><span class="spine-title">${spineFit.lines.map(line=>'<span>'+escapeHTML(line)+'</span>').join('')}</span></span>
     <span class="b3d-face b3d-cover${coverUrl?' has-image':''}">${coverUrl?`<img class="b3d-cover-image" src="${escapeHTML(coverUrl)}" alt="" aria-hidden="true" draggable="false">`:''}<strong>${escapeHTML(title)}</strong><small class="b3d-author">${escapeHTML(author)}</small></span>
-  </span></span>`;
+  </span></span></span>`;
   slot.querySelector('.spine-title').style.setProperty('--spine-fit-size',spineFit.size.toFixed(2)+'px');
   row.appendChild(slot);
-  const item={slot,book:slot.querySelector('.b3d-book'),spine:slot.querySelector('.b3d-spine'),spineTitle:slot.querySelector('.spine-title'),title,height:h,baseThickness,width:w};
+  const item={slot,book:slot.querySelector('.b3d-book'),spine:slot.querySelector('.b3d-spine'),spineTitle:slot.querySelector('.spine-title'),title,height:h,heightRatio:heightRatios[i],baseThickness,width:w};
   items.push(item); slot.onclick=()=>select(item);
 });
+applyShelfHeightScale();
 applyDisplayThicknessScale();
 function updateSpineTypography(){
   const scale=getDisplayThicknessScale();
@@ -468,7 +555,7 @@ function updateSpineTypography(){
   });
 }
 document.fonts.ready.then(updateSpineTypography);
-window.addEventListener('resize',()=>{applyDisplayThicknessScale();updateSpineTypography()},{passive:true});
+window.addEventListener('resize',()=>{applyShelfHeightScale();applyDisplayThicknessScale();updateSpineTypography()},{passive:true});
 function clearScrub(){items.forEach(i=>{i.slot.classList.remove('is-scrubbing');i.book.style.removeProperty('--ry');i.book.style.removeProperty('--rx')})}
 function select(item){
   clearScrub();

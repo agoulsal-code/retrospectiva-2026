@@ -87,3 +87,8 @@ blockquote,blockquote p{font-family:var(--font-editorial);font-style:italic;font
   /* A altura acompanha o maior livro para evitar que o topo seja recortado */
   #demoBooks.book-row.motion-row{height:304px}
 }
+
+
+/* Texto narrativo da seção Expectativa vs. realidade */
+.expectativa-copy{max-width:790px;margin:0;font-size:clamp(17px,1.7vw,19px);line-height:1.65}
+@media(max-width:700px){.expectativa-copy{font-size:16px;line-height:1.65}}
