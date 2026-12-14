@@ -498,6 +498,22 @@ function getMaxBookHeight(){
   const shelfHeight=row.getBoundingClientRect().height||340;
   return shelfHeight/getShelfScale()*.9;
 }
+// Reserva o espaço ocupado pela lombada inclinada na altura do vizinho mais baixo.
+// A folga é calculada para cada largura de tela, sem alterar as espessuras.
+function applyTiltClearances(){
+  const k=getShelfScale();
+  const mobile=window.matchMedia('(max-width:700px)').matches;
+  const rowGap=parseFloat(getComputedStyle(row).columnGap)||3;
+  tiltPlan.forEach((tilt,index)=>{
+    const item=items[index];
+    const neighbor=items[index+(tilt.side==='right'?1:-1)];
+    if(!item||!neighbor)return;
+    const angle=Math.min(tilt.angle,mobile?5:9)*Math.PI/180;
+    const reach=neighbor.height*k*Math.tan(angle);
+    const clearance=Math.max(0,Math.ceil(reach+3-rowGap));
+    item.slot.style.setProperty('--tilt-clearance',clearance+'px');
+  });
+}
 function applyShelfHeightScale(){
   const maxHeight=getMaxBookHeight();
   items.forEach(item=>{
@@ -523,9 +539,10 @@ data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,
   slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink};--spine-accent:${spineAccent||ink}`;
   const tilt=tiltPlan.get(i);
   if(tilt){
-    slot.classList.add('is-tilted');
+    slot.classList.add('is-tilted','tilt-'+tilt.side);
     slot.style.setProperty('--tilt',(tilt.side==='right'?tilt.angle:-tilt.angle).toFixed(2)+'deg');
-    slot.style.setProperty('--tilt-origin',tilt.side==='right'?'left bottom':'right bottom');
+    // O canto inferior do lado da queda fica apoiado na linha de base.
+    slot.style.setProperty('--tilt-origin',tilt.side==='right'?'right bottom':'left bottom');
   }
   if(spineUrl) slot.style.setProperty('--spine-img',`url("${spineUrl}")`);
   slot.setAttribute('aria-label','Selecionar '+title); slot.setAttribute('aria-pressed','false');
@@ -544,6 +561,7 @@ data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,
 });
 applyShelfHeightScale();
 applyDisplayThicknessScale();
+applyTiltClearances();
 function updateSpineTypography(){
   const scale=getDisplayThicknessScale();
   items.forEach(item=>{
@@ -555,7 +573,7 @@ function updateSpineTypography(){
   });
 }
 document.fonts.ready.then(updateSpineTypography);
-window.addEventListener('resize',()=>{applyShelfHeightScale();applyDisplayThicknessScale();updateSpineTypography()},{passive:true});
+window.addEventListener('resize',()=>{applyShelfHeightScale();applyDisplayThicknessScale();applyTiltClearances();updateSpineTypography()},{passive:true});
 function clearScrub(){items.forEach(i=>{i.slot.classList.remove('is-scrubbing');i.book.style.removeProperty('--ry');i.book.style.removeProperty('--rx')})}
 function select(item){
   clearScrub();

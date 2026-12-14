@@ -171,15 +171,20 @@
 .book-selection strong{font:600 15px/1.25 var(--font-editorial)}
 @media(max-width:700px){.book-selection{justify-content:center;flex-wrap:wrap;gap:4px 8px;margin:8px 12px 0;text-align:center}.book-selection strong{font-size:14px}}
 
-/* Estante da capa: inclinações discretas com pivô no canto inferior da lombada. */
-.b3d-slot.is-tilted{
-  margin-left:3px;margin-right:3px;
+/* Pivô inferior encostado na linha de base e folga conforme a altura do vizinho.
+   A rotação é apenas visual; a abertura 3D e o afastamento continuam independentes. */
+#demoBooks .b3d-slot.is-tilted{
   transform:rotate(var(--tilt,0deg));
   transform-origin:var(--tilt-origin,50% 100%);
+  transition:transform .85s cubic-bezier(.2,.7,.2,1),
+    flex-basis .85s cubic-bezier(.2,.7,.2,1),margin .85s cubic-bezier(.2,.7,.2,1);
 }
+#demoBooks .b3d-slot.is-tilted.tilt-left{margin-left:var(--tilt-clearance,0px)}
+#demoBooks .b3d-slot.is-tilted.tilt-right{margin-right:var(--tilt-clearance,0px)}
+/* Ao selecionar, o livro fica reto para que a capa abra sem inclinação,
+   retomando a pose apoiada quando ele se fecha. */
+#demoBooks .b3d-slot.is-tilted.is-active{transform:rotate(0deg)}
 @media(max-width:700px){
-  .b3d-slot.is-tilted{
-    margin-left:2px;margin-right:2px;
-    transform:rotate(clamp(-5deg,var(--tilt,0deg),5deg));
-  }
+  #demoBooks .b3d-slot.is-tilted{transform:rotate(clamp(-5deg,var(--tilt,0deg),5deg))}
+  #demoBooks .b3d-slot.is-tilted.is-active{transform:rotate(0deg)}
 }
