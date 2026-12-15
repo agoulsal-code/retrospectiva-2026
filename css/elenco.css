@@ -35,3 +35,6 @@
 @keyframes elenco-flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(max-width:620px){#elenco .quebra-nota{right:-1%;bottom:-10%;width:30%;font-size:3.1cqw}#elenco .peca-rotulo{gap:4px}#elenco .quebra-status{margin:6px 0 0;flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){#elenco .peca-corpo{animation:none}#elenco .peca{transition:none}}
+
+/* peças embaralhadas perto da borda não criam rolagem lateral no celular */
+#elenco{overflow-x:clip}
