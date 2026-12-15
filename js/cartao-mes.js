@@ -125,10 +125,7 @@
   }
   function espalharCapas(indice,livros){
     camada.innerHTML="";
-    if(!livros.length){
-      const vazio=document.createElement("p");vazio.className="cartao-mes__vazio";
-      vazio.textContent="Um mês sem leituras concluídas.";camada.appendChild(vazio);return;
-    }
+    if(!livros.length)return;
     let sem=(indice+3)*9301+49297;
     const rnd=()=>{sem=(sem*16807)%2147483647;return sem/2147483647};
     const jit=a=>(rnd()*2-1)*a;
