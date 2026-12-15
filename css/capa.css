@@ -1,0 +1,151 @@
+/* ===== Capa-índice: "LEITURAS" gigante e um cartão por capítulo =====
+   Cores de destaque contidas: lima, cobalto e carmim. Os outros cartões
+   ficam em carvão e cinza claríssimo. */
+:root{--carvao:#171719;--cinza-claro:#F2F2F0;--lima:#C6F432;--cobalto:#1A2FA0;--carmim:#D4112E}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.capa{
+  position:relative;display:grid;grid-template-rows:auto auto 1fr;
+  min-height:min(100svh,940px);box-sizing:border-box;margin:0;
+  padding:clamp(28px,4vw,56px) clamp(18px,3.4vw,48px) clamp(30px,4vw,56px);
+  background:var(--cinza-claro);color:var(--carvao);overflow:hidden;isolation:isolate;
+}
+.capa-lbl{
+  font:500 11px/1.3 var(--font-calm);letter-spacing:.14em;text-transform:uppercase;
+}
+.capa-topo{justify-self:end}
+.capa-titulo{
+  margin:clamp(6px,1vw,14px) 0 0;color:var(--carvao);
+  font-family:var(--font-editorial);font-weight:400;
+  font-size:clamp(64px,22vw,340px);line-height:.8;letter-spacing:-.03em;
+  text-transform:uppercase;white-space:nowrap;
+}
+
+/* Cartões sobrepostos */
+.capa-cards{
+  position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-start;
+  margin-top:clamp(-60px,-3vw,-18px);padding:0 clamp(30px,3vw,50px) 0 0;
+}
+.capa-card{
+  --rot:0deg;--dy:0px;
+  position:relative;flex:0 0 auto;display:flex;flex-direction:column;justify-content:space-between;
+  width:clamp(150px,15.5vw,236px);aspect-ratio:5/7;box-sizing:border-box;
+  margin-left:clamp(-44px,-2.4vw,-16px);padding:clamp(14px,1.5vw,22px);
+  color:var(--cinza-claro);background:var(--carvao);text-decoration:none;
+  transform:translateY(var(--dy)) rotate(var(--rot));
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.capa-card:first-child{margin-left:0}
+/* o texto quebra antes da parte que o próximo cartão cobre */
+.capa-card:not(:last-child){padding-right:calc(clamp(14px,1.5vw,22px) + clamp(16px,2.4vw,44px))}
+.capa-card:nth-child(1){--rot:-7deg;--dy:14px}
+.capa-card:nth-child(2){--rot:4deg;--dy:44px}
+.capa-card:nth-child(3){--rot:-3deg;--dy:-6px}
+.capa-card:nth-child(4){--rot:6deg;--dy:34px}
+.capa-card:nth-child(5){--rot:-5deg;--dy:4px}
+.capa-card:nth-child(6){--rot:3deg;--dy:49px}
+/* Ao passar o mouse (ou focar pelo teclado), o cartão endireita e vem para a frente */
+.capa-card:hover,.capa-card:focus-visible{
+  z-index:10;transform:translateY(calc(var(--dy) - 22px)) rotate(0deg);
+}
+.capa-card:focus-visible{outline:2px solid var(--carvao);outline-offset:4px}
+.capa-card h3{
+  margin:0;font:600 clamp(18px,1.95vw,29px)/1.04 var(--font-editorial);color:inherit;
+}
+.capa-card h3 i{font-weight:500}
+.capa-card h3.sm{margin-top:10px;font-size:clamp(16px,1.65vw,24px)}
+.capa-num{
+  display:block;font:800 clamp(52px,6vw,88px)/.9 var(--font-expressive);
+  font-stretch:125%;letter-spacing:-.03em;
+}
+.capa-num-m{font-size:clamp(36px,3.9vw,58px)}
+
+.c-carvao{background:var(--carvao);color:var(--cinza-claro)}
+.c-lima{background:var(--lima);color:var(--carvao)}
+.c-cobalto{background:var(--cobalto);color:var(--cinza-claro)}
+.c-carmim{background:var(--carmim);color:var(--cinza-claro)}
+.c-cinza{background:var(--cinza-claro);color:var(--carvao);box-shadow:inset 0 0 0 1.5px var(--carvao)}
+
+.capa-data{
+  align-self:end;margin:clamp(40px,5vw,70px) 0 0;
+  font:400 clamp(22px,2.6vw,40px)/1.1 var(--font-calm);
+}
+.capa-lado{
+  position:absolute;right:clamp(14px,2vw,30px);bottom:clamp(30px,4vw,56px);
+  writing-mode:vertical-rl;transform:rotate(180deg);
+}
+
+/* ===== Estante logo depois da capa ===== */
+body>section.estante-section{
+  max-width:none;margin:0;padding:clamp(40px,5vw,72px) 0 clamp(30px,4vw,48px);
+  border-top:1.5px solid var(--carvao);background:var(--cinza-claro);color:var(--carvao);
+}
+.estante-cabecalho{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  max-width:1240px;margin:0 auto clamp(10px,2vw,24px);padding:0 clamp(18px,3.4vw,48px);
+}
+.estante-cabecalho h2{order:-1;margin:0;font-size:clamp(34px,4.4vw,60px);line-height:1}
+.estante-cabecalho h2 i{font-weight:500}
+.estante-section .hero-shelf{margin-top:0}
+.estante-section .lead{
+  max-width:680px;margin:20px auto 0;padding:0 22px;color:#34322e;
+  font:16px/1.55 var(--font-calm);text-align:center;
+}
+
+/* ===== Celular: os cartões viram um leque que desliza para o lado ===== */
+@media(max-width:700px){
+  .capa{min-height:0;padding:22px 0 30px}
+  .capa-topo,.capa-titulo,.capa-data{padding-inline:18px}
+  .capa-titulo{font-size:clamp(52px,21vw,150px);margin-top:18px}
+  .capa-cards{
+    justify-content:flex-start;margin-top:-18px;padding:26px 40px 48px 18px;
+    overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .capa-cards::-webkit-scrollbar{display:none}
+  .capa-card{width:min(54vw,210px);margin-left:-22px;scroll-snap-align:center}
+  .capa-card:not(:last-child){padding-right:36px}
+  .capa-card:nth-child(n){--dy:0px}
+  .capa-card:nth-child(odd){--rot:-4deg}
+  .capa-card:nth-child(even){--rot:3deg;--dy:16px}
+  .capa-card:hover,.capa-card:focus-visible{transform:translateY(var(--dy)) rotate(var(--rot))}
+  .capa-card h3{font-size:22px}
+  .capa-card h3.sm{font-size:18px}
+  .capa-num{font-size:58px}
+  .capa-num-m{font-size:44px}
+  .capa-data{margin-top:8px;font-size:20px}
+  .capa-lado{display:none}
+  .estante-cabecalho{flex-wrap:wrap}
+  .estante-section .hero-shelf{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.capa-card{transition:none}}
+
+/* ===== Título: "Minhas leituras em 2026" brincando com escala ===== */
+.capa-titulo{display:flex;flex-direction:column;align-items:flex-start;text-transform:none;font-size:inherit;line-height:1}
+.t-minhas{
+  margin:0 0 -.02em .06em;font:italic 400 clamp(30px,5.6vw,92px)/1 var(--font-editorial);letter-spacing:-.02em;
+}
+.t-linha{display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,24px);max-width:100%}
+.t-leituras{
+  font:400 clamp(56px,17.6vw,290px)/.8 var(--font-editorial);letter-spacing:-.03em;text-transform:uppercase;
+}
+.t-ano{
+  display:flex;flex-direction:column;align-items:flex-start;padding-top:.12em;
+  font:400 clamp(26px,5.4vw,90px)/.9 var(--font-editorial);letter-spacing:-.02em;
+}
+.t-em{font:400 .42em/1 var(--font-editorial);margin:0 0 .12em .04em}
+@media(max-width:700px){
+  .t-minhas{font-size:clamp(28px,9vw,54px)}
+  .t-linha{flex-direction:column;gap:0}
+  .t-leituras{font-size:clamp(52px,21vw,150px)}
+  .t-ano{flex-direction:row;align-items:baseline;gap:.25em;align-self:flex-end;padding:.1em 0 0;font-size:clamp(32px,11vw,64px)}
+  .t-em{font-size:.5em;margin:0}
+}
+
+/* ===== O acervo em fundo carvão ===== */
+body>section.estante-section{background:var(--carvao);color:var(--cinza-claro);border-top:0}
+.estante-section h2,.estante-section .estante-cabecalho{color:var(--cinza-claro)}
+.estante-section .lead{color:#D5D5D0}
+.estante-section .book-selection{color:var(--cinza-claro)}
+.estante-section .book-selection-label{opacity:.7}
+.estante-section .hero-shelf-viewport:focus-visible{outline:2px solid var(--cinza-claro);outline-offset:-2px}

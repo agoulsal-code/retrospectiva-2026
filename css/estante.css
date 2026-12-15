@@ -188,3 +188,8 @@
   #demoBooks .b3d-slot.is-tilted{transform:rotate(clamp(-5deg,var(--tilt,0deg),5deg))}
   #demoBooks .b3d-slot.is-tilted.is-active{transform:rotate(0deg);margin:0 calc(12px * var(--k))}
 }
+
+/* Deslocamento da fileira para o livro aberto nas pontas caber na janela */
+#demoBooks.book-row.motion-row{transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+#demoBooks.is-measuring,#demoBooks.is-measuring .b3d-slot,#demoBooks.is-measuring .b3d-book{transition:none!important}
+@media(prefers-reduced-motion:reduce){#demoBooks.book-row.motion-row{transition:none}}

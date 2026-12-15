@@ -3,7 +3,9 @@
 .livro-leque__btn:focus-visible{outline:2px solid #171719;outline-offset:4px}
 .livro-leque__btn svg{display:block;width:100%;height:auto;overflow:visible}
 .livro-leque__lift{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.livro-leque__btn:not(.is-open):hover .livro-leque__lift{transform:translateY(-8px)}
+
 .livro-leque__pct{font:700 26px Arial,sans-serif}
 .livro-leque__txt{font:700 12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.livro-leque__texto{max-width:760px;min-height:56px;margin:18px auto 0;padding:0 12px;box-sizing:border-box;color:#252525}
+.livro-leque__texto{max-width:760px;margin:0 0 8px;box-sizing:border-box;color:#252525}
+.livro-leque__texto p{margin:0 0 14px;font-size:clamp(16px,1.6vw,18px);line-height:1.65}
+.livro-leque__texto .livro-leque__dica{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6E6E70;margin:22px 0 0}

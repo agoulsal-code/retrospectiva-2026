@@ -62,10 +62,16 @@
   });
   const N = linhas.length;
   const rad = g => g * Math.PI / 180;
+  // Livro deitado na mesa: fechado, as páginas ficam empilhadas na horizontal (lombada à esquerda).
+  // Ao abrir, a capa de cima vira para a esquerda e as páginas vão atrás, formando o leque.
+  const ATRASO_PAG = .38; // quanto a última página espera a capa (0 a 1)
+  const passo = (i, t) => { const d = (linhas[i].a / 180) , ini = (1 - d) * ATRASO_PAG;
+    const x = Math.min(1, Math.max(0, (t - ini) / (1 - ATRASO_PAG))); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
   function geo(i, t) {
-    const L = linhas[i], off = (i / (N - 1) - .5) * T * (1 - t);
-    const a = 90 + (L.a - 90) * t, len = L.capa ? R + 12 : R * (1 + L.varia * t);
-    const bx = CX + off, by = CY;
+    const L = linhas[i], k = passo(i, t);
+    const pilha = (1 - i / (N - 1)) * T * (1 - k);          // altura na pilha (capa de cima no topo)
+    const a = L.a * k, len = L.capa ? R + 12 : R * (1 + L.varia * k);
+    const bx = CX - R / 2 * (1 - t), by = CY - pilha;        // o livro fechado fica centralizado e desliza ao abrir
     return { bx, by, fx: bx + Math.cos(rad(a)) * len, fy: by - Math.sin(rad(a)) * len, a, len: L.capa ? R : len };
   }
   const ponta = (g, r) => [g.bx + Math.cos(rad(g.a)) * r, g.by - Math.sin(rad(g.a)) * r];
@@ -147,7 +153,7 @@
   });
   function desenha(t) {
     const G = linhas.map((_, i) => geo(i, t));
-    G.forEach((p, i) => { const s = sLinhas[i]; s.setAttribute('x1', p.bx); s.setAttribute('y1', p.by); s.setAttribute('x2', p.fx); s.setAttribute('y2', p.fy); });
+    G.forEach((p, i) => { const s = sLinhas[i]; if (!linhas[i].capa) s.setAttribute('stroke-opacity', .22 + .78 * passo(i, t)); s.setAttribute('x1', p.bx); s.setAttribute('y1', p.by); s.setAttribute('x2', p.fx); s.setAttribute('y2', p.fy); });
     macos.forEach(([a, b], k) => sMacos[k].setAttribute('d', papel(G, a, b)));
     fatias.forEach((f, k) => {
       sFatias[k].setAttribute('d', cunha(G[f.esq], G[f.dir], R));
@@ -155,18 +161,18 @@
       if (sFotos[k]) sFotos[k].forma.setAttribute('d', cunha(G[f.esq], G[f.dir], R));
       sRotulos[k].setAttribute('opacity', Math.max(0, (t - .8) / .2));
     });
-    const h = T / 2 * (1 - t) + 9 * t + 4, bulge = 22 * (1 - t) + 9 * t;
-    sLombada.setAttribute('d', `M${CX - h},${CY} C${CX - h},${CY + bulge * 1.3} ${CX + h},${CY + bulge * 1.3} ${CX + h},${CY}`);
+    const top = G[0], base = G[N - 1], curva = 16 * (1 - t) + 4;
+    sLombada.setAttribute('d', `M${top.bx},${top.by} C${top.bx - curva},${top.by} ${base.bx - curva},${base.by} ${base.bx},${base.by}`);
   }
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let t = 0, alvo = 0, raf = 0, inicio = 0, de = 0;
+  let t = 0, alvo = 0, raf = 0, inicio = 0, de = 0, duracaoAtual = DURACAO;
   function anima(now) {
     if (!inicio) inicio = now;
-    const p = reduz ? 1 : Math.min(1, (now - inicio) / DURACAO);
+    const p = reduz ? 1 : Math.min(1, (now - inicio) / duracaoAtual);
     t = de + (alvo - de) * ease(p);
     desenha(t);
-    if (alvo && p >= .85 && !fotosPedidas) { fotosPedidas = true; timerFoto = setTimeout(() => mostraFotos(true), reduz ? 0 : ATRASO_FOTO); }
+    if (alvo === 1 && p >= .85 && !fotosPedidas) { fotosPedidas = true; timerFoto = setTimeout(() => mostraFotos(true), reduz ? 0 : ATRASO_FOTO); }
     if (p < 1) raf = requestAnimationFrame(anima);
   }
   let timerFoto = 0, fotosPedidas = false;
@@ -176,14 +182,19 @@
       f.img.style.transition = `opacity ${on ? FADE_FOTO : 150}ms ease`;
       f.img.style.opacity = on ? 1 : 0; });
   }
+  let aberto = false;
+  function vaiPara(v, dur) { alvo = v; de = t; inicio = 0; duracaoAtual = dur; cancelAnimationFrame(raf); raf = requestAnimationFrame(anima); }
   btn.addEventListener('click', () => {
-    alvo = alvo ? 0 : 1; de = t; inicio = 0;
+    aberto = !aberto;
     mostraFotos(false); fotosPedidas = false;
-    btn.classList.toggle('is-open', !!alvo);
-    btn.setAttribute('aria-pressed', String(!!alvo));
-    btn.setAttribute('aria-label', alvo ? 'Fechar o livro' : 'Abrir o livro e ver o gráfico');
-    cancelAnimationFrame(raf); raf = requestAnimationFrame(anima);
+    btn.classList.toggle('is-open', aberto);
+    btn.setAttribute('aria-pressed', String(aberto));
+    btn.setAttribute('aria-label', aberto ? 'Fechar o livro' : 'Abrir o livro e ver o gráfico');
+    vaiPara(aberto ? 1 : 0, DURACAO);
   });
+  // ao passar o mouse, a capa levanta um pouquinho
+  btn.addEventListener('pointerenter', e => { if (!aberto && e.pointerType === 'mouse' && !reduz) vaiPara(.07, 380); });
+  btn.addEventListener('pointerleave', () => { if (!aberto && !reduz) vaiPara(0, 380); });
   desenha(0);
   if (MODO_AJUSTE && sFotos.some(Boolean)) {
     const painel = document.createElement('pre');

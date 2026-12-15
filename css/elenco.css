@@ -1,0 +1,25 @@
+/* Elenco de apoio: quebra-cabeça */
+#elenco .elenco-copy{max-width:640px;margin:0 0 8px;font-size:clamp(16px,1.6vw,18px);line-height:1.65}
+#elenco .quebra-tabuleiro{position:relative;width:min(1300px,calc(100vw - 60px));margin-left:calc(50% - min(650px,(100vw - 60px)/2))!important;min-height:360px;margin:18px 0 6px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#elenco .quebra-moldura{position:absolute;border:1.5px dashed #9C9C9E;transition:border-color .5s ease}
+#elenco.quebra-completo .quebra-moldura{border-color:transparent}
+#elenco .peca{position:absolute;left:0;top:0;padding:0;margin:0;border:0;background:none;cursor:grab;touch-action:none;color:var(--tinta);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:2}
+#elenco .peca:focus-visible{outline:2px solid #D4112E;outline-offset:-10px}
+#elenco .peca.arrastando{cursor:grabbing;transition:none}
+#elenco .peca.pronta{cursor:default;z-index:1!important}
+#elenco .peca-corpo{position:absolute;inset:0;display:block;animation:elenco-flutua 4.2s ease-in-out infinite;animation-delay:var(--atraso)}
+#elenco .peca.arrastando .peca-corpo,#elenco .peca.pronta .peca-corpo{animation:none}
+#elenco .peca-forma{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#elenco .peca-rotulo{position:absolute;left:var(--P);top:var(--P);width:var(--S);height:var(--S);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:7%;box-sizing:border-box;text-align:center;font:800 12px/1.05 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase;pointer-events:none}
+#elenco .peca-rotulo>span{display:block;max-width:100%}
+#elenco .peca-rotulo img{width:46%;height:auto;max-height:46%;object-fit:contain}
+#elenco .peca-rotulo svg{width:34%;height:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#elenco .quebra-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#elenco .quebra-acoes button{font:500 15px/1 'Space Grotesk',sans-serif;color:#171719;background:transparent;border:1.5px solid #171719;padding:0 18px;min-height:44px;cursor:pointer;border-radius:0}
+#elenco .quebra-acoes button:hover{background:#171719;color:#F2F2F0}
+#elenco .quebra-acoes button:focus-visible{outline:2px solid #D4112E;outline-offset:3px}
+#elenco .quebra-status{margin:0 0 0 8px;font-size:14px;color:#6E6E70}
+#elenco.quebra-completo .quebra-status{color:#171719;font-weight:500}
+@keyframes elenco-flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:620px){#elenco .peca-rotulo{gap:4px}#elenco .quebra-status{margin:6px 0 0;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){#elenco .peca-corpo{animation:none}#elenco .peca{transition:none}}
