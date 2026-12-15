@@ -273,3 +273,13 @@ body>section.year-stats-section{
 @media(max-width:360px){
   .year-stats-section .month .month-name{font-size:8px}
 }
+
+/* Seleção do gráfico sem alterar a geometria das colunas. */
+.year-stats-section .month .month-name{position:relative;}
+.year-stats-section .month[aria-pressed="true"] .month-name::after{
+  position:absolute;left:0;right:0;bottom:-7px;margin:0;width:100%;height:2px;
+}
+.year-stats-section .month .month-bar{transition:opacity .2s ease,filter .2s ease;}
+.year-stats-section .month[aria-pressed="false"] .month-bar{opacity:.42;}
+.year-stats-section .month[aria-pressed="true"] .month-bar{opacity:1;}
+.year-stats-section .month:hover .month-bar{opacity:1;}
