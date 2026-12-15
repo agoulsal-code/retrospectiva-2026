@@ -86,12 +86,20 @@
   let mesAtual=MES_INICIAL,ativo=null,token=0;
   semana.innerHTML=SEMANA.map(d=>"<span>"+d+"</span>").join("");
   function livrosDoMes(indice){return LIVROS.filter(l=>l.mes===indice)}
+  let fichaVersao=0;
   function trocarPainel(conteudo){
-    const velho=painel.querySelector(".cartao-mes__ficha");
-    const novo=document.createElement("div");novo.className="cartao-mes__ficha is-entrando";novo.innerHTML=conteudo;
-    if(velho){velho.classList.add("is-saindo");window.setTimeout(()=>velho.remove(),450)}
-    painel.appendChild(novo);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>novo.classList.remove("is-entrando")));
+    // Apenas uma ficha pode existir. Nunca acumulamos as anteriores na troca.
+    const versao=++fichaVersao;
+    const novo=document.createElement("div");
+    novo.className="cartao-mes__ficha is-entrando";
+    novo.innerHTML=conteudo;
+    painel.replaceChildren(novo);
+    requestAnimationFrame(()=>{
+      if(versao!==fichaVersao||novo.parentNode!==painel)return;
+      requestAnimationFrame(()=>{
+        if(versao===fichaVersao&&novo.parentNode===painel)novo.classList.remove("is-entrando");
+      });
+    });
   }
   function resumo(indice){
     const livros=livrosDoMes(indice),n=livros.length;

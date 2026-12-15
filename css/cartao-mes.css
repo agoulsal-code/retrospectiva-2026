@@ -83,3 +83,12 @@
   .cartao-mes[data-modo="deslizar"].tem-ativo .cartao-mes__painel{max-height:700px;margin:32px 0 0}
 }
 @media(prefers-reduced-motion:reduce){.cartao-mes,.cartao-mes *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* O título do calendário precisa ser carvão sobre o próprio cartão claro.
+   A regra geral de h2 do painel carvão não deve sobrescrevê-lo. */
+.year-stats-section .cartao-mes__cartao .cartao-mes__nome{
+  color:#171719;opacity:1;visibility:visible;
+  font-family:var(--font-expressive,Archivo,Arial,sans-serif);
+  font-weight:800;display:block;position:relative;z-index:2;
+}
+.cartao-mes__ficha{position:relative}

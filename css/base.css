@@ -225,3 +225,51 @@ body>section.year-stats-section{
   .year-stats-section .months{gap:2px}
   .year-stats-section .month-name{font-size:8px;letter-spacing:0}
 }
+
+/* Correção da hierarquia interna do gráfico (desktop e celular).
+   Os números pertencem à própria barra, não à base do eixo. */
+.year-stats-section .month .month-plot{
+  position:relative;display:flex;align-items:flex-end;justify-content:center;
+  width:100%;min-width:0;flex:1 1 auto;min-height:0;
+}
+.year-stats-section .month .month-bar{
+  display:flex;position:relative;align-items:flex-start;justify-content:center;
+  width:min(100%,52px);height:calc(var(--count,0)*22px);
+  padding:6px 0 0;box-sizing:border-box;background:#F04335;
+  border-radius:1px 1px 0 0;min-height:0;
+}
+.year-stats-section .month .month-bar .month-count{
+  position:static;display:block;flex:none;
+  margin:0;padding:0;bottom:auto;line-height:1;
+  color:#2B130C;font-family:var(--font-expressive);
+  font-size:clamp(12px,1.45vw,17px);font-weight:800;
+  font-stretch:125%;letter-spacing:-.035em;text-transform:none;
+}
+.year-stats-section .month.is-zero .month-bar{
+  height:0;padding:0;background:transparent;overflow:visible;
+}
+.year-stats-section .month.is-zero .month-bar .month-count{
+  position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+  color:#F2F2F0;
+}
+.year-stats-section .month .month-name{
+  position:relative;display:block;flex:none;min-height:14px;
+  color:#D5D5D0;font-size:11px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;text-align:center;
+}
+.year-stats-section .month[aria-pressed="true"] .month-name{color:#F2F2F0}
+@media(max-width:700px){
+  .year-stats-section .month .month-bar{
+    height:calc(var(--count,0)*19px);padding-top:5px;
+  }
+  .year-stats-section .month .month-bar .month-count{
+    font-size:clamp(11px,3.4vw,14px);
+  }
+  .year-stats-section .month .month-name{
+    min-height:12px;font-size:9px;letter-spacing:0;
+  }
+  .year-stats-section .month.is-zero .month-bar{height:0;padding:0}
+}
+@media(max-width:360px){
+  .year-stats-section .month .month-name{font-size:8px}
+}
