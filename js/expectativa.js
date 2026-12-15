@@ -1,184 +1,206 @@
-/* Expectativa vs. realidade — lista riscada + post-its */
+/* Expectativa vs. realidade — dois círculos: o que planejei e o que li */
 (function(){
 /* =====================================================================
    DADOS E AJUSTES — é só mexer aqui
    ===================================================================== */
 
-/* A lista que eu fiz em janeiro.
-   PROVISÓRIO: falta a lista real de janeiro (Mateus vai mandar). lido: true = estava na lista e eu li (sai riscado).
-   ATENÇÃO: protótipo. Quais 11 livros estavam na lista é um palpite, e os 24 não lidos
-   são nomes de exemplo. Troque pela sua lista real. Os números do título se ajustam sozinhos. */
+/* A minha lista de livros planejados para o ano.
+   lido: true = estava na lista e eu li.
+   Os números se ajustam sozinhos. */
 const PLANEJADOS = [
-  { titulo: 'Cem Anos de Solidão' },
-  { titulo: 'Duna', lido: true },
-  { titulo: 'Grande Sertão: Veredas' },
-  { titulo: 'Ensaio sobre a Cegueira' },
-  { titulo: 'O Conto da Aia', lido: true },
-  { titulo: 'Torto Arado' },
-  { titulo: 'Orgulho e Preconceito' },
-  { titulo: 'Sapiens', lido: true },
-  { titulo: 'Crime e Castigo' },
-  { titulo: 'Rápido e Devagar' },
-  { titulo: 'Capitães da Areia', lido: true },
-  { titulo: 'O Mestre e Margarida' },
-  { titulo: 'Memórias Póstumas de Brás Cubas' },
-  { titulo: 'Diário do Subsolo', lido: true },
-  { titulo: 'Hábitos Atômicos' },
-  { titulo: 'Mero Cristianismo' },
-  { titulo: 'A Hora da Estrela' },
-  { titulo: 'Drácula', lido: true },
-  { titulo: '1984' },
-  { titulo: 'Os Irmãos Karamázov' },
-  { titulo: 'E Não Sobrou Nenhum', lido: true },
-  { titulo: 'Frankenstein' },
-  { titulo: 'O Peso da Glória' },
-  { titulo: 'As Intermitências da Morte', lido: true },
-  { titulo: 'Admirável Mundo Novo' },
-  { titulo: 'O Iluminado' },
-  { titulo: 'Sociedade do Cansaço', lido: true },
-  { titulo: 'Fahrenheit 451' },
-  { titulo: 'Homo Deus' },
-  { titulo: 'A Estrada', lido: true },
-  { titulo: 'O Sol é Para Todos' },
-  { titulo: 'Middlemarch' },
-  { titulo: 'Blade Runner', lido: true },
-  { titulo: 'A Revolução dos Bichos' },
-  { titulo: 'Guerra e Paz' }
+  // os 26 que ficaram para depois
+  { titulo: "Inteligência Humilhada", autor: "Jonas Madureira" },
+  { titulo: "O Príncipe", autor: "Nicolau Maquiavel" },
+  { titulo: "Jane Eyre", autor: "Charlotte Brontë" },
+  { titulo: "O Jesus que as Mulheres Viram", autor: "Rebecca McLaughlin" },
+  { titulo: "O que Há de Errado com o Mundo", autor: "G. K. Chesterton" },
+  { titulo: "Confissões", autor: "Santo Agostinho" },
+  { titulo: "Depois da Virtude", autor: "Alasdair MacIntyre" },
+  { titulo: "A Origem: Quatro Visões Cristãs sobre Criação, Evolução e Design Inteligente", autor: "Ken Ham, Hugh Ross, Deborah B. Haarsma e Stephen C. Meyer" },
+  { titulo: "Uma Breve História do Tempo", autor: "Stephen Hawking" },
+  { titulo: "O Capital no Século XXI", autor: "Thomas Piketty" },
+  { titulo: "A Lei", autor: "Frédéric Bastiat" },
+  { titulo: "Um, Nenhum e Cem Mil", autor: "Luigi Pirandello" },
+  { titulo: "Modernidade Líquida", autor: "Zygmunt Bauman" },
+  { titulo: "A Revolução da Glicose", autor: "Jessie Inchauspé" },
+  { titulo: "O Evangelho Maltrapilho", autor: "Brennan Manning" },
+  { titulo: "O Hobbit", autor: "J. R. R. Tolkien" },
+  { titulo: "Prisioneiros da Geografia", autor: "Tim Marshall" },
+  { titulo: "O Caminho da Servidão", autor: "Friedrich Hayek" },
+  { titulo: "Validação", autor: "Caroline Fleck" },
+  { titulo: "A Riqueza das Nações", autor: "Adam Smith" },
+  { titulo: "O Fim dos Empregos", autor: "Jeremy Rifkin" },
+  { titulo: "O Universo numa Casca de Noz", autor: "Stephen Hawking" },
+  { titulo: "Economia: Modo de Usar", autor: "Ha-Joon Chang" },
+  { titulo: "Uma Breve História de Quase Tudo", autor: "Bill Bryson" },
+  { titulo: "A Natureza do Bem", autor: "Santo Agostinho" },
+  { titulo: "Formação Econômica do Brasil", autor: "Celso Furtado" },
+  // os 12 que estavam na lista e eu li
+  { titulo: "Conversas sobre Política", autor: "Rubem Alves", lido: true },
+  { titulo: "Diário do Subsolo", autor: "Fiódor Dostoiévski", lido: true },
+  { titulo: "Sapiens", autor: "Yuval Noah Harari", lido: true },
+  { titulo: "As Intermitências da Morte", autor: "José Saramago", lido: true },
+  { titulo: "Sociedade do Cansaço", autor: "Byung-Chul Han", lido: true },
+  { titulo: "Duna", autor: "Frank Herbert", lido: true },
+  { titulo: "O Conto da Aia", autor: "Margaret Atwood", lido: true },
+  { titulo: "O Animal Social", autor: "Elliot Aronson", lido: true },
+  { titulo: "O Deus Pródigo", autor: "Timothy Keller", lido: true },
+  { titulo: "Um Sopro de Vida", autor: "Clarice Lispector", lido: true },
+  { titulo: "E Não Sobrou Nenhum", autor: "Agatha Christie", lido: true },
+  { titulo: "Em Guarda", autor: "William Lane Craig", lido: true }
 ];
 
 /* Os livros que eu li sem ter planejado: viram post-its.
-   (Da planilha leituras_2026_categorias_novas.xlsx: os 33 lidos menos os 11 riscados acima.) */
+   (Os 33 lidos menos os 12 que estavam na lista acima.) */
 const FORA_DA_LISTA = [
-  'Dieta da Poesia', 'A Arte e a Bíblia', 'A Desumanização', 'A Lâmina Mais Cortante',
-  'Conversas sobre Política', 'Storytelling com Dados', 'O Animal Social', 'Um Sopro de Vida',
-  'O Deus Pródigo', 'E Eu Não Sou uma Mulher?', 'A Cor que Caiu do Espaço', 'O Nariz',
-  'Fausto', 'Vamos Comprar um Poeta', 'A Coragem de Envelhecer', 'Eu que Nunca Conheci os Homens',
-  'A Arte da Guerra', 'Até que Nada Mais Importe', 'Guia Prático do Eneagrama',
-  'O Deus que Destrói Sonhos', 'Em Guarda', 'A Cabeça do Santo'
+  'A Cabeça do Santo',
+  'Guia Prático do Eneagrama',
+  'O Deus que Destrói Sonhos',
+  'A Arte da Guerra',
+  'Até que Nada Mais Importe',
+  'Capitães da Areia',
+  'Fausto',
+  'Vamos Comprar um Poeta',
+  'A Coragem de Envelhecer',
+  'Eu que Nunca Conheci os Homens',
+  'E Eu Não Sou uma Mulher?',
+  'A Cor que Caiu do Espaço',
+  'Blade Runner',
+  'O Nariz',
+  'Storytelling com Dados',
+  'Drácula',
+  'A Lâmina Mais Cortante',
+  'A Arte e a Bíblia',
+  'A Estrada',
+  'A Desumanização',
+  'Dieta da Poesia'
 ];
 
 const AJUSTES = {
-  CORES_POSTIT: ['#C6F432', '#C6F432', '#CBA6F7'], // sorteadas nessa proporção (2 lima : 1 lilás)
-  GIRO_MAX: 7,          // inclinação máxima dos post-its, em graus
+  GIRO_MAX: 9,          // inclinação máxima dos post-its, em graus
   SEMENTE: 7,           // troque o número para sortear outra arrumação
-  RISCO_MS: 380,        // intervalo entre um risco e outro
-  POSTIT_MS: 140,       // intervalo entre um post-it e outro
-  PAUSA_MS: 700         // respiro entre o último risco e o primeiro post-it
+  POSTIT_MS: 55         // intervalo entre um post-it e outro
 };
 
 {
-  const raiz=document.getElementById('expectativa'); if(!raiz) return;
-  const $ = s => raiz.querySelector(s);
+  const raiz = document.getElementById('expectativa'); if (!raiz) return;
+  const venn = raiz.querySelector('#venn'); if (!venn) return;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const lidos = PLANEJADOS.filter(l => l.lido).length;
+  const DEPOIS = PLANEJADOS.filter(l => !l.lido).map(l => l.titulo);
+  const LIDOS = PLANEJADOS.filter(l => l.lido).length;
+  raiz.querySelector('#v-n-a').textContent = DEPOIS.length;
+  raiz.querySelector('#v-n-meio').textContent = LIDOS;
+  raiz.querySelector('#v-n-b').textContent = FORA_DA_LISTA.length;
 
+  // duas arrumações, em unidades de uma caixa de 1000 de largura
+  const LAYOUT = {
+    web: { W: 1000, H: 588, r: 294, a: [294, 294], b: [706, 294], s: 26, dist: 46,
+           texto: [[200, 212, 130, 72], [800, 212, 130, 72]] },          // [cx, cy, meia largura, meia altura]
+    cel: { W: 1000, H: 1400, r: 420, a: [500, 420], b: [500, 980], s: 54, dist: 92,
+           texto: [[500, 182, 170, 100], [500, 1218, 170, 100]] }
+  };
 
+  const svg = venn.querySelector('.venn-svg');
+  const camada = venn.querySelector('#v-pis');
+  const dica = venn.querySelector('#v-dica');
+  const itens = [
+    ...DEPOIS.map(t => ({ t, tipo: 'depois', autor: (PLANEJADOS.find(l => l.titulo === t) || {}).autor })),
+    ...FORA_DA_LISTA.map(t => ({ t, tipo: 'sem' }))
+  ];
+  camada.innerHTML = itens.map(it =>
+    `<button type="button" class="v-pi ${it.tipo}" aria-label="${esc(it.t)}, ${it.tipo === 'depois' ? 'ficou para depois' : 'entrou sem convite'}"></button>`).join('');
+  const bts = [...camada.children];
 
-  $('#lista').innerHTML = PLANEJADOS.map((l, i) =>
-    `<li data-lido="${l.lido ? 1 : 0}"><span class="n">${String(i + 1).padStart(2, '0')}</span>` +
-    `<span class="caixa" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></span>` +
-    `<span class="t">${esc(l.titulo)}</span>${l.lido ? '<span class="sr"> (lido)</span>' : ''}</li>`
-  ).join('');
+  function sorteia(L) {
+    let sem = AJUSTES.SEMENTE * 9301 + 49297;
+    const rand = () => (sem = (sem * 9301 + 49297) % 233280) / 233280;
+    const d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
+    const pontos = [];
+    const lado = (dono, outro, caixa, n) => {
+      const res = []; let dist = L.dist, tent = 0;
+      while (res.length < n) {
+        if (++tent > 4000) { dist *= .9; tent = 0; }
+        const p = [dono[0] + (rand() * 2 - 1) * L.r, dono[1] + (rand() * 2 - 1) * L.r];
+        if (d2(p, dono) > (L.r - L.s * 1.1) ** 2) continue;               // dentro do próprio círculo
+        if (d2(p, outro) < (L.r + L.s * .9) ** 2) continue;               // fora do outro
+        if (Math.abs(p[0] - caixa[0]) < caixa[2] && Math.abs(p[1] - caixa[1]) < caixa[3]) continue; // longe do número
+        if (res.some(q => d2(p, q) < dist * dist)) continue;
+        res.push(p);
+      }
+      return res;
+    };
+    pontos.push(...lado(L.a, L.b, L.texto[0], DEPOIS.length), ...lado(L.b, L.a, L.texto[1], FORA_DA_LISTA.length));
+    return pontos.map(p => [p, ((rand() * 2 - 1) * AJUSTES.GIRO_MAX).toFixed(1)]);
+  }
 
-  // sorteio com semente, para a arrumação ser sempre a mesma
-  let semente = AJUSTES.SEMENTE * 9301 + 49297;
-  const rand = () => (semente = (semente * 9301 + 49297) % 233280) / 233280;
-  const giros = FORA_DA_LISTA.map(() => (rand() * 2 - 1) * AJUSTES.GIRO_MAX);
-  const cores = FORA_DA_LISTA.map(() => AJUSTES.CORES_POSTIT[Math.floor(rand() * AJUSTES.CORES_POSTIT.length)]);
-  const jit = FORA_DA_LISTA.map(() => [rand(), rand()]);
-  const ordemCelulas = Array.from({ length: 64 }, (_, i) => [i, rand()]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
-
-  const camada = $('#postits');
-  camada.innerHTML = FORA_DA_LISTA.map((t, i) =>
-    `<button type="button" class="postit" style="--r:${giros[i].toFixed(2)}deg;background:${cores[i]}"><span>${esc(t)}</span></button>`
-  ).join('');
-  const postits = [...camada.children];
-  const itens = [...raiz.querySelectorAll('#lista li[data-lido="1"]')];
-
-  // posiciona os post-its numa grade com folga, espalhados pela folha e passando das bordas
-  function posicionar() {
-    const W = camada.clientWidth, H = camada.clientHeight;
-    const s = W < 520 ? 84 : W < 760 ? 100 : 120;
-    const n = postits.length;
-    let cols = Math.max(3, Math.round(Math.sqrt(n * W / H)));
-    let rows = Math.ceil(n / cols);
-    while (cols * rows < n) rows++;
-    const cw = W / cols, ch = H / rows;
-    const usadas = ordemCelulas.filter(c => c < cols * rows).slice(0, n).sort((a, b) => a - b);
-    postits.forEach((p, i) => {
-      const c = usadas[i], cx = c % cols, cy = Math.floor(c / cols);
-      const fx = Math.max(0, cw - s), fy = Math.max(0, ch - s);
-      let x = cx * cw + fx * jit[i][0], y = cy * ch + fy * jit[i][1];
-      x = Math.min(Math.max(x, -6), W - s + 6);
-      y = Math.min(Math.max(y, -6), H - s + 6);
-      p.style.setProperty('--s', s + 'px');
-      p.style.left = x + 'px';
-      p.style.top = y + 'px';
-      ajustarTexto(p, s);
+  let atual = '', fixo = null;
+  function desenha() {
+    const k = matchMedia('(max-width:700px)').matches ? 'cel' : 'web';
+    if (k === atual) return; atual = k;
+    const L = LAYOUT[k];
+    // mede onde os números ficaram de fato, para os post-its não caírem em cima deles
+    const vr = venn.getBoundingClientRect();
+    if (vr.width > 0) ['.v-num-a', '.v-num-b'].forEach((sel, i) => {
+      const r = venn.querySelector(sel).getBoundingClientRect(), u = L.W / vr.width, pad = L.s * .9;
+      L.texto[i] = [((r.left + r.right) / 2 - vr.left) * u, ((r.top + r.bottom) / 2 - vr.top) * u,
+                    r.width / 2 * u + pad, r.height / 2 * u + pad];
     });
+    svg.setAttribute('viewBox', `0 0 ${L.W} ${L.H}`);
+    const len = (2 * Math.PI * L.r).toFixed(0);
+    svg.innerHTML =
+      `<defs><clipPath id="exp-cl"><circle cx="${L.a[0]}" cy="${L.a[1]}" r="${L.r}"/></clipPath></defs>` +
+      `<circle class="lente" cx="${L.b[0]}" cy="${L.b[1]}" r="${L.r}" clip-path="url(#exp-cl)"/>` +
+      `<circle class="c a" style="--len:${len}" cx="${L.a[0]}" cy="${L.a[1]}" r="${L.r}" pathLength="${len}"/>` +
+      `<circle class="c b" style="--len:${len}" cx="${L.b[0]}" cy="${L.b[1]}" r="${L.r}" pathLength="${len}"/>`;
+    sorteia(L).forEach(([p, r], i) => {
+      const b = bts[i];
+      b.style.left = (p[0] / L.W * 100) + '%';
+      b.style.top = (p[1] / L.H * 100) + '%';
+      b.style.setProperty('--r', r + 'deg');
+      b.style.setProperty('--s', 'calc(' + (L.s / L.W * 100).toFixed(2) + 'cqw)');
+    });
+    esconde();
   }
+  venn.style.containerType = 'inline-size';
+  desenha();
+  document.fonts && document.fonts.ready.then(() => { atual = ''; desenha(); });
+  matchMedia('(max-width:700px)').addEventListener('change', desenha);
 
-  // diminui a letra até o título caber sem quebrar palavra
-  function ajustarTexto(p, s) {
-    const span = p.firstChild;
-    let f = s >= 120 ? 15 : s >= 100 ? 13 : 11;
-    p.style.fontSize = f + 'px';
-    p.style.fontStretch = '';
-    const estoura = () => span.scrollWidth > span.clientWidth + 1 || span.offsetHeight > s * .8;
-    while (f > 8.5 && estoura()) { f -= .5; p.style.fontSize = f + 'px'; }
-    if (estoura()) { // palavra comprida demais: estreita a letra antes de diminuir mais
-      p.style.fontStretch = '100%'; f = s >= 100 ? 12 : 10.5; p.style.fontSize = f + 'px';
-      while (f > 7.5 && estoura()) { f -= .5; p.style.fontSize = f + 'px'; }
-    }
+  // nome do livro ao passar o mouse, focar ou tocar
+  function mostra(b) {
+    const it = itens[bts.indexOf(b)];
+    dica.innerHTML = esc(it.t) + (it.autor ? '<em>' + esc(it.autor) + '</em>' : '') + '<small>' + (it.tipo === 'depois' ? 'Ficou para depois' : 'Entrou sem convite') + '</small>';
+    dica.className = 'v-dica ' + it.tipo;
+    dica.style.left = b.style.left; dica.style.top = b.style.top;
+    dica.hidden = false;
+    // não deixa o balão sair pelas bordas
+    const vr = venn.getBoundingClientRect(), w = dica.offsetWidth, x = parseFloat(b.style.left) / 100 * vr.width;
+    dica.style.left = Math.min(Math.max(x, w / 2 + 2), vr.width - w / 2 - 2) + 'px';
+    bts.forEach(x => x.classList.toggle('sel', x === b));
   }
-
-  const ro = new ResizeObserver(posicionar);
-  ro.observe(camada);
-  document.fonts && document.fonts.ready.then(posicionar);
-
-  // animação: risca um a um, respira, e os post-its entram
-  let timers = [];
-  const limpar = () => { timers.forEach(clearTimeout); timers = []; };
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function tocar() {
-    limpar();
-    itens.forEach(li => li.classList.remove('feito'));
-    postits.forEach(p => p.classList.remove('dentro', 'reto'));
-    if (calmo) {
-      itens.forEach(li => li.classList.add('feito'));
-      postits.forEach(p => p.classList.add('dentro'));
-      return;
-    }
-    let t = 500;
-    itens.forEach(li => { timers.push(setTimeout(() => li.classList.add('feito'), t)); t += AJUSTES.RISCO_MS; });
-    t += AJUSTES.PAUSA_MS;
-    postits.forEach(p => { timers.push(setTimeout(() => p.classList.add('dentro'), t)); t += AJUSTES.POSTIT_MS; });
-  }
-
-  const io = new IntersectionObserver(es => {
-    if (es.some(e => e.isIntersecting)) { io.disconnect(); tocar(); }
-  }, { threshold: .3 });
-  io.observe($('#quadro'));
-
-  $('#b-rever').addEventListener('click', () => {
-    $('#quadro').classList.remove('escondidos');
-    $('#b-tirar').setAttribute('aria-pressed', 'false');
-    $('#b-tirar').textContent = 'Tirar os post-its';
-    tocar();
-  });
-  $('#b-tirar').addEventListener('click', e => {
-    const fora = $('#quadro').classList.toggle('escondidos');
-    e.currentTarget.setAttribute('aria-pressed', String(fora));
-    e.currentTarget.textContent = fora ? 'Devolver os post-its' : 'Tirar os post-its';
-  });
+  function esconde() { dica.hidden = true; bts.forEach(x => x.classList.remove('sel')); fixo = null; }
+  camada.addEventListener('mouseover', e => { const b = e.target.closest('.v-pi'); if (b) mostra(b); });
+  camada.addEventListener('mouseout', e => { if (!fixo && e.target.closest('.v-pi')) esconde(); else if (fixo) mostra(fixo); });
+  camada.addEventListener('focusin', e => { const b = e.target.closest('.v-pi'); if (b) mostra(b); });
+  camada.addEventListener('focusout', () => { if (!fixo) esconde(); });
   camada.addEventListener('click', e => {
-    const p = e.target.closest('.postit');
-    if (!p) return;
-    const estava = p.classList.contains('reto');
-    postits.forEach(x => x.classList.remove('reto'));
-    if (!estava) p.classList.add('reto');
+    const b = e.target.closest('.v-pi'); if (!b) return;
+    if (fixo === b) { esconde(); return; }
+    fixo = b; mostra(b);
   });
+  document.addEventListener('click', e => { if (fixo && !e.target.closest('#v-pis')) esconde(); });
+
+  // entrada: os círculos se desenham, depois os post-its caem um a um
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    venn.classList.add('on');
+    if (calmo) { bts.forEach(b => b.classList.add('dentro')); return; }
+    const ordem = bts.map((b, i) => [b, Math.sin(i * 12.9898) * 43758.5453 % 1]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+    ordem.forEach((b, i) => setTimeout(() => b.classList.add('dentro'), 1500 + i * AJUSTES.POSTIT_MS));
+  }, { threshold: .3 });
+  io.observe(venn);
 }
 
 })();

@@ -1,17 +1,19 @@
 (function () {
   // ============ DADOS: edite aqui ============
+  // cores da paleta, as mesmas das categorias no calendário do mês
   // rótulo, porcentagem (não precisa somar 100: o gráfico normaliza) e cor da fatia
   // 33 livros lidos em 2026 (planilha leituras_2026). pct = nº de livros; o gráfico calcula o %
   // imagem (opcional): link da foto que preenche a fatia, ex.: imagem: '/img/ficcao.jpg'.
   // Se qualquer fatia tiver foto, todos os textos vão para fora do leque.
   // foco: [x, y] (0 a 1) = ponto da foto a centralizar na fatia; zoom: aproxima a foto (ex.: 1.5)
+  // ordem: da maior para a menor fatia, para a diferença entre elas ficar visível
   const DADOS = [
-    { rotulo: 'Ficção literária',            pct: 9, cor: '#ff542e', imagem: 'imagens/generos/ficcao_literaria.webp?v=20261214-2', foco: [.35, .38], zoom: 1 }, // Dieta da Poesia, A Desumanização, Um Sopro de Vida, O Nariz, Capitães da Areia, As Intermitências da Morte, Diário do Subsolo, A Cabeça do Santo, Fausto (adaptação)
-    { rotulo: 'Comportamento e carreira',    pct: 5, cor: '#e0b8db', imagem: 'imagens/generos/comportamento_carreira.webp?v=20261214-2', foco: [.42, .72], zoom: 1.6 }, // O Animal Social, A Coragem de Envelhecer, Guia Prático do Eneagrama, Storytelling com Dados, A Arte da Guerra
-    { rotulo: 'Distopia e ficção científica', pct: 6, cor: '#f6a13e', imagem: 'imagens/generos/distopia.webp?v=20261214-2' }, // A Estrada, O Conto da Aia, Eu que Nunca Conheci os Homens, Vamos Comprar um Poeta, Duna, Blade Runner
-    { rotulo: 'Sociedade e história',        pct: 4, cor: '#f6eb65', imagem: 'imagens/generos/sociedade.webp?v=20261214-2', foco: [.6, .45], zoom: 1.4 }, // Sapiens, E Eu Não Sou uma Mulher?, Conversas sobre Política, Sociedade do Cansaço
-    { rotulo: 'Terror, mistério e fantasia', pct: 4, cor: '#ff8aab', imagem: 'imagens/generos/terror_misterio_fantasia.webp?v=20261214-2', foco: [.32, .44], zoom: 1.5 }, // Drácula, A Cor que Caiu do Espaço, E Não Sobrou Nenhum, A Lâmina Mais Cortante
-    { rotulo: 'Fé cristã',                   pct: 5, cor: '#b9e44d', imagem: 'imagens/generos/fe_crista.webp?v=20261214-2' }, // Em Guarda, O Deus Pródigo, A Arte e a Bíblia, Até que Nada Mais Importe, O Deus que Destrói Sonhos
+    { rotulo: 'Ficção literária',            pct: 9, cor: '#FCA47E', imagem: 'imagens/generos/ficcao_literaria.webp?v=20261214-2', foco: [.35, .38], zoom: 1 }, // Dieta da Poesia, A Desumanização, Um Sopro de Vida, O Nariz, Capitães da Areia, As Intermitências da Morte, Diário do Subsolo, A Cabeça do Santo, Fausto (adaptação)
+    { rotulo: 'Distopia e ficção científica', pct: 6, cor: '#91A1F8', imagem: 'imagens/generos/distopia.webp?v=20261214-2' }, // A Estrada, O Conto da Aia, Eu que Nunca Conheci os Homens, Vamos Comprar um Poeta, Duna, Blade Runner
+    { rotulo: 'Comportamento e carreira',    pct: 5, cor: '#CBA6F7', imagem: 'imagens/generos/comportamento_carreira.webp?v=20261214-2', foco: [.42, .72], zoom: 1.6 }, // O Animal Social, A Coragem de Envelhecer, Guia Prático do Eneagrama, Storytelling com Dados, A Arte da Guerra
+    { rotulo: 'Fé cristã',                   pct: 5, cor: '#C6F432', imagem: 'imagens/generos/fe_crista.webp?v=20261214-2' }, // Em Guarda, O Deus Pródigo, A Arte e a Bíblia, Até que Nada Mais Importe, O Deus que Destrói Sonhos
+    { rotulo: 'Sociedade e história',        pct: 4, cor: '#FA8092', imagem: 'imagens/generos/sociedade.webp?v=20261214-2', foco: [.6, .45], zoom: 1.4 }, // Sapiens, E Eu Não Sou uma Mulher?, Conversas sobre Política, Sociedade do Cansaço
+    { rotulo: 'Terror, mistério e fantasia', pct: 4, cor: '#7DEBDD', imagem: 'imagens/generos/terror_misterio_fantasia.webp?v=20261214-2', foco: [.32, .44], zoom: 1.5 }, // Drácula, A Cor que Caiu do Espaço, E Não Sobrou Nenhum, A Lâmina Mais Cortante
   ];
   const COR_CAPA  = '#171719';
   const COR_PAG   = '#ffffff';
@@ -151,6 +153,27 @@
     sRotulos[k].setAttribute('text-anchor', p.anchor);
     sRotulos[k].setAttribute('transform', `translate(${p.x},${p.y})`);
   });
+  // legenda grande, usada no celular
+  const legenda = document.createElement('ol');
+  legenda.className = 'livro-leque__legenda';
+  legenda.innerHTML = fatias.map((f, k) => `<li><button type="button" data-k="${k}" aria-pressed="false"><span class="livro-leque__foto" style="background-image:url('${f.imagem || ''}');background-color:${f.cor}"></span><b>${(f.pct / total * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%</b><span>${f.rotulo}</span></button></li>`).join('');
+  raiz.appendChild(legenda);
+  // tocar numa linha da legenda destaca a fatia correspondente no leque
+  let destaque = -1;
+  function destaca(k) {
+    destaque = destaque === k ? -1 : k;
+    fatias.forEach((f, i) => {
+      const apaga = destaque >= 0 && i !== destaque;
+      [sFatias[i], sFotos[i] && sFotos[i].img].forEach(n => n && n.toggleAttribute('data-apagado', apaga));
+    });
+    legenda.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === destaque)));
+    legenda.classList.toggle('tem-destaque', destaque >= 0);
+  }
+  legenda.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) destaca(+b.dataset.k); });
+  // no celular, o desenho fecha o enquadramento no leque para ele ficar grande
+  const vbOriginal = svg.getAttribute('viewBox'), celular = matchMedia('(max-width:700px)');
+  const enquadra = () => svg.setAttribute('viewBox', celular.matches ? `${CX - R - 18} ${CY - R - 24} ${2 * R + 36} ${R + 40}` : vbOriginal);
+  celular.addEventListener('change', enquadra); enquadra();
   function desenha(t) {
     const G = linhas.map((_, i) => geo(i, t));
     G.forEach((p, i) => { const s = sLinhas[i]; if (!linhas[i].capa) s.setAttribute('stroke-opacity', .22 + .78 * passo(i, t)); s.setAttribute('x1', p.bx); s.setAttribute('y1', p.by); s.setAttribute('x2', p.fx); s.setAttribute('y2', p.fy); });
@@ -187,7 +210,7 @@
   btn.addEventListener('click', () => {
     aberto = !aberto;
     mostraFotos(false); fotosPedidas = false;
-    btn.classList.toggle('is-open', aberto);
+    btn.classList.toggle('is-open', aberto); raiz.classList.toggle('is-aberto', aberto); if (!aberto && destaque >= 0) destaca(destaque);
     btn.setAttribute('aria-pressed', String(aberto));
     btn.setAttribute('aria-label', aberto ? 'Fechar o livro' : 'Abrir o livro e ver o gráfico');
     vaiPara(aberto ? 1 : 0, DURACAO);
@@ -219,4 +242,15 @@
     btn.addEventListener('click', ev => { if (arrastou) { ev.stopImmediatePropagation(); arrastou = false; } }, true);
     setTimeout(mostra, 300);
   }
+})();
+// nota para quem leu Storytelling com Dados
+(function () {
+  var btn = document.querySelector('.cole__btn');
+  var nota = document.getElementById('cole-nota');
+  if (!btn || !nota) return;
+  btn.addEventListener('click', function () {
+    var abrir = nota.hidden;
+    nota.hidden = !abrir;
+    btn.setAttribute('aria-expanded', String(abrir));
+  });
 })();

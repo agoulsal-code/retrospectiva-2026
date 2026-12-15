@@ -110,3 +110,6 @@
   font-size:clamp(14px,5.3cqw,24px);
   line-height:1;
 }
+.ficha-livro__meta.is-audio{color:#CBA6F7}
+.ficha-livro__meta.is-ebook{color:#F26122}
+.ficha-livro__meta.is-fisico{color:#F76BAE}

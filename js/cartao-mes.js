@@ -72,7 +72,7 @@
       '<div class="ficha-livro__estrelas" aria-label="Nota '+num(livro.nota)+' de 5">'+
       '<span class="ficha-livro__astros" aria-hidden="true">★★★★★<span style="width:'+pct+'%">★★★★★</span></span>'+
       '<span class="ficha-livro__nota">'+num(livro.nota)+'</span></div>'+
-      '<p class="ficha-livro__meta">'+esc(livro.formato)+'</p></div>';
+      '<p class="ficha-livro__meta'+(({'Audiobook':' is-audio','E-book':' is-ebook','Físico':' is-fisico'})[livro.formato]||'')+'">'+esc(({"Audiobook":"Ouvido em audiobook","E-book":"Lido em e-book","Físico":"Lido no papel"})[livro.formato]||livro.formato)+'</p></div>';
   }
   stage.innerHTML='<div class="cartao-mes" data-modo="fixo">'+
     '<aside class="cartao-mes__painel" aria-live="polite"></aside>'+

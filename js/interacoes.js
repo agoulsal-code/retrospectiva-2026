@@ -1,38 +1,38 @@
 
 (()=>{const data=[
-  {"title": "A Arte e a Bíblia", "author": "Francis A. Schaeffer", "color": "#EBDCC6", "ink": "#D4112E", "cover": "imagens/capa-a-arte-e-a-biblia.jpg", "spine": null, "thickness": 12, "pages": 80, "spineAccent": "#D4112E"},
-  {"title": "A Desumanização", "author": "Valter Hugo Mãe", "color": "#F4F3EE", "ink": "#171719", "cover": "imagens/capa-a-desumanizacao-brasil.jpg", "spine": null, "thickness": 18, "pages": 194, "spineAccent": "#171719"},
-  {"title": "A Lâmina Mais Cortante", "author": "Rebeca Sousa", "color": "#7C5390", "ink": "#EDB92E", "cover": "imagens/capa-a-lamina-mais-cortante.jpg", "spine": null, "thickness": 22, "pages": 272, "spineAccent": "#EDB92E"},
-  {"title": "Em Guarda", "author": "William Lane Craig", "color": "#2E3A7C", "ink": "#F2F2F0", "cover": "imagens/capa-07.jpg", "spine": null, "spineAccent": "#F2F2F0", "thickness": 25, "pages": 320},
-  {"title": "E Eu Não Sou uma Mulher?", "author": "Sojourner Truth", "color": "#D9877A", "ink": "#171719", "cover": "imagens/capa-e-eu-nao-sou-uma-mulher.jpg", "spine": null, "thickness": 18, "pages": 216, "spineAccent": "#171719"},
-  {"title": "A Cor que Caiu do Espaço", "author": "H. P. Lovecraft", "color": "#2E2A63", "ink": "#F2F2F0", "cover": "imagens/capa-a-cor-que-caiu-do-espaco.jpg", "spine": null, "thickness": 12, "pages": 120, "spineAccent": "#F2F2F0"},
-  {"title": "Sapiens", "author": "Yuval Noah Harari", "color": "#F0E8DD", "ink": "#D4112E", "cover": "imagens/capa-sapiens.jpg", "spine": null, "thickness": 34, "pages": 532, "spineAccent": "#D4112E"},
-  {"title": "A Arte da Guerra", "author": "Sun Tzu", "color": "#D7261E", "ink": "#F2F2F0", "cover": "imagens/capa-a-arte-da-guerra.jpg", "spine": null, "thickness": 15, "pages": 132, "spineAccent": "#F2F2F0"},
-  {"title": "Capitães da Areia", "author": "Jorge Amado", "color": "#1E8BC6", "ink": "#F2F2F0", "cover": "imagens/capa-capitaes-da-areia.jpg", "spine": null, "thickness": 22, "pages": 288, "spineAccent": "#F2F2F0"},
-  {"title": "O Conto da Aia", "author": "Margaret Atwood", "color": "#F7F6F2", "ink": "#D4112E", "cover": "imagens/capa-o-conto-da-aia.jpg", "spine": null, "thickness": 25, "pages": 368, "spineAccent": "#D4112E"},
-  {"title": "Diário do Subsolo", "author": "Fiódor Dostoiévski", "color": "#C97B87", "ink": "#171719", "cover": "imagens/capa-diario-do-subsolo.jpg", "spine": null, "thickness": 15, "pages": 151, "spineAccent": "#171719"},
-  {"title": "A Cabeça do Santo", "author": "Socorro Acioli", "color": "#FFD500", "ink": "#171719", "cover": "imagens/capa-09.webp", "spine": null, "spineAccent": "#171719", "thickness": 18, "pages": 176},
-  {"title": "Conversas sobre Política", "author": "Rubem Alves", "color": "#EBC9A0", "ink": "#171719", "cover": "imagens/capa-conversas-sobre-politica.jpg", "spine": null, "thickness": 15, "pages": 134, "spineAccent": "#171719"},
-  {"title": "Um Sopro de Vida", "author": "Clarice Lispector", "color": "#B6A39A", "ink": "#171719", "cover": "imagens/capa-04.jpg", "spine": null, "spineAccent": "#171719", "thickness": 18, "pages": 172},
-  {"title": "Blade Runner", "author": "Philip K. Dick", "color": "#F6E98F", "ink": "#171719", "cover": "imagens/capa-blade-runner.jpg", "spine": null, "thickness": 22, "pages": 288, "spineAccent": "#171719"},
-  {"title": "O Nariz", "author": "Nikolai Gógol", "color": "#F3EFE0", "ink": "#171719", "cover": "imagens/capa-o-nariz.jpg", "spine": null, "thickness": 15, "pages": 128, "spineAccent": "#171719"},
-  {"title": "Vamos Comprar um Poeta", "author": "Afonso Cruz", "color": "#3296D2", "ink": "#F2F2F0", "cover": "imagens/capa-vamos-comprar-um-poeta.jpg", "spine": null, "thickness": 12, "pages": 96, "spineAccent": "#F2F2F0"},
-  {"title": "Eu que Nunca Conheci os Homens", "author": "Jacqueline Harpman", "color": "#F5E923", "ink": "#29166D", "cover": "imagens/capa-06.jpg", "spine": null, "spineAccent": "#29166D", "thickness": 18, "pages": 192},
-  {"title": "Até que Nada Mais Importe", "author": "Luciano Subirá", "color": "#1FA8C9", "ink": "#171719", "cover": "imagens/capa-ate-que-nada-mais-importe.jpg", "spine": null, "thickness": 15, "pages": 157, "spineAccent": "#171719"},
-  {"title": "Guia Prático do Eneagrama", "author": "Beatrice Chestnut e Urânio Paes", "color": "#F28C28", "ink": "#171719", "cover": "imagens/capa-guia-pratico-do-eneagrama.jpg", "spine": null, "thickness": 22, "pages": 288, "spineAccent": "#171719"},
-  {"title": "Duna", "author": "Frank Herbert", "color": "#A68B6D", "ink": "#F2F2F0", "cover": "imagens/capa-duna.jpg", "spine": null, "thickness": 34, "pages": 680, "spineAccent": "#F2F2F0"},
-  {"title": "Sociedade do Cansaço", "author": "Byung-Chul Han", "color": "#5C2483", "ink": "#F2F2F0", "cover": "imagens/capa-sociedade-do-cansaco.jpg", "spine": null, "thickness": 15, "pages": 132, "spineAccent": "#F2F2F0"},
-  {"title": "Dieta da Poesia", "author": "Afonso Cruz", "color": "#2E8F5E", "ink": "#F2F2F0", "cover": "imagens/capa-dieta-da-poesia.jpg", "spine": null, "thickness": 12, "pages": 96, "spineAccent": "#F2F2F0"},
-  {"title": "A Estrada", "author": "Cormac McCarthy", "color": "#B0A6A1", "ink": "#171719", "cover": "imagens/capa-01.webp", "spine": null, "spineAccent": "#171719", "thickness": 18, "pages": 220},
-  {"title": "Storytelling com Dados", "author": "Cole Nussbaumer Knaflic", "color": "#F2F4F6", "ink": "#0B4F9C", "cover": "imagens/capa-02.webp", "spine": null, "spineAccent": "#0B4F9C", "thickness": 25, "pages": 304},
-  {"title": "O Animal Social", "author": "Elliot Aronson e Joshua Aronson", "color": "#316879", "ink": "#F4A071", "cover": "imagens/capa-03.jpg", "spine": null, "spineAccent": "#F4A071", "thickness": 29, "pages": 504},
-  {"title": "Drácula", "author": "Bram Stoker", "color": "#EFEFEF", "ink": "#171719", "cover": "imagens/capa-dracula.jpg", "spine": null, "thickness": 18, "pages": 168, "spineAccent": "#171719"},
-  {"title": "O Deus Pródigo", "author": "Timothy Keller", "color": "#E9E66D", "ink": "#171719", "cover": "imagens/capa-05.jpg", "spine": null, "spineAccent": "#171719", "thickness": 12, "pages": 112},
-  {"title": "Fausto", "author": "Del Candeias", "color": "#FF8400", "ink": "#171719", "cover": "imagens/capa-fausto.jpg", "spine": null, "thickness": 15, "pages": 160, "spineAccent": "#171719"},
-  {"title": "A Coragem de Envelhecer", "author": "Becca Levy", "color": "#F7F7F5", "ink": "#171719", "cover": "imagens/capa-a-coragem-de-envelhecer.jpg", "spine": null, "thickness": 22, "pages": 272, "spineAccent": "#171719"},
-  {"title": "O Deus que Destrói Sonhos", "author": "Rodrigo Bibo", "color": "#B3B3AF", "ink": "#171719", "cover": "imagens/capa-o-deus-que-destroi-sonhos.jpg", "spine": null, "thickness": 15, "pages": 158, "spineAccent": "#171719"},
-  {"title": "As Intermitências da Morte", "author": "José Saramago", "color": "#E2E570", "ink": "#171719", "cover": "imagens/capa-as-intermitencias-da-morte.jpg", "spine": null, "thickness": 18, "pages": 220, "spineAccent": "#171719"},
-  {"title": "E Não Sobrou Nenhum", "author": "Agatha Christie", "color": "#C51D50", "ink": "#F2F2F0", "cover": "imagens/capa-08.jpg", "spine": null, "spineAccent": "#F2F2F0", "thickness": 25, "pages": 349}
+  {"title": "A Arte e a Bíblia", "author": "Francis A. Schaeffer", "color": "#EBDCC6", "ink": "#D4112E", "cover": "imagens/capa-a-arte-e-a-biblia.jpg", "spine": null, "thickness": 12, "pages": 80, "spineAccent": "#D4112E", "formato": "Audiobook", "nota": 4.5, "comentario": ""},
+  {"title": "A Desumanização", "author": "Valter Hugo Mãe", "color": "#F4F3EE", "ink": "#171719", "cover": "imagens/capa-a-desumanizacao-brasil.jpg", "spine": null, "thickness": 18, "pages": 194, "spineAccent": "#171719", "formato": "E-book", "nota": 4.0, "comentario": ""},
+  {"title": "A Lâmina Mais Cortante", "author": "Rebeca Sousa", "color": "#7C5390", "ink": "#EDB92E", "cover": "imagens/capa-a-lamina-mais-cortante.jpg", "spine": null, "thickness": 22, "pages": 272, "spineAccent": "#EDB92E", "formato": "Audiobook", "nota": 2.0, "comentario": ""},
+  {"title": "Em Guarda", "author": "William Lane Craig", "color": "#2E3A7C", "ink": "#F2F2F0", "cover": "imagens/capa-07.jpg", "spine": null, "spineAccent": "#F2F2F0", "thickness": 25, "pages": 320, "formato": "Físico", "nota": 5.0, "comentario": "Cinco estrelas, mas denso: quero reler para absorver melhor."},
+  {"title": "E Eu Não Sou uma Mulher?", "author": "Sojourner Truth", "color": "#D9877A", "ink": "#171719", "cover": "imagens/capa-e-eu-nao-sou-uma-mulher.jpg", "spine": null, "thickness": 18, "pages": 216, "spineAccent": "#171719", "formato": "Audiobook", "nota": 4.0, "comentario": ""},
+  {"title": "A Cor que Caiu do Espaço", "author": "H. P. Lovecraft", "color": "#2E2A63", "ink": "#F2F2F0", "cover": "imagens/capa-a-cor-que-caiu-do-espaco.jpg", "spine": null, "thickness": 12, "pages": 120, "spineAccent": "#F2F2F0", "formato": "Audiobook", "nota": 4.0, "comentario": ""},
+  {"title": "Sapiens", "author": "Yuval Noah Harari", "color": "#F0E8DD", "ink": "#D4112E", "cover": "imagens/capa-sapiens.jpg", "spine": null, "thickness": 34, "pages": 532, "spineAccent": "#D4112E", "formato": "E-book", "nota": 4.5, "comentario": ""},
+  {"title": "A Arte da Guerra", "author": "Sun Tzu", "color": "#D7261E", "ink": "#F2F2F0", "cover": "imagens/capa-a-arte-da-guerra.jpg", "spine": null, "thickness": 15, "pages": 132, "spineAccent": "#F2F2F0", "formato": "Audiobook", "nota": 4.0, "comentario": ""},
+  {"title": "Capitães da Areia", "author": "Jorge Amado", "color": "#1E8BC6", "ink": "#F2F2F0", "cover": "imagens/capa-capitaes-da-areia.jpg", "spine": null, "thickness": 22, "pages": 288, "spineAccent": "#F2F2F0", "formato": "Audiobook", "nota": 3.5, "comentario": ""},
+  {"title": "O Conto da Aia", "author": "Margaret Atwood", "color": "#F7F6F2", "ink": "#D4112E", "cover": "imagens/capa-o-conto-da-aia.jpg", "spine": null, "thickness": 25, "pages": 368, "spineAccent": "#D4112E", "formato": "E-book", "nota": 4.5, "comentario": ""},
+  {"title": "Diário do Subsolo", "author": "Fiódor Dostoiévski", "color": "#C97B87", "ink": "#171719", "cover": "imagens/capa-diario-do-subsolo.jpg", "spine": null, "thickness": 15, "pages": 151, "spineAccent": "#171719", "formato": "E-book", "nota": 4.0, "comentario": "Começou difícil e acabou num retrato brilhante das contradições humanas."},
+  {"title": "A Cabeça do Santo", "author": "Socorro Acioli", "color": "#FFD500", "ink": "#171719", "cover": "imagens/capa-09.webp", "spine": null, "spineAccent": "#171719", "thickness": 18, "pages": 176, "formato": "E-book", "nota": 4.5, "comentario": "Realismo mágico prazeroso, com um final que pareceu solto."},
+  {"title": "Conversas sobre Política", "author": "Rubem Alves", "color": "#EBC9A0", "ink": "#171719", "cover": "imagens/capa-conversas-sobre-politica.jpg", "spine": null, "thickness": 15, "pages": 134, "spineAccent": "#171719", "formato": "Audiobook", "nota": 4.0, "comentario": ""},
+  {"title": "Um Sopro de Vida", "author": "Clarice Lispector", "color": "#B6A39A", "ink": "#171719", "cover": "imagens/capa-04.jpg", "spine": null, "spineAccent": "#171719", "thickness": 18, "pages": 172, "formato": "E-book", "nota": 3.0, "comentario": ""},
+  {"title": "Blade Runner", "author": "Philip K. Dick", "color": "#F6E98F", "ink": "#171719", "cover": "imagens/capa-blade-runner.jpg", "spine": null, "thickness": 22, "pages": 288, "spineAccent": "#171719", "formato": "Audiobook", "nota": 4.0, "comentario": ""},
+  {"title": "O Nariz", "author": "Nikolai Gógol", "color": "#F3EFE0", "ink": "#171719", "cover": "imagens/capa-o-nariz.jpg", "spine": null, "thickness": 15, "pages": 128, "spineAccent": "#171719", "formato": "E-book", "nota": 2.5, "comentario": ""},
+  {"title": "Vamos Comprar um Poeta", "author": "Afonso Cruz", "color": "#3296D2", "ink": "#F2F2F0", "cover": "imagens/capa-vamos-comprar-um-poeta.jpg", "spine": null, "thickness": 12, "pages": 96, "spineAccent": "#F2F2F0", "formato": "Audiobook", "nota": 5.0, "comentario": ""},
+  {"title": "Eu que Nunca Conheci os Homens", "author": "Jacqueline Harpman", "color": "#F5E923", "ink": "#29166D", "cover": "imagens/capa-06.jpg", "spine": null, "spineAccent": "#29166D", "thickness": 18, "pages": 192, "formato": "Audiobook", "nota": 4.5, "comentario": "Solidão, ausência de respostas e um futuro que talvez não exista."},
+  {"title": "Até que Nada Mais Importe", "author": "Luciano Subirá", "color": "#1FA8C9", "ink": "#171719", "cover": "imagens/capa-ate-que-nada-mais-importe.jpg", "spine": null, "thickness": 15, "pages": 157, "spineAccent": "#171719", "formato": "Audiobook", "nota": 4.0, "comentario": ""},
+  {"title": "Guia Prático do Eneagrama", "author": "Beatrice Chestnut e Urânio Paes", "color": "#F28C28", "ink": "#171719", "cover": "imagens/capa-guia-pratico-do-eneagrama.jpg", "spine": null, "thickness": 22, "pages": 288, "spineAccent": "#171719", "formato": "Audiobook", "nota": 4.5, "comentario": ""},
+  {"title": "Duna", "author": "Frank Herbert", "color": "#A68B6D", "ink": "#F2F2F0", "cover": "imagens/capa-duna.jpg", "spine": null, "thickness": 34, "pages": 680, "spineAccent": "#F2F2F0", "formato": "Audiobook", "nota": 4.5, "comentario": ""},
+  {"title": "Sociedade do Cansaço", "author": "Byung-Chul Han", "color": "#5C2483", "ink": "#F2F2F0", "cover": "imagens/capa-sociedade-do-cansaco.jpg", "spine": null, "thickness": 15, "pages": 132, "spineAccent": "#F2F2F0", "formato": "E-book", "nota": 3.5, "comentario": "Concordei com parte da crítica, mas a escrita me frustrou."},
+  {"title": "Dieta da Poesia", "author": "Afonso Cruz", "color": "#2E8F5E", "ink": "#F2F2F0", "cover": "imagens/capa-dieta-da-poesia.jpg", "spine": null, "thickness": 12, "pages": 96, "spineAccent": "#F2F2F0", "formato": "E-book", "nota": 3.5, "comentario": ""},
+  {"title": "A Estrada", "author": "Cormac McCarthy", "color": "#B0A6A1", "ink": "#171719", "cover": "imagens/capa-01.webp", "spine": null, "spineAccent": "#171719", "thickness": 18, "pages": 220, "formato": "E-book", "nota": 4.5, "comentario": "Leitura lenta para aproveitar a relação entre pai e filho em meio à catástrofe."},
+  {"title": "Storytelling com Dados", "author": "Cole Nussbaumer Knaflic", "color": "#F2F4F6", "ink": "#0B4F9C", "cover": "imagens/capa-02.webp", "spine": null, "spineAccent": "#0B4F9C", "thickness": 25, "pages": 304, "formato": "Físico", "nota": 5.0, "comentario": ""},
+  {"title": "O Animal Social", "author": "Elliot Aronson e Joshua Aronson", "color": "#316879", "ink": "#F4A071", "cover": "imagens/capa-03.jpg", "spine": null, "spineAccent": "#F4A071", "thickness": 29, "pages": 504, "formato": "Audiobook", "nota": 5.0, "comentario": ""},
+  {"title": "Drácula", "author": "Bram Stoker", "color": "#EFEFEF", "ink": "#171719", "cover": "imagens/capa-dracula.jpg", "spine": null, "thickness": 18, "pages": 168, "spineAccent": "#171719", "formato": "Audiobook", "nota": 4.0, "comentario": ""},
+  {"title": "O Deus Pródigo", "author": "Timothy Keller", "color": "#E9E66D", "ink": "#171719", "cover": "imagens/capa-05.jpg", "spine": null, "spineAccent": "#171719", "thickness": 12, "pages": 112, "formato": "E-book", "nota": 5.0, "comentario": ""},
+  {"title": "Fausto", "author": "Del Candeias", "color": "#FF8400", "ink": "#171719", "cover": "imagens/capa-fausto.jpg", "spine": null, "thickness": 15, "pages": 160, "spineAccent": "#171719", "formato": "Audiobook", "nota": 2.5, "comentario": ""},
+  {"title": "A Coragem de Envelhecer", "author": "Becca Levy", "color": "#F7F7F5", "ink": "#171719", "cover": "imagens/capa-a-coragem-de-envelhecer.jpg", "spine": null, "thickness": 22, "pages": 272, "spineAccent": "#171719", "formato": "Audiobook", "nota": 4.0, "comentario": ""},
+  {"title": "O Deus que Destrói Sonhos", "author": "Rodrigo Bibo", "color": "#B3B3AF", "ink": "#171719", "cover": "imagens/capa-o-deus-que-destroi-sonhos.jpg", "spine": null, "thickness": 15, "pages": 158, "spineAccent": "#171719", "formato": "Audiobook", "nota": 4.5, "comentario": ""},
+  {"title": "As Intermitências da Morte", "author": "José Saramago", "color": "#E2E570", "ink": "#171719", "cover": "imagens/capa-as-intermitencias-da-morte.jpg", "spine": null, "thickness": 18, "pages": 220, "spineAccent": "#171719", "formato": "Audiobook", "nota": 4.5, "comentario": ""},
+  {"title": "E Não Sobrou Nenhum", "author": "Agatha Christie", "color": "#C51D50", "ink": "#F2F2F0", "cover": "imagens/capa-08.jpg", "spine": null, "spineAccent": "#F2F2F0", "thickness": 25, "pages": 349, "formato": "E-book", "nota": 4.0, "comentario": ""}
 ];
 // ===== Estante 3D =====
 // data: [título, cor, cor do texto, (opcional) URL da foto da capa]
@@ -220,7 +220,7 @@ function applyShelfHeightScale(){
   });
 }
 
-data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,pages},i)=>{
+data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,pages,formato,nota,comentario},i)=>{
   // A proporção entre livros continua baseada nas páginas; a escala de exibição
   // amplia o conjunto para ocupar melhor a largura disponível na tela.
   const baseThickness=getBookThickness(pages), h=Math.round(getMaxBookHeight()*heightRatios[i]), w=Math.round(h*.66);
@@ -228,7 +228,7 @@ data.forEach(({title,author,color,ink,spineAccent,cover:coverUrl,spine:spineUrl,
   const a=OPEN_RY*Math.PI/180;
   const open=Math.ceil(w*Math.cos(a)+t*Math.sin(a))+6;
   const slot=document.createElement('button');
-  slot.type='button'; slot.className='b3d-slot';
+  slot.type='button'; slot.className='b3d-slot'; slot.dataset.formato=formato||''; slot._ficha={title,author,formato,nota,comentario};
   const spineFit=fitSpineTypography(title,h,t);
   slot.style.cssText=`--t:${t}px;--h:${h}px;--w:${w}px;--open:${open}px;--color:${color};--ink:${ink};--spine-accent:${spineAccent||ink}`;
   const tilt=tiltPlan.get(i);
@@ -283,8 +283,9 @@ function keepActiveInView(previous){
   const r=active.slot.getBoundingClientRect(),v=shelfViewport.getBoundingClientRect();
   const pad=Math.max(12,v.width*.015);
   let shift=0;
+  const extra=parseFloat(getComputedStyle(active.slot).getPropertyValue('--lado-extra'))||0; // espaço reservado à direita do livro aberto
   if(r.left<v.left+pad)shift=v.left+pad-r.left;
-  else if(r.right>v.right-pad)shift=v.right-pad-r.right;
+  else if(r.right+extra>v.right-pad)shift=Math.max(v.right-pad-r.right-extra,v.left+pad-r.left);
   // volta ao estado de antes (sem animação) para a transição partir dele
   items.forEach(i=>{const on=i===previous;i.slot.classList.toggle('is-active',on)});
   row.style.transform=current;
@@ -295,6 +296,36 @@ function keepActiveInView(previous){
   row.style.transform='translateX('+Math.round(shift)+'px)';
 }
 window.addEventListener('resize',()=>{if(active)keepActiveInView(active);else row.style.transform=''},{passive:true});
+// ficha da leitura selecionada: embaixo do livro, alinhada à borda esquerda da capa
+// (perto da borda direita da estante, alinha à borda direita da capa)
+const ficha=document.getElementById('bookSelection'),fichaCard=ficha&&ficha.querySelector('.ficha-estante__card');
+let fichaTimer=0;
+function posicionaFicha(){
+  if(!ficha||!active)return;
+  const r=active.slot.getBoundingClientRect(),fr=ficha.getBoundingClientRect(),w=fichaCard.offsetWidth;
+  let x=r.left-fr.left;
+  if(x+w>fr.width)x=Math.max(0,r.right-fr.left-w);
+  fichaCard.style.left=Math.round(Math.max(0,x))+'px';
+}
+function mostraFicha(){
+  if(!ficha)return;
+  clearTimeout(fichaTimer);ficha.classList.remove('on');
+  if(!active){fichaCard.innerHTML='';return}
+  const d=active.slot._ficha,n=+d.nota||0,nt=String(n).replace('.',',');
+  fichaCard.innerHTML='<h3 class="fe-titulo">'+escapeHTML(d.title)+'</h3><p class="fe-autor">'+escapeHTML(d.author)+'</p>'+
+    '<div class="fe-linha"><span class="fe-astros" role="img" aria-label="Nota '+nt+' de 5">★★★★★<span style="width:'+(n/5*100)+'%">★★★★★</span></span><span class="fe-nota" aria-hidden="true">'+nt+'</span>'+
+    '<span class="fe-formato'+(({'Audiobook':' is-audio','E-book':' is-ebook','Físico':' is-fisico'})[d.formato]||'')+'">'+(FORMATO_FRASE[d.formato]||'')+'</span></div>'+
+    (d.comentario?'<p class="fe-coment">'+escapeHTML(d.comentario)+'</p>':'');
+  // espera a estante terminar de abrir o livro para alinhar
+  fichaTimer=setTimeout(()=>{posicionaFicha();ficha.classList.add('on')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:820);
+}
+window.addEventListener('resize',posicionaFicha,{passive:true});
+const FORMATO_FRASE={'Audiobook':'Ouvido em audiobook','E-book':'Lido em e-book','Físico':'Lido no papel'};
+document.querySelectorAll('.estante-filtro button').forEach(bt=>bt.addEventListener('click',()=>{
+  const f=bt.dataset.formato;
+  document.querySelectorAll('.estante-filtro button').forEach(x=>x.setAttribute('aria-pressed',String(x===bt)));
+  items.forEach(i=>i.slot.classList.toggle('is-apagado',!!f&&i.slot.dataset.formato!==f));
+}));
 function select(item){
   clearScrub();
   const previous=active;
@@ -303,9 +334,7 @@ function select(item){
   applyState(active);
   keepActiveInView(previous);
   
-  const selection=document.getElementById('bookSelection');
-  const selectedTitle=document.getElementById('selectedBookTitle');
-  if(selection&&selectedTitle){selection.hidden=!active;selectedTitle.textContent=active?active.title:''}
+  mostraFicha();
   if(active && window.matchMedia('(max-width:700px)').matches){
     active.slot.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
   }

@@ -283,3 +283,8 @@ body>section.year-stats-section{
 .year-stats-section .months.has-selection .month[aria-pressed="false"] .month-bar{opacity:.42;}
 .year-stats-section .month[aria-pressed="true"] .month-bar{opacity:1;}
 .year-stats-section .months:not(.has-selection) .month .month-bar{opacity:1;}
+/* Audiobooks: selo + declaração */
+.audio-declara{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(18px,3vw,36px);margin:8px 0 28px}
+.audio-declara img{width:clamp(120px,18vw,200px);height:auto;transform:rotate(-8deg)}
+.audio-declara p,.audio-declara h2{margin:0;font:800 clamp(24px,3.6vw,46px)/.98 var(--font-expressive,Archivo),Arial,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em;color:#171719}
+.audio-declara p i,.audio-declara h2 i{font:italic 400 1.05em/1 var(--font-editorial,Fraunces),Georgia,serif;text-transform:none;letter-spacing:-.01em}

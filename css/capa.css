@@ -149,3 +149,35 @@ body>section.estante-section{background:var(--carvao);color:var(--cinza-claro);b
 .estante-section .book-selection{color:var(--cinza-claro)}
 .estante-section .book-selection-label{opacity:.7}
 .estante-section .hero-shelf-viewport:focus-visible{outline:2px solid var(--cinza-claro);outline-offset:-2px}
+
+/* abertura do site, no alto da capa */
+.capa-intro{grid-row:2;grid-column:1;justify-self:end;align-self:start;max-width:46ch;margin:clamp(14px,1.8vw,28px) 0 0;position:relative;z-index:2;font:italic 400 clamp(14px,1.1vw,16px)/1.4 var(--font-editorial,Fraunces),Georgia,serif;color:var(--carvao)}
+.capa-topo{grid-row:1;grid-column:1;justify-self:end;align-self:start;margin-top:.35em}
+.capa-titulo{grid-row:2;grid-column:1}
+@media(max-width:700px){
+  .capa-topo{grid-row:1;justify-self:end;margin-top:0;padding-inline:18px}
+  .capa-titulo{grid-row:2}
+  .capa-intro{grid-row:3;justify-self:end;max-width:78%;margin:14px 0 0;padding-inline:0 18px;font-size:14px;text-align:right}
+}
+
+/* celular: cartões um pouco menores, para conversar com o título */
+@media(max-width:700px){
+  .capa-card{width:min(46vw,182px)}
+  .capa-card h3{font-size:19px}
+  .capa-num{font-size:50px}
+  .capa-num-m{font-size:38px}
+}
+
+/* telas médias: o texto de abertura fica onde está; "LEITURAS" desce o suficiente para não encostar nele */
+@media(min-width:701px) and (max-width:1439px){
+  .t-minhas{margin-bottom:max(0px,calc(78px - 5.2vw))}
+}
+
+/* 701 a 960 px: os seis cartões viram duas fileiras de três, para a capa caber na largura da tela */
+@media(min-width:701px) and (max-width:960px){
+  .capa{grid-template-columns:minmax(0,1fr)}
+  .capa{--cw:clamp(170px,24vw,215px)}
+  .capa-cards{flex-wrap:wrap;row-gap:28px;padding-right:0;margin-top:clamp(-40px,-3vw,-18px);justify-self:center;width:calc(3 * var(--cw) + 10px);max-width:100%}
+  .capa-card{width:var(--cw);margin-left:-2.2vw}
+  .capa-card:nth-child(4){margin-left:0}
+}

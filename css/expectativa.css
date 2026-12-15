@@ -1,45 +1,51 @@
-/* Expectativa vs. realidade: lista riscada + post-its (escopo #expectativa) */
-#expectativa{--carvao:#171719;--cinza-claro:#F2F2F0;--carmim:#D4112E;--lima:#C6F432;--lilas:#CBA6F7;--ink:#171719;--suave:#6E6E70;--linha:#D9D9D6;color:var(--ink)}
+/* Expectativa vs. realidade: dois círculos, o que planejei e o que li (escopo #expectativa) */
+#expectativa{--carvao:#171719;--cinza-claro:#F2F2F0;--lima:#C6F432;--lilas:#CBA6F7;--ink:#171719;--suave:#6E6E70;color:var(--ink)}
 #expectativa *{box-sizing:border-box;min-width:0}
-#expectativa .rotulo{font:500 12px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);margin:0 0 20px;display:flex;justify-content:space-between;gap:16px}
-#expectativa h2.exp-titulo{font:800 clamp(20px,2.9vw,34px)/1 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 clamp(28px,5vw,52px)}
-#expectativa h2.exp-titulo b{font-weight:800;font-size:clamp(58px,10vw,128px);line-height:.9;display:inline-block;vertical-align:-.08em;margin:0 .06em}
 #expectativa>h2{margin-bottom:22px}
-#expectativa .grade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,48px);align-items:start}
+#expectativa .grade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center}
 #expectativa .texto p{margin:0 0 16px;font-size:16px;line-height:1.65}
-#expectativa .legenda{list-style:none;padding:0;margin:24px 0;display:grid;gap:10px;font-size:14px;color:var(--suave)}
-#expectativa .legenda li{display:flex;align-items:center;gap:12px}
-#expectativa .legenda i{flex:none;display:inline-block;width:28px}
-#expectativa .legenda .l-risco{height:2px;background:var(--carmim)}
-#expectativa .legenda .l-post{height:22px;width:22px;margin-inline:3px;background:var(--lima);transform:rotate(-4deg)}
-#expectativa .botoes{display:flex;flex-wrap:wrap;gap:10px}
-#expectativa button.btn{font:500 15px/1 'Space Grotesk',sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--ink);padding:0 18px;min-height:44px;cursor:pointer;border-radius:0}
-#expectativa button.btn:hover{background:var(--ink);color:var(--cinza-claro)}
-#expectativa button:focus-visible{outline:2px solid var(--carmim);outline-offset:3px}
-#expectativa .quadro{position:relative;padding:clamp(14px,3vw,36px)}
-#expectativa .folha{background:transparent;border:1.5px solid var(--ink);padding:clamp(18px,3vw,32px) clamp(16px,3vw,32px) clamp(14px,2.5vw,26px);transform:rotate(-.6deg)}
-#expectativa .folha h3{font:600 clamp(24px,3vw,34px)/1.05 Fraunces,Georgia,serif;margin:0 0 4px}
-#expectativa .folha h3 em{font-style:italic;font-weight:400}
-#expectativa .folha .sub{font-size:13px;color:var(--suave);margin:0 0 18px}
-#expectativa .lista{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(20px,3vw,36px)}
-#expectativa .lista li{break-inside:avoid;display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--linha);font-size:14px;line-height:1.25}
-#expectativa .lista .n{flex:none;width:1.8em;font-size:12px;color:var(--suave);font-variant-numeric:tabular-nums}
-#expectativa .lista .caixa{flex:none;width:14px;height:14px;border:1.5px solid var(--ink);position:relative}
-#expectativa .lista .caixa svg{position:absolute;inset:-4px;width:20px;height:20px;overflow:visible}
-#expectativa .lista .caixa path{fill:none;stroke:var(--carmim);stroke-width:2.4;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s ease .3s}
-#expectativa .lista .t{position:relative;transition:color .5s ease}
-#expectativa .lista .t::after{content:'';position:absolute;left:-3px;right:-3px;top:54%;height:2px;background:var(--carmim);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.4,0,.2,1)}
-#expectativa .lista li.feito .t{color:var(--suave)}
-#expectativa .lista li.feito .t::after{transform:scaleX(1)}
-#expectativa .lista li.feito path{stroke-dashoffset:0}
-#expectativa .postits{position:absolute;inset:0;pointer-events:none}
-#expectativa .postit{position:absolute;pointer-events:auto;width:var(--s);height:var(--s);padding:calc(var(--s)*.11);border:0;border-radius:0;cursor:pointer;display:flex;align-items:flex-end;text-align:left;color:var(--carvao);font:800 13px/1.02 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase;overflow:hidden;overflow-wrap:normal;word-break:keep-all;opacity:0;transform:translateY(-18px) rotate(calc(var(--r) + 5deg));transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-#expectativa .postit.dentro{opacity:1;transform:rotate(var(--r))}
-#expectativa .postit.reto{transform:rotate(0deg);z-index:50}
-#expectativa .escondidos .postit.dentro{opacity:0;transform:translateY(-18px) rotate(calc(var(--r) + 5deg));pointer-events:none}
-#expectativa .postit span{display:block;width:100%}
-#expectativa .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:860px){#expectativa>h2{margin-bottom:22px}
-#expectativa .grade{grid-template-columns:minmax(0,1fr)}#expectativa .texto p{max-width:62ch}}
-@media(max-width:560px){#expectativa .lista{columns:1}#expectativa .folha{transform:none}}
+
+#expectativa .venn{position:relative;width:100%;aspect-ratio:1000/588;margin-top:34px}
+#expectativa .venn-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#expectativa .venn-svg .c{fill:none;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.3s cubic-bezier(.4,0,.2,1)}
+#expectativa .venn-svg .c.b{transition-delay:.25s}
+#expectativa .venn-svg .lente{fill:var(--carvao);opacity:0;transition:opacity .6s ease 1.2s}
+#expectativa .venn.on .venn-svg .c{stroke-dashoffset:0}
+#expectativa .venn.on .venn-svg .lente{opacity:1}
+
+#expectativa .v-tit{position:absolute;top:-30px;font:italic 400 clamp(15px,1.4vw,19px)/1 Fraunces,Georgia,serif;opacity:0;transition:opacity .6s ease .6s}
+#expectativa .v-tit-a{left:6%}#expectativa .v-tit-b{right:6%}
+#expectativa .v-num{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;transform:translate(-50%,-50%);opacity:0;transition:opacity .6s ease 1.3s;pointer-events:none}
+#expectativa .v-num b{font:800 clamp(38px,5.6vw,84px)/.9 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+#expectativa .v-num span{font:500 10px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-top:6px;max-width:14ch}
+#expectativa .v-num-a{left:20%;top:36%}
+#expectativa .v-num-b{left:80%;top:36%}
+#expectativa .v-num-meio{left:50%;top:50%}
+#expectativa .v-num-meio b{color:var(--lima);font-size:clamp(30px,4.4vw,66px)}
+#expectativa .v-num-meio span{color:var(--cinza-claro);max-width:9ch;font-size:9px}
+#expectativa .venn.on .v-tit,#expectativa .venn.on .v-num{opacity:1}
+
+#expectativa .v-pis{position:absolute;inset:0}
+#expectativa .v-pi{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);padding:0;border:0;border-radius:0;cursor:pointer;background:var(--lima);opacity:0;transform:translateY(-10px) rotate(var(--r)) scale(.6);transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+#expectativa .v-pi.depois{background:var(--lilas)}
+#expectativa .v-pi.dentro{opacity:1;transform:rotate(var(--r))}
+#expectativa .v-pi.dentro:hover,#expectativa .v-pi.dentro.sel,#expectativa .v-pi.dentro:focus-visible{transform:rotate(0) scale(1.35);z-index:3}
+#expectativa .v-pi:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+#expectativa .v-dica{position:absolute;z-index:5;margin:0;transform:translate(-50%,calc(-100% - 16px));background:var(--carvao);color:var(--cinza-claro);padding:8px 11px 7px;max-width:240px;width:max-content;pointer-events:none;font:600 15px/1.2 Fraunces,Georgia,serif}
+#expectativa .v-dica em{display:block;margin-top:2px;font:400 12px/1.25 'Space Grotesk',sans-serif;color:#D9D9D6}
+#expectativa .v-dica small{display:block;margin-top:3px;font:500 9px/1.2 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#BDBDB8}
+#expectativa .v-dica.depois small{color:var(--lilas)}#expectativa .v-dica.sem small{color:var(--lima)}
+#expectativa .v-instrucao{margin:16px 0 0;text-align:center;font:500 11px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+
+@media(max-width:860px){#expectativa .grade{grid-template-columns:minmax(0,1fr)}#expectativa .texto p{max-width:62ch}}
+@media(max-width:700px){
+ #expectativa .venn{aspect-ratio:1000/1400}
+ #expectativa .v-tit-a{left:4%;top:-28px}#expectativa .v-tit-b{right:4%;top:auto;bottom:-28px}
+ #expectativa .v-num b{font-size:46px}
+ #expectativa .v-num-a{left:50%;top:15%}
+ #expectativa .v-num-b{left:50%;top:85%}
+ #expectativa .v-num-meio b{font-size:38px}
+ #expectativa .v-instrucao{margin-top:40px}
+}
 @media(prefers-reduced-motion:reduce){#expectativa *,#expectativa *::before,#expectativa *::after{transition:none!important}}
