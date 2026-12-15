@@ -92,3 +92,21 @@
   font-weight:800;display:block;position:relative;z-index:2;
 }
 .cartao-mes__ficha{position:relative}
+
+/* Calendário mais compacto e legível em telas largas e pequenas. */
+.year-stats-section .cartao-mes__cartao{
+  padding:5cqw 5.5cqw 5cqw;
+}
+.year-stats-section .cartao-mes__cartao .cartao-mes__nome{
+  margin:0 0 0 1cqw;
+  font-size:clamp(30px,10.5cqw,54px);
+  line-height:1;
+}
+.year-stats-section .cartao-mes__cartao .cartao-mes__semana{
+  margin:3cqw 0 1cqw;
+  font-size:3.6cqw;
+}
+.year-stats-section .cartao-mes__cartao .cartao-mes__dia{
+  font-size:clamp(14px,5.3cqw,24px);
+  line-height:1;
+}
