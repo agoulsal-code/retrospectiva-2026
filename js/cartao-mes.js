@@ -49,7 +49,7 @@
     {mes:10,titulo:"A Desumanização",autor:"Valter Hugo Mãe",nota:4,formato:"E-book",categoria:"Ficção literária"},
     {mes:11,titulo:"Dieta da Poesia",autor:"Afonso Cruz",nota:3.5,formato:"E-book",categoria:"Ficção literária"}
   ];
-  const ANO=2026, SEMANA=["D","S","T","Q","Q","S","S"], MES_INICIAL=9;
+  const ANO=2026, SEMANA=["D","S","T","Q","Q","S","S"], MES_INICIAL=0;
   const stage=document.getElementById("monthDetailStage");
   const chart=document.getElementById("monthlyBooksChart");
   if(!stage||!chart)return;
@@ -174,8 +174,9 @@
   function selecionarMes(indice,animar){
     if(indice<0||indice>11)return;
     mesAtual=indice;ativo=null;card.classList.remove("tem-ativo");
+    chart.classList.toggle("has-selection",Boolean(animar));
     chart.querySelectorAll(".month").forEach(btn=>{
-      const selecionado=Number(btn.dataset.month)===indice;
+      const selecionado=animar && Number(btn.dataset.month)===indice;
       btn.setAttribute("aria-pressed",String(selecionado));
     });
     const atual=++token;
