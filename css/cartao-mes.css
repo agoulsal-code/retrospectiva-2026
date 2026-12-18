@@ -113,3 +113,15 @@
 .ficha-livro__meta.is-audio{color:#CBA6F7}
 .ficha-livro__meta.is-ebook{color:#F26122}
 .ficha-livro__meta.is-fisico{color:#F76BAE}
+
+/* ===== Resumo do mês no hover das barras ===== */
+#monthlyBooksChart{position:relative}
+.mes-balao{position:absolute;z-index:6;width:min(210px,70vw);padding:11px 13px 12px;background:#F2F2F0;color:#171719;pointer-events:none;
+  opacity:0;transform:translateY(calc(-100% + 6px));transition:opacity .2s ease,transform .25s cubic-bezier(.2,.7,.2,1);font-family:var(--font-calm,'Space Grotesk',sans-serif);text-align:left}
+.mes-balao.on{opacity:1;transform:translateY(-100%)}
+.mes-balao__rot{margin:0 0 6px;font-size:9px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#77777A}
+.mes-balao__tit{margin:0 0 4px;font:800 14px/1.05 var(--font-expressive,Archivo,Arial,sans-serif);font-stretch:125%;letter-spacing:-.01em;text-transform:uppercase}
+.mes-balao__txt{margin:0;font:italic 400 13px/1.35 var(--font-editorial,Fraunces),Georgia,serif;color:#3A3A3D}
+/* pontinho lima ao lado do nome dos meses que têm observação */
+.year-stats-section .month.tem-insight .month-name::after{content:"";display:inline-block;width:5px;height:5px;margin-left:4px;vertical-align:2px;border-radius:50%;background:#C6F432}
+@media(prefers-reduced-motion:reduce){.mes-balao{transition:none}}

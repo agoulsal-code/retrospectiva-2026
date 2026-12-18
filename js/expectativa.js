@@ -108,7 +108,7 @@ const AJUSTES = {
     ...FORA_DA_LISTA.map(t => ({ t, tipo: 'sem' }))
   ];
   camada.innerHTML = itens.map(it =>
-    `<button type="button" class="v-pi ${it.tipo}" aria-label="${esc(it.t)}, ${it.tipo === 'depois' ? 'ficou para depois' : 'entrou sem convite'}"></button>`).join('');
+    `<button type="button" class="v-pi ${it.tipo}" aria-label="${esc(it.t)}, ${it.tipo === 'depois' ? 'ficou para depois' : 'intruso'}"></button>`).join('');
   const bts = [...camada.children];
 
   function sorteia(L) {
@@ -169,7 +169,7 @@ const AJUSTES = {
   // nome do livro ao passar o mouse, focar ou tocar
   function mostra(b) {
     const it = itens[bts.indexOf(b)];
-    dica.innerHTML = esc(it.t) + (it.autor ? '<em>' + esc(it.autor) + '</em>' : '') + '<small>' + (it.tipo === 'depois' ? 'Ficou para depois' : 'Entrou sem convite') + '</small>';
+    dica.innerHTML = esc(it.t) + (it.autor ? '<em>' + esc(it.autor) + '</em>' : '') + '<small>' + (it.tipo === 'depois' ? 'Ficou para depois' : 'Intruso') + '</small>';
     dica.className = 'v-dica ' + it.tipo;
     dica.style.left = b.style.left; dica.style.top = b.style.top;
     dica.hidden = false;

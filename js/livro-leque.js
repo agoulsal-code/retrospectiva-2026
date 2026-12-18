@@ -6,17 +6,18 @@
   // imagem (opcional): link da foto que preenche a fatia, ex.: imagem: '/img/ficcao.jpg'.
   // Se qualquer fatia tiver foto, todos os textos vão para fora do leque.
   // foco: [x, y] (0 a 1) = ponto da foto a centralizar na fatia; zoom: aproxima a foto (ex.: 1.5)
-  // ordem: da maior para a menor fatia, para a diferença entre elas ficar visível
+  // ordem: as fatias de ficção primeiro (lado esquerdo do leque), depois as de não ficção (lado direito).
+  // Gêneros principais do registro consolidado (Leituras_2026_consolidado.md). A nota 58% x 42% fica no index.html.
   const DADOS = [
-    { rotulo: 'Ficção literária',            pct: 9, cor: '#FCA47E', imagem: 'imagens/generos/ficcao_literaria.webp?v=20261214-2', foco: [.35, .38], zoom: 1 }, // Dieta da Poesia, A Desumanização, Um Sopro de Vida, O Nariz, Capitães da Areia, As Intermitências da Morte, Diário do Subsolo, A Cabeça do Santo, Fausto (adaptação)
-    { rotulo: 'Distopia e ficção científica', pct: 6, cor: '#91A1F8', imagem: 'imagens/generos/distopia.webp?v=20261214-2' }, // A Estrada, O Conto da Aia, Eu que Nunca Conheci os Homens, Vamos Comprar um Poeta, Duna, Blade Runner
-    { rotulo: 'Comportamento e carreira',    pct: 5, cor: '#CBA6F7', imagem: 'imagens/generos/comportamento_carreira.webp?v=20261214-2', foco: [.42, .72], zoom: 1.6 }, // O Animal Social, A Coragem de Envelhecer, Guia Prático do Eneagrama, Storytelling com Dados, A Arte da Guerra
-    { rotulo: 'Fé cristã',                   pct: 5, cor: '#C6F432', imagem: 'imagens/generos/fe_crista.webp?v=20261214-2' }, // Em Guarda, O Deus Pródigo, A Arte e a Bíblia, Até que Nada Mais Importe, O Deus que Destrói Sonhos
-    { rotulo: 'Sociedade e história',        pct: 4, cor: '#FA8092', imagem: 'imagens/generos/sociedade.webp?v=20261214-2', foco: [.6, .45], zoom: 1.4 }, // Sapiens, E Eu Não Sou uma Mulher?, Conversas sobre Política, Sociedade do Cansaço
-    { rotulo: 'Terror, mistério e fantasia', pct: 4, cor: '#7DEBDD', imagem: 'imagens/generos/terror_misterio_fantasia.webp?v=20261214-2', foco: [.32, .44], zoom: 1.5 }, // Drácula, A Cor que Caiu do Espaço, E Não Sobrou Nenhum, A Lâmina Mais Cortante
+    { rotulo: 'Ficção literária', pct: 10, cor: '#FCA47E', imagem: 'imagens/generos/ficcao_literaria.webp?v=20261214-2', foco: [.35, .38], zoom: 1 }, // Desumanização, Capitães da Areia, Diário do Subsolo, A Cabeça do Santo, Um Sopro de Vida, O Nariz, Vamos Comprar um Poeta, Dieta da Poesia, A Estrada, As Intermitências da Morte
+    { rotulo: 'Terror, fantasia e mistério', pct: 5, cor: '#7DEBDD', imagem: 'imagens/generos/terror_misterio_fantasia.webp?v=20261214-2', foco: [.32, .44], zoom: 1.5 }, // A Cor que Caiu do Espaço, Drácula, A Lâmina Mais Cortante, Fausto, E Não Sobrou Nenhum
+    { rotulo: 'Ficção científica', pct: 4, cor: '#91A1F8', imagem: 'imagens/generos/distopia.webp?v=20261214-2' }, // O Conto da Aia, Blade Runner, Eu que Nunca Conheci os Homens, Duna
+    { rotulo: 'Humanidades', pct: 6, cor: '#FA8092', imagem: 'imagens/generos/sociedade.webp?v=20261214-2', foco: [.6, .45], zoom: 1.4 }, // Sapiens, E Eu Não Sou uma Mulher?, Conversas sobre Política, Sociedade do Cansaço, O Animal Social, A Coragem de Envelhecer
+    { rotulo: 'Teologia', pct: 5, cor: '#C6F432', imagem: 'imagens/generos/fe_crista.webp?v=20261214-2' }, // A Arte e a Bíblia, Em Guarda, Até que Nada Mais Importe, O Deus Pródigo, O Deus que Destrói Sonhos
+    { rotulo: 'Métodos e estratégias', pct: 3, cor: '#CBA6F7', imagem: 'imagens/generos/comportamento_carreira.webp?v=20261214-2', foco: [.42, .72], zoom: 1.6 }, // Guia Prático do Eneagrama, Storytelling com Dados, A Arte da Guerra
   ];
   const COR_CAPA  = '#171719';
-  const COR_PAG   = '#ffffff';
+  const COR_PAG   = '#F2F2F0';
   const COR_LINHA = '#171719';
   const COR_TEXTO = '#171719';
   const DURACAO   = 1500;
@@ -27,6 +28,7 @@
   const IRREGULAR = 1;
   const SEMENTE   = 7;
   // ==========================================
+  // fotos monocromáticas na cor da fatia (sombras em carvão, luzes na cor) e porcentagem em cima das fatias no celular
   const raizes = document.querySelectorAll('.livro-leque');
   const raiz = raizes[raizes.length - 1];
   const btn = raiz.querySelector('.livro-leque__btn'), svg = raiz.querySelector('svg');
@@ -95,6 +97,17 @@
     const bx = Math.min(...xs), by = Math.min(...ys), bw = Math.max(...xs) - bx, bh = Math.max(...ys) - by;
     const m = (a1 + a2) / 2, mx = CX + Math.cos(rad(m)) * R * .6, my = CY - Math.sin(rad(m)) * R * .6;
     const img = el('image', { href: f.imagem, preserveAspectRatio: 'none', 'clip-path': `url(#${uid}-${k})`, opacity: 0 }, g);
+    {
+      const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+      const lum = c => .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+      let esc = hx('#171719'), cl = hx(f.cor);
+      if (lum(cl) < .22) { esc = cl; cl = hx("#F2F2F0"); } // cor muito escura (cobalto): a cor vira a sombra e o claro vira a luz
+      const fl = el('filter', { id: `${uid}-d${k}`, 'color-interpolation-filters': 'sRGB' }, defs);
+      el('feColorMatrix', { type: 'saturate', values: 0 }, fl);
+      const ct = el('feComponentTransfer', {}, fl);
+      ['R', 'G', 'B'].forEach((c, j) => el('feFunc' + c, { type: 'table', tableValues: `${esc[j]} ${esc[j]} ${cl[j]} ${cl[j]}` }, ct));
+      img.setAttribute('filter', `url(#${uid}-d${k})`);
+    }
     img.style.transition = `opacity ${FADE_FOTO}ms ease`;
     g.insertBefore(img, sFatias[k].nextSibling);
     const foto = { img, forma, f, z: f.zoom || 1, fx: (f.foco || [.5, .5])[0], fy: (f.foco || [.5, .5])[1], iw: bw, ih: bh,
@@ -153,10 +166,21 @@
     sRotulos[k].setAttribute('text-anchor', p.anchor);
     sRotulos[k].setAttribute('transform', `translate(${p.x},${p.y})`);
   });
+  // porcentagem em cima de cada fatia, girada na direção dela (só aparece no celular)
+  fatias.forEach(f => {
+    const hx2 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), c2 = hx2(f.cor);
+    const escura = .2126 * c2[0] + .7152 * c2[1] + .0722 * c2[2] < .3;
+    const a1 = linhas[f.esq].a, a2 = linhas[f.dir].a, m = (a1 + a2) / 2;
+    const txt = (f.pct / total * 100).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + '%';
+    const n = el('g', { class: 'livro-leque__num' + (escura ? ' is-escura' : '') }, g);
+    const r = R * .74, x = CX + Math.cos(rad(m)) * r, y = CY - Math.sin(rad(m)) * r;
+    const tx = el('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', stroke: f.cor, transform: `rotate(${m > 90 ? 180 - m : -m} ${x} ${y})` }, n);
+    tx.textContent = txt;
+  });
   // legenda grande, usada no celular
   const legenda = document.createElement('ol');
   legenda.className = 'livro-leque__legenda';
-  legenda.innerHTML = fatias.map((f, k) => `<li><button type="button" data-k="${k}" aria-pressed="false"><span class="livro-leque__foto" style="background-image:url('${f.imagem || ''}');background-color:${f.cor}"></span><b>${(f.pct / total * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%</b><span>${f.rotulo}</span></button></li>`).join('');
+  legenda.innerHTML = fatias.map((f, k) => `<li><button type="button" data-k="${k}" aria-pressed="false"><span class="livro-leque__foto" style="background-image:url('${f.imagem || ''}');background-color:${f.cor};filter:url(#${uid}-d${k})"></span><b>${(f.pct / total * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%</b><span>${f.rotulo}</span></button></li>`).join('');
   raiz.appendChild(legenda);
   // tocar numa linha da legenda destaca a fatia correspondente no leque
   let destaque = -1;

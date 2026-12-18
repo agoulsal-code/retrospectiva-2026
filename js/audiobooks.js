@@ -4,7 +4,7 @@
    DADOS — é só mexer aqui
    ===================================================================== */
 // o meu texto, que vai acendendo palavra por palavra no player
-const TEXTO = 'Texto provisório. Aqui entra o meu porquê: em que momentos eu ouvia, como a faxina de domingo virou hora de leitura e o que mudou quando o livro passou a caber nas outras tarefas do dia.';
+const TEXTO = 'Como a disposição para abrir um livro no fim do dia andava meio escassa, os audiobooks se tornaram grandes amigos. Com eles, consegui aproveitar momentos da rotina em que normalmente não estaria lendo: na academia, enquanto cozinhava e, principalmente, durante a faxina de domingo! Nem preciso conferir os números pra saber que meu recorde de horas ouvindo audiobooks foi num domingo.\n\nAinda prefiro ler alguns livros com calma, podendo voltar a certos trechos (às vezes fazia isso até com o áudio), grifar e fazer anotações. Mas, pra mim, são experiências diferentes, e cada uma tem seu valor.';
 const RESPOSTA = {
   conta: 'Concordamos. Pra mim, conta. E conta muito.',
   nao: 'Respeito, mas discordo. Pra mim, conta. E conta muito.'
@@ -70,7 +70,8 @@ if (URL_PLANILHA) fetch(URL_PLANILHA, { cache: 'no-store' }).then(r => r.json())
 
 /* ---- player ---- */
 const leg = $('.au-leg'), play = $('.au-play'), prog = $('.au-progresso i');
-leg.innerHTML = TEXTO.split(' ').map(p => `<span>${p.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span>`).join(' ');
+// parágrafos separados por linha em branco (\n\n)
+leg.innerHTML = TEXTO.split('\n\n').map(par => par.split(' ').map(p => `<span>${p.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span>`).join(' ')).join('<br><br>');
 const palavras = [...leg.children];
 const minutos = Math.max(1, Math.round(palavras.length * MS_POR_PALAVRA / 60000));
 $('.au-rot').textContent = `faixa bônus · ${minutos} min`;

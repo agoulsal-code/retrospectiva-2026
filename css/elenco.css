@@ -36,5 +36,21 @@
 @media(max-width:620px){#elenco .quebra-nota{right:-1%;bottom:-10%;width:30%;font-size:3.1cqw}#elenco .peca-rotulo{gap:4px}#elenco .quebra-status{margin:6px 0 0;flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){#elenco .peca-corpo{animation:none}#elenco .peca{transition:none}}
 
-/* peças embaralhadas perto da borda não criam rolagem lateral no celular */
-#elenco{overflow-x:clip}
+/* peças embaralhadas perto da borda não criam rolagem lateral no celular:
+   o corte fica na borda da janela, não na borda da seção */
+body{overflow-x:clip}
+/* botões logo abaixo do texto que pede para arrastar */
+#elenco .quebra-acoes{margin:16px 0 0}
+
+/* fundo carvão (teste): a seção ocupa a largura toda e o texto fica claro */
+body>section#elenco{max-width:none;width:100%;margin:0;border-top:0;box-sizing:border-box;background:#171719;color:#F2F2F0;
+  padding:clamp(48px,6vw,80px) max(22px,calc((100% - 1000px)/2 + 22px)) clamp(52px,6vw,84px)}
+#elenco>h2{color:#F2F2F0}
+#elenco .elenco-copy{color:#E2E2DF}
+#elenco .quebra-moldura{border-color:#6E6E70}
+#elenco .quebra-acoes button{color:#F2F2F0;border-color:#F2F2F0}
+#elenco .quebra-acoes button:hover{background:#F2F2F0;color:#171719}
+#elenco .quebra-status{color:#A9A9A6}
+#elenco.quebra-completo .quebra-status{color:#F2F2F0}
+#elenco+section{border-top:0}
+@media(max-width:700px){body>section#elenco{padding:44px 18px 52px}}

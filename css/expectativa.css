@@ -49,3 +49,19 @@
  #expectativa .v-instrucao{margin-top:40px}
 }
 @media(prefers-reduced-motion:reduce){#expectativa *,#expectativa *::before,#expectativa *::after{transition:none!important}}
+
+/* fundo carvão: a seção ocupa a largura toda e o texto fica claro */
+body>section#expectativa{max-width:none;width:100%;margin:0;border-top:0;box-sizing:border-box;background:var(--carvao);
+  padding:clamp(48px,6vw,80px) max(22px,calc((100% - 1000px)/2 + 22px)) clamp(52px,6vw,84px);--ink:#F2F2F0;--suave:#A9A9A6;color:var(--ink)}
+#expectativa>h2{color:var(--ink)}
+#expectativa .texto p{color:#E2E2DF}
+#expectativa .venn-svg .lente{fill:var(--cinza-claro)}
+#expectativa .v-num-meio span{color:var(--carvao)}
+#expectativa .v-num-meio b{color:var(--carvao)}
+#expectativa .v-dica{background:var(--cinza-claro);color:var(--carvao)}
+#expectativa .v-dica em{color:#3A3A3D}
+#expectativa .v-dica small{color:#6E6E70}
+#expectativa .v-dica.depois small{color:#1A2FA0}
+#expectativa .v-dica.sem small{color:#171719}
+@media(max-width:700px){body>section#expectativa{padding:44px 18px 52px}}
+#expectativa+section{border-top:0}

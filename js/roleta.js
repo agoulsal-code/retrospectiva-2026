@@ -2,41 +2,44 @@
 (function(){
 /* =====================================================================
    DADOS — é só mexer aqui
-   Entram os livros com 4 estrelas ou mais. "porque" é a frase de por que eu recomendo;
+   Entram os livros com 3,5 estrelas ou mais. "porque" é a frase de por que eu recomendo;
    enquanto estiver vazio, aparece um texto provisório.
    ===================================================================== */
-// os filtros da roleta, nesta ordem: gêneros (campo "genero") e sensações (campo "temas", 1 a 3 por livro)
-const GENEROS = ['Ficção', 'Distopia e sci-fi', 'Terror e mistério', 'Comportamento', 'Sociedade', 'Fé cristã'];
-const SENSACOES = ['Leitura leve', 'Com o Google aberto', 'Fica na cabeça', 'Aperta o peito', 'Pra rir sozinho', 'Fé que pensa', 'Não ficção'];
-const TEMAS = [...GENEROS, ...SENSACOES];
-const marcas = l => [l.genero, ...l.temas];
+// os filtros da roleta: as "tags de recomendação" do registro consolidado (campo "temas" de cada livro),
+// agrupadas em 14: primeiro "sobre o quê", depois "que clima". "Pra chorar" era "Pra chorar".
+// O campo "genero" continua guardando o grupo do gráfico de gêneros, mas não vira filtro.
+const TEMAS = ["Fé cristã", "Distopia", "Ficção científica", "Suspense", "Sociedade e história", "Crítica social", "Pra refletir", "Crise existencial", "Pra aplicar", "Leitura leve", "Pra rir", "Pra chorar", "Leitura densa", "Cabe num dia"];
+const marcas = l => l.temas;
 const LIVROS = [
-  {"titulo": "E Não Sobrou Nenhum", "autor": "Agatha Christie", "nota": 4.0, "capa": "imagens/capa-08.jpg", "porque": "", "temas": ["Leitura leve", "Fica na cabeça"], "genero": "Terror e mistério"},
-  {"titulo": "A Cabeça do Santo", "autor": "Socorro Acioli", "nota": 4.5, "capa": "imagens/capa-09.webp", "porque": "Realismo mágico prazeroso, com um final que pareceu solto.", "temas": ["Leitura leve", "Pra rir sozinho"], "genero": "Ficção"},
-  {"titulo": "Diário do Subsolo", "autor": "Fiódor Dostoiévski", "nota": 4.0, "capa": "imagens/capa-diario-do-subsolo.jpg", "porque": "Começou difícil e acabou num retrato brilhante das contradições humanas.", "temas": ["Com o Google aberto", "Fica na cabeça"], "genero": "Ficção"},
-  {"titulo": "Em Guarda", "autor": "William Lane Craig", "nota": 5.0, "capa": "imagens/capa-07.jpg", "porque": "Cinco estrelas, mas denso: quero reler para absorver melhor.", "temas": ["Fé que pensa", "Com o Google aberto", "Não ficção"], "genero": "Fé cristã"},
-  {"titulo": "O Conto da Aia", "autor": "Margaret Atwood", "nota": 4.5, "capa": "imagens/capa-o-conto-da-aia.jpg", "porque": "", "temas": ["Fica na cabeça", "Aperta o peito"], "genero": "Distopia e sci-fi"},
-  {"titulo": "Duna", "autor": "Frank Herbert", "nota": 4.5, "capa": "imagens/capa-duna.jpg", "porque": "", "temas": ["Com o Google aberto"], "genero": "Distopia e sci-fi"},
-  {"titulo": "As Intermitências da Morte", "autor": "José Saramago", "nota": 4.5, "capa": "imagens/capa-as-intermitencias-da-morte.jpg", "porque": "", "temas": ["Fica na cabeça", "Pra rir sozinho"], "genero": "Ficção"},
-  {"titulo": "Guia Prático do Eneagrama", "autor": "Beatrice Chestnut e Urânio Paes", "nota": 4.5, "capa": "imagens/capa-guia-pratico-do-eneagrama.jpg", "porque": "", "temas": ["Não ficção", "Leitura leve"], "genero": "Comportamento"},
-  {"titulo": "O Deus que Destrói Sonhos", "autor": "Rodrigo Bibo", "nota": 4.5, "capa": "imagens/capa-o-deus-que-destroi-sonhos.jpg", "porque": "", "temas": ["Fé que pensa", "Não ficção"], "genero": "Fé cristã"},
-  {"titulo": "Sapiens", "autor": "Yuval Noah Harari", "nota": 4.5, "capa": "imagens/capa-sapiens.jpg", "porque": "", "temas": ["Não ficção", "Fica na cabeça"], "genero": "Sociedade"},
-  {"titulo": "A Arte da Guerra", "autor": "Sun Tzu", "nota": 4.0, "capa": "imagens/capa-a-arte-da-guerra.jpg", "porque": "", "temas": ["Não ficção", "Leitura leve"], "genero": "Comportamento"},
-  {"titulo": "Até que Nada Mais Importe", "autor": "Luciano Subirá", "nota": 4.0, "capa": "imagens/capa-ate-que-nada-mais-importe.jpg", "porque": "", "temas": ["Fé que pensa", "Não ficção"], "genero": "Fé cristã"},
-  {"titulo": "Vamos Comprar um Poeta", "autor": "Afonso Cruz", "nota": 5.0, "capa": "imagens/capa-vamos-comprar-um-poeta.jpg", "porque": "", "temas": ["Leitura leve", "Pra rir sozinho", "Fica na cabeça"], "genero": "Distopia e sci-fi"},
-  {"titulo": "A Coragem de Envelhecer", "autor": "Becca Levy", "nota": 4.0, "capa": "imagens/capa-a-coragem-de-envelhecer.jpg", "porque": "", "temas": ["Não ficção"], "genero": "Comportamento"},
-  {"titulo": "Eu que Nunca Conheci os Homens", "autor": "Jacqueline Harpman", "nota": 4.5, "capa": "imagens/capa-06.jpg", "porque": "Solidão, ausência de respostas e um futuro que talvez não exista.", "temas": ["Aperta o peito", "Fica na cabeça"], "genero": "Distopia e sci-fi"},
-  {"titulo": "O Deus Pródigo", "autor": "Timothy Keller", "nota": 5.0, "capa": "imagens/capa-05.jpg", "porque": "", "temas": ["Fé que pensa", "Não ficção"], "genero": "Fé cristã"},
-  {"titulo": "E Eu Não Sou uma Mulher?", "autor": "Sojourner Truth", "nota": 4.0, "capa": "imagens/capa-e-eu-nao-sou-uma-mulher.jpg", "porque": "", "temas": ["Não ficção", "Leitura leve"], "genero": "Sociedade"},
-  {"titulo": "A Cor que Caiu do Espaço", "autor": "H. P. Lovecraft", "nota": 4.0, "capa": "imagens/capa-a-cor-que-caiu-do-espaco.jpg", "porque": "", "temas": ["Fica na cabeça"], "genero": "Terror e mistério"},
-  {"titulo": "Blade Runner", "autor": "Philip K. Dick", "nota": 4.0, "capa": "imagens/capa-blade-runner.jpg", "porque": "", "temas": ["Com o Google aberto", "Fica na cabeça"], "genero": "Distopia e sci-fi"},
-  {"titulo": "Storytelling com Dados", "autor": "Cole Nussbaumer Knaflic", "nota": 5.0, "capa": "imagens/capa-02.webp", "porque": "", "temas": ["Não ficção"], "genero": "Comportamento"},
-  {"titulo": "O Animal Social", "autor": "Elliot Aronson e Joshua Aronson", "nota": 5.0, "capa": "imagens/capa-03.jpg", "porque": "", "temas": ["Não ficção", "Fica na cabeça"], "genero": "Comportamento"},
-  {"titulo": "Drácula", "autor": "Bram Stoker", "nota": 4.0, "capa": "imagens/capa-dracula.jpg", "porque": "", "temas": ["Fica na cabeça"], "genero": "Terror e mistério"},
-  {"titulo": "Conversas sobre Política", "autor": "Rubem Alves", "nota": 4.0, "capa": "imagens/capa-conversas-sobre-politica.jpg", "porque": "", "temas": ["Não ficção", "Leitura leve"], "genero": "Sociedade"},
-  {"titulo": "A Arte e a Bíblia", "autor": "Francis A. Schaeffer", "nota": 4.5, "capa": "imagens/capa-a-arte-e-a-biblia.jpg", "porque": "", "temas": ["Fé que pensa", "Não ficção"], "genero": "Fé cristã"},
-  {"titulo": "A Estrada", "autor": "Cormac McCarthy", "nota": 4.5, "capa": "imagens/capa-01.webp", "porque": "Leitura lenta para aproveitar a relação entre pai e filho em meio à catástrofe.", "temas": ["Aperta o peito"], "genero": "Distopia e sci-fi"},
-  {"titulo": "A Desumanização", "autor": "Valter Hugo Mãe", "nota": 4.0, "capa": "imagens/capa-a-desumanizacao-brasil.jpg", "porque": "", "temas": ["Aperta o peito", "Fica na cabeça"], "genero": "Ficção"}
+  {"titulo": "Sociedade do Cansaço", "autor": "Byung-Chul Han", "nota": 3.5, "capa": "imagens/capa-sociedade-do-cansaco.jpg", "porque": "", "temas": ["Crítica social", "Pra refletir", "Leitura densa"], "genero": "Humanidades"},
+  {"titulo": "Capitães da Areia", "autor": "Jorge Amado", "nota": 3.5, "capa": "imagens/capa-capitaes-da-areia.jpg", "porque": "", "temas": ["Crítica social", "Pra chorar"], "genero": "Ficção literária"},
+  {"titulo": "Dieta da Poesia", "autor": "Afonso Cruz", "nota": 3.5, "capa": "imagens/capa-dieta-da-poesia.jpg", "porque": "", "temas": ["Pra rir", "Cabe num dia"], "genero": "Ficção literária"},
+  {"titulo": "E Não Sobrou Nenhum", "autor": "Agatha Christie", "nota": 4.0, "capa": "imagens/capa-08.jpg", "porque": "", "temas": ["Suspense"], "genero": "Terror e mistério"},
+  {"titulo": "A Cabeça do Santo", "autor": "Socorro Acioli", "nota": 4.5, "capa": "imagens/capa-09.webp", "porque": "Realismo mágico prazeroso, com um final que pareceu solto.", "temas": ["Leitura leve", "Pra rir"], "genero": "Ficção literária"},
+  {"titulo": "Diário do Subsolo", "autor": "Fiódor Dostoiévski", "nota": 4.0, "capa": "imagens/capa-diario-do-subsolo.jpg", "porque": "Começou difícil e acabou num retrato brilhante das contradições humanas.", "temas": ["Crise existencial", "Leitura densa"], "genero": "Ficção literária"},
+  {"titulo": "Em Guarda", "autor": "William Lane Craig", "nota": 5.0, "capa": "imagens/capa-07.jpg", "porque": "Cinco estrelas, mas denso: quero reler para absorver melhor.", "temas": ["Fé cristã", "Pra refletir", "Leitura densa"], "genero": "Teologia"},
+  {"titulo": "O Conto da Aia", "autor": "Margaret Atwood", "nota": 4.5, "capa": "imagens/capa-o-conto-da-aia.jpg", "porque": "", "temas": ["Distopia", "Ficção científica"], "genero": "Ficção científica"},
+  {"titulo": "Duna", "autor": "Frank Herbert", "nota": 4.5, "capa": "imagens/capa-duna.jpg", "porque": "", "temas": ["Ficção científica"], "genero": "Ficção científica"},
+  {"titulo": "As Intermitências da Morte", "autor": "José Saramago", "nota": 4.5, "capa": "imagens/capa-as-intermitencias-da-morte.jpg", "porque": "", "temas": ["Crítica social", "Crise existencial", "Pra rir"], "genero": "Ficção literária"},
+  {"titulo": "Guia Prático do Eneagrama", "autor": "Beatrice Chestnut e Urânio Paes", "nota": 4.5, "capa": "imagens/capa-guia-pratico-do-eneagrama.jpg", "porque": "", "temas": ["Sociedade e história", "Pra aplicar"], "genero": "Métodos e estratégias"},
+  {"titulo": "O Deus que Destrói Sonhos", "autor": "Rodrigo Bibo", "nota": 4.5, "capa": "imagens/capa-o-deus-que-destroi-sonhos.jpg", "porque": "", "temas": ["Fé cristã"], "genero": "Teologia"},
+  {"titulo": "Sapiens", "autor": "Yuval Noah Harari", "nota": 4.5, "capa": "imagens/capa-sapiens.jpg", "porque": "", "temas": ["Sociedade e história", "Pra refletir", "Leitura leve"], "genero": "Humanidades"},
+  {"titulo": "A Arte da Guerra", "autor": "Sun Tzu", "nota": 4.0, "capa": "imagens/capa-a-arte-da-guerra.jpg", "porque": "", "temas": ["Pra refletir", "Pra aplicar", "Cabe num dia"], "genero": "Métodos e estratégias"},
+  {"titulo": "Até que Nada Mais Importe", "autor": "Luciano Subirá", "nota": 4.0, "capa": "imagens/capa-ate-que-nada-mais-importe.jpg", "porque": "", "temas": ["Fé cristã"], "genero": "Teologia"},
+  {"titulo": "Vamos Comprar um Poeta", "autor": "Afonso Cruz", "nota": 5.0, "capa": "imagens/capa-vamos-comprar-um-poeta.jpg", "porque": "", "temas": ["Distopia", "Crítica social", "Pra rir", "Cabe num dia"], "genero": "Ficção literária"},
+  {"titulo": "A Coragem de Envelhecer", "autor": "Becca Levy", "nota": 4.0, "capa": "imagens/capa-a-coragem-de-envelhecer.jpg", "porque": "", "temas": ["Sociedade e história"], "genero": "Humanidades"},
+  {"titulo": "Eu que Nunca Conheci os Homens", "autor": "Jacqueline Harpman", "nota": 4.5, "capa": "imagens/capa-06.jpg", "porque": "Solidão, ausência de respostas e um futuro que talvez não exista.", "temas": ["Distopia", "Ficção científica", "Suspense", "Crise existencial", "Pra chorar"], "genero": "Ficção científica"},
+  {"titulo": "O Deus Pródigo", "autor": "Timothy Keller", "nota": 5.0, "capa": "imagens/capa-05.jpg", "porque": "", "temas": ["Fé cristã"], "genero": "Teologia"},
+  {"titulo": "E Eu Não Sou uma Mulher?", "autor": "Sojourner Truth", "nota": 4.0, "capa": "imagens/capa-e-eu-nao-sou-uma-mulher.jpg", "porque": "", "temas": ["Fé cristã", "Sociedade e história", "Pra chorar"], "genero": "Humanidades"},
+  {"titulo": "A Cor que Caiu do Espaço", "autor": "H. P. Lovecraft", "nota": 4.0, "capa": "imagens/capa-a-cor-que-caiu-do-espaco.jpg", "porque": "", "temas": ["Suspense", "Cabe num dia"], "genero": "Terror e mistério"},
+  {"titulo": "Blade Runner", "autor": "Philip K. Dick", "nota": 4.0, "capa": "imagens/capa-blade-runner.jpg", "porque": "", "temas": ["Distopia", "Ficção científica", "Crise existencial"], "genero": "Ficção científica"},
+  {"titulo": "Storytelling com Dados", "autor": "Cole Nussbaumer Knaflic", "nota": 5.0, "capa": "imagens/capa-02.webp", "porque": "", "temas": ["Pra aplicar"], "genero": "Métodos e estratégias"},
+  {"titulo": "O Animal Social", "autor": "Elliot Aronson e Joshua Aronson", "nota": 5.0, "capa": "imagens/capa-03.jpg", "porque": "", "temas": ["Sociedade e história", "Pra refletir"], "genero": "Humanidades"},
+  {"titulo": "Drácula", "autor": "Bram Stoker", "nota": 4.0, "capa": "imagens/capa-dracula.jpg", "porque": "", "temas": ["Suspense"], "genero": "Terror e mistério"},
+  {"titulo": "Conversas sobre Política", "autor": "Rubem Alves", "nota": 4.0, "capa": "imagens/capa-conversas-sobre-politica.jpg", "porque": "", "temas": ["Sociedade e história", "Pra refletir", "Leitura leve", "Pra rir"], "genero": "Humanidades"},
+  {"titulo": "A Arte e a Bíblia", "autor": "Francis A. Schaeffer", "nota": 4.5, "capa": "imagens/capa-a-arte-e-a-biblia.jpg", "porque": "", "temas": ["Fé cristã", "Pra refletir", "Leitura leve"], "genero": "Teologia"},
+  {"titulo": "A Estrada", "autor": "Cormac McCarthy", "nota": 4.5, "capa": "imagens/capa-01.webp", "porque": "Leitura lenta para aproveitar a relação entre pai e filho em meio à catástrofe.", "temas": ["Distopia", "Pra chorar"], "genero": "Ficção literária"},
+  {"titulo": "A Desumanização", "autor": "Valter Hugo Mãe", "nota": 4.0, "capa": "imagens/capa-a-desumanizacao-brasil.jpg", "porque": "", "temas": ["Pra chorar"], "genero": "Ficção literária"}
 ];
 // selos de reação: cada livro aparece em no máximo um selo. "img" usa a arte do selo; sem "img", o selo é desenhado em CSS (provisório)
 const SELOS = [

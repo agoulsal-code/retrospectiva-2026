@@ -232,3 +232,55 @@
 .fe-coment{margin:12px 0 0;font:italic 400 15px/1.45 var(--font-editorial,Fraunces),Georgia,serif;color:#E6E6E2}
 @media(max-width:700px){.ficha-estante{height:170px}.ficha-estante__card{width:100%;left:0!important}}
 @media(prefers-reduced-motion:reduce){.ficha-estante__card{transition:none}}
+
+/* ===== A conta do ano: o placar é o filtro da estante ===== */
+.conta-topo{max-width:1240px;margin:0 auto clamp(16px,3vw,34px);padding:0 clamp(18px,3.4vw,48px);color:#F2F2F0}
+.conta-topo .capa-lbl{display:block;margin:0 0 6px;opacity:.6}
+.conta-topo h2{margin:0 0 clamp(18px,3vw,30px);font-size:clamp(34px,4.4vw,60px);line-height:1;color:#F2F2F0}
+.estante-filtro.conta-placar{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:clamp(24px,5vw,80px);margin:0;justify-content:initial;order:initial;flex-basis:auto}
+.conta-placar button{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;text-align:left;cursor:pointer;font:inherit;letter-spacing:normal;text-transform:none;opacity:1}
+.conta-placar button:focus-visible{outline:2px solid #F2F2F0;outline-offset:4px}
+/* o 33: claro quando a estante mostra tudo, apagado quando há um filtro; clicar nele volta para todos */
+.conta-total{display:flex;flex-direction:column;gap:8px}
+.conta-total strong{font-family:var(--font-expressive);font-weight:800;font-stretch:125%;font-size:clamp(120px,16vw,220px);letter-spacing:-.06em;line-height:.8;margin-left:-.04em;color:#F2F2F0;transition:color .3s}
+.conta-total span{font:400 clamp(15px,1.5vw,18px)/1.3 var(--font-calm);color:#BDBDB8}
+.conta-total[aria-pressed="false"] strong{color:#4A4A4D}
+.conta-total[aria-pressed="false"]:hover strong{color:#9C9C9E}
+/* a lista: número, formato e um pontinho que acende quando aquele formato está na estante */
+.conta-lista{list-style:none;margin:0;padding:0 0 8px}
+.conta-lista li{border-top:1px solid #3A3A3D}
+.conta-lista li:last-child{border-bottom:1px solid #3A3A3D}
+.conta-lista button{--fc:#F2F2F0;display:flex;align-items:baseline;gap:14px;width:100%;padding:12px 0;font:400 15px/1 var(--font-calm);color:#BDBDB8;transition:color .25s}
+.conta-lista button[data-formato="Audiobook"]{--fc:#CBA6F7}
+.conta-lista button[data-formato="E-book"]{--fc:#F26122}
+.conta-lista button[data-formato="Físico"]{--fc:#F76BAE}
+.conta-lista b{font-family:var(--font-expressive);font-weight:800;font-stretch:125%;letter-spacing:-.04em;line-height:.85;font-size:clamp(26px,2.8vw,36px);color:#F2F2F0;min-width:2.1ch;transition:color .25s}
+.conta-lista i{margin-left:auto;align-self:center;width:9px;height:9px;border-radius:50%;border:1.5px solid #4A4A4D;transition:border-color .25s,background-color .25s,transform .25s}
+.conta-lista button:hover,.conta-lista button[aria-pressed="true"]{color:var(--fc)}
+.conta-lista button:hover b,.conta-lista button[aria-pressed="true"] b{color:var(--fc)}
+.conta-lista button:hover i{border-color:var(--fc)}
+.conta-lista button[aria-pressed="true"] i{border-color:var(--fc);background:var(--fc);transform:scale(1.15)}
+.conta-dica{margin:14px 0 0;font:500 11px/1.3 var(--font-calm);letter-spacing:.13em;text-transform:uppercase;color:#77777A}
+/* prévia no hover: os livros dos outros formatos recuam um pouco, só enquanto o mouse está na linha */
+#demoBooks[data-previa] .b3d-slot{transition:opacity .3s ease,filter .3s ease,flex-basis .85s cubic-bezier(.2,.7,.2,1),margin .85s cubic-bezier(.2,.7,.2,1)}
+#demoBooks[data-previa="Audiobook"] .b3d-slot:not([data-formato="Audiobook"]),
+#demoBooks[data-previa="E-book"] .b3d-slot:not([data-formato="E-book"]),
+#demoBooks[data-previa="Físico"] .b3d-slot:not([data-formato="Físico"]){opacity:.5}
+/* o gráfico mês a mês, agora dentro da mesma seção */
+body>section.estante-section .conta-meses{padding:clamp(40px,5vw,64px) clamp(20px,5vw,72px) 0;background:transparent}
+@media(max-width:700px){
+  .estante-filtro.conta-placar{grid-template-columns:1fr;gap:18px;order:initial;flex-basis:auto;margin:0}
+  .conta-total strong{font-size:clamp(110px,34vw,160px)}
+}
+/* a ficha do livro só ocupa espaço quando há um livro aberto: some o vão escuro abaixo da estante */
+.conta-ano .ficha-estante{height:auto;min-height:0}
+.conta-ano .ficha-estante__card{position:relative}
+body>section.estante-section .conta-meses{padding-top:clamp(28px,4vw,48px)}
+/* "Livros por mês" abre a segunda parte da seção */
+.conta-ano .conta-meses .conta-meses__rot{display:block;margin:0 0 6px;opacity:.6;color:#F2F2F0}
+.conta-ano .conta-meses h3.conta-meses__tit{margin:0 0 8px;font:500 clamp(30px,3.6vw,48px)/1 var(--font-editorial,Fraunces),Georgia,serif;letter-spacing:-.015em;color:#F2F2F0}
+.conta-ano .conta-meses h3.conta-meses__tit i{font-style:italic;font-weight:400}
+.conta-meses__dica{margin:0 0 clamp(26px,3vw,40px);font:500 11px/1.3 var(--font-calm);letter-spacing:.13em;text-transform:uppercase;color:#77777A}
+/* calendário menor */
+.conta-ano .cartao-mes{--cartao-max:360px;--painel:280px;padding:28px 24px 44px;gap:44px}
+.conta-ano .conta-meses__ponto{display:inline-block;width:6px;height:6px;border-radius:50%;background:#C6F432;vertical-align:2px}

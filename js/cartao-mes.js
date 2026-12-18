@@ -6,46 +6,49 @@
     {nome:"Julho",curto:"jul"},{nome:"Agosto",curto:"ago"},{nome:"Setembro",curto:"set"},
     {nome:"Outubro",curto:"out"},{nome:"Novembro",curto:"nov"},{nome:"Dezembro",curto:"dez"}
   ];
-  const CORES={
+  // cor da etiqueta = grupo do gráfico de gêneros; texto da etiqueta = gênero principal do livro
+  const GRUPOS={
     "Ficção literária":"#D4112E",
-    "Comportamento e carreira":"#CBA6F7",
-    "Distopia e ficção científica":"#1A2FA0",
-    "Sociedade e história":"#F26122",
-    "Terror, mistério e fantasia":"#3A1C12",
-    "Fé cristã":"#C6F432"
+    "Ficção científica":"#1A2FA0",
+    "Terror, fantasia e mistério":"#3A1C12",
+    "Humanidades":"#F26122",
+    "Teologia":"#C6F432",
+    "Métodos e estratégias":"#CBA6F7"
   };
+  const GRUPO_DO_GENERO={"Ficção literária": "Ficção literária", "Ficção científica": "Ficção científica", "Terror": "Terror, fantasia e mistério", "Fantasia": "Terror, fantasia e mistério", "Romance policial": "Terror, fantasia e mistério", "Teologia": "Teologia", "História": "Humanidades", "Biografia": "Humanidades", "Política": "Humanidades", "Filosofia": "Humanidades", "Psicologia": "Humanidades", "Autoajuda": "Métodos e estratégias", "Design": "Métodos e estratégias", "Estratégia militar": "Métodos e estratégias"};
+  const CORES={};Object.keys(GRUPO_DO_GENERO).forEach(g=>{CORES[g]=GRUPOS[GRUPO_DO_GENERO[g]]});
   const LIVROS=[
-    {mes:0,titulo:"E Não Sobrou Nenhum",autor:"Agatha Christie",nota:4,formato:"E-book",categoria:"Terror, mistério e fantasia",capa:"imagens/capa-08.jpg"},
-    {mes:0,titulo:"Sociedade do Cansaço",autor:"Byung-Chul Han",nota:3.5,formato:"E-book",categoria:"Sociedade e história",capa:"imagens/capa-sociedade-do-cansaco.jpg"},
+    {mes:0,titulo:"E Não Sobrou Nenhum",autor:"Agatha Christie",nota:4,formato:"E-book",categoria:"Romance policial",capa:"imagens/capa-08.jpg"},
+    {mes:0,titulo:"Sociedade do Cansaço",autor:"Byung-Chul Han",nota:3.5,formato:"E-book",categoria:"Filosofia",capa:"imagens/capa-sociedade-do-cansaco.jpg"},
     {mes:0,titulo:"A Cabeça do Santo",autor:"Socorro Acioli",nota:4.5,formato:"E-book",categoria:"Ficção literária",capa:"imagens/capa-09.webp"},
     {mes:1,titulo:"Diário do Subsolo",autor:"Fiódor Dostoiévski",nota:4,formato:"E-book",categoria:"Ficção literária",capa:"imagens/capa-diario-do-subsolo.jpg"},
-    {mes:3,titulo:"Em Guarda",autor:"William Lane Craig",nota:5,formato:"Físico",categoria:"Fé cristã",capa:"imagens/capa-07.jpg"},
-    {mes:4,titulo:"O Conto da Aia",autor:"Margaret Atwood",nota:4.5,formato:"E-book",categoria:"Distopia e ficção científica",capa:"imagens/capa-o-conto-da-aia.jpg"},
-    {mes:4,titulo:"Duna",autor:"Frank Herbert",nota:4.5,formato:"Audiobook",categoria:"Distopia e ficção científica",capa:"imagens/capa-duna.jpg"},
+    {mes:3,titulo:"Em Guarda",autor:"William Lane Craig",nota:5,formato:"Físico",categoria:"Teologia",capa:"imagens/capa-07.jpg"},
+    {mes:4,titulo:"O Conto da Aia",autor:"Margaret Atwood",nota:4.5,formato:"E-book",categoria:"Ficção científica",capa:"imagens/capa-o-conto-da-aia.jpg"},
+    {mes:4,titulo:"Duna",autor:"Frank Herbert",nota:4.5,formato:"Audiobook",categoria:"Ficção científica",capa:"imagens/capa-duna.jpg"},
     {mes:4,titulo:"As Intermitências da Morte",autor:"José Saramago",nota:4.5,formato:"Audiobook",categoria:"Ficção literária",capa:"imagens/capa-as-intermitencias-da-morte.jpg"},
-    {mes:5,titulo:"Guia Prático do Eneagrama",autor:"Beatrice Chestnut e Urânio Paes",nota:4.5,formato:"Audiobook",categoria:"Comportamento e carreira",capa:"imagens/capa-guia-pratico-do-eneagrama.jpg"},
-    {mes:5,titulo:"O Deus que Destrói Sonhos",autor:"Rodrigo Bibo",nota:4.5,formato:"Audiobook",categoria:"Fé cristã",capa:"imagens/capa-o-deus-que-destroi-sonhos.jpg"},
-    {mes:6,titulo:"Sapiens",autor:"Yuval Noah Harari",nota:4.5,formato:"E-book",categoria:"Sociedade e história",capa:"imagens/capa-sapiens.jpg"},
-    {mes:6,titulo:"A Arte da Guerra",autor:"Sun Tzu",nota:4,formato:"Audiobook",categoria:"Comportamento e carreira",capa:"imagens/capa-a-arte-da-guerra.jpg"},
-    {mes:6,titulo:"Até que Nada Mais Importe",autor:"Luciano Subirá",nota:4,formato:"Audiobook",categoria:"Fé cristã",capa:"imagens/capa-ate-que-nada-mais-importe.jpg"},
+    {mes:5,titulo:"Guia Prático do Eneagrama",autor:"Beatrice Chestnut e Urânio Paes",nota:4.5,formato:"Audiobook",categoria:"Autoajuda",capa:"imagens/capa-guia-pratico-do-eneagrama.jpg"},
+    {mes:5,titulo:"O Deus que Destrói Sonhos",autor:"Rodrigo Bibo",nota:4.5,formato:"Audiobook",categoria:"Teologia",capa:"imagens/capa-o-deus-que-destroi-sonhos.jpg"},
+    {mes:6,titulo:"Sapiens",autor:"Yuval Noah Harari",nota:4.5,formato:"E-book",categoria:"História",capa:"imagens/capa-sapiens.jpg"},
+    {mes:6,titulo:"A Arte da Guerra",autor:"Sun Tzu",nota:4,formato:"Audiobook",categoria:"Estratégia militar",capa:"imagens/capa-a-arte-da-guerra.jpg"},
+    {mes:6,titulo:"Até que Nada Mais Importe",autor:"Luciano Subirá",nota:4,formato:"Audiobook",categoria:"Teologia",capa:"imagens/capa-ate-que-nada-mais-importe.jpg"},
     {mes:6,titulo:"Capitães da Areia",autor:"Jorge Amado",nota:3.5,formato:"Audiobook",categoria:"Ficção literária",capa:"imagens/capa-capitaes-da-areia.jpg"},
-    {mes:7,titulo:"Fausto",autor:"Del Candeias",nota:2.5,formato:"Audiobook",categoria:"Ficção literária",capa:"imagens/capa-fausto.jpg"},
-    {mes:7,titulo:"Vamos Comprar um Poeta",autor:"Afonso Cruz",nota:5,formato:"Audiobook",categoria:"Distopia e ficção científica",capa:"imagens/capa-vamos-comprar-um-poeta.jpg"},
-    {mes:7,titulo:"A Coragem de Envelhecer",autor:"Becca Levy",nota:4,formato:"Audiobook",categoria:"Comportamento e carreira",capa:"imagens/capa-a-coragem-de-envelhecer.jpg"},
-    {mes:7,titulo:"Eu que Nunca Conheci os Homens",autor:"Jacqueline Harpman",nota:4.5,formato:"Audiobook",categoria:"Distopia e ficção científica",capa:"imagens/capa-06.jpg"},
-    {mes:8,titulo:"O Deus Pródigo",autor:"Timothy Keller",nota:5,formato:"E-book",categoria:"Fé cristã",capa:"imagens/capa-05.jpg"},
-    {mes:8,titulo:"E Eu Não Sou uma Mulher?",autor:"Sojourner Truth",nota:4,formato:"Audiobook",categoria:"Sociedade e história",capa:"imagens/capa-e-eu-nao-sou-uma-mulher.jpg"},
-    {mes:8,titulo:"A Cor que Caiu do Espaço",autor:"H. P. Lovecraft",nota:4,formato:"Audiobook",categoria:"Terror, mistério e fantasia",capa:"imagens/capa-a-cor-que-caiu-do-espaco.jpg"},
-    {mes:8,titulo:"Blade Runner",autor:"Philip K. Dick",nota:4,formato:"Audiobook",categoria:"Distopia e ficção científica",capa:"imagens/capa-blade-runner.jpg"},
+    {mes:7,titulo:"Fausto",autor:"Del Candeias",nota:2.5,formato:"Audiobook",categoria:"Fantasia",capa:"imagens/capa-fausto.jpg"},
+    {mes:7,titulo:"Vamos Comprar um Poeta",autor:"Afonso Cruz",nota:5,formato:"Audiobook",categoria:"Ficção literária",capa:"imagens/capa-vamos-comprar-um-poeta.jpg"},
+    {mes:7,titulo:"A Coragem de Envelhecer",autor:"Becca Levy",nota:4,formato:"Audiobook",categoria:"Psicologia",capa:"imagens/capa-a-coragem-de-envelhecer.jpg"},
+    {mes:7,titulo:"Eu que Nunca Conheci os Homens",autor:"Jacqueline Harpman",nota:4.5,formato:"Audiobook",categoria:"Ficção científica",capa:"imagens/capa-06.jpg"},
+    {mes:8,titulo:"O Deus Pródigo",autor:"Timothy Keller",nota:5,formato:"E-book",categoria:"Teologia",capa:"imagens/capa-05.jpg"},
+    {mes:8,titulo:"E Eu Não Sou uma Mulher?",autor:"Sojourner Truth",nota:4,formato:"Audiobook",categoria:"Biografia",capa:"imagens/capa-e-eu-nao-sou-uma-mulher.jpg"},
+    {mes:8,titulo:"A Cor que Caiu do Espaço",autor:"H. P. Lovecraft",nota:4,formato:"Audiobook",categoria:"Terror",capa:"imagens/capa-a-cor-que-caiu-do-espaco.jpg"},
+    {mes:8,titulo:"Blade Runner",autor:"Philip K. Dick",nota:4,formato:"Audiobook",categoria:"Ficção científica",capa:"imagens/capa-blade-runner.jpg"},
     {mes:8,titulo:"O Nariz",autor:"Nikolai Gógol",nota:2.5,formato:"E-book",categoria:"Ficção literária",capa:"imagens/capa-o-nariz.jpg"},
-    {mes:9,titulo:"Storytelling com Dados",autor:"Cole Nussbaumer Knaflic",nota:5,formato:"Físico",categoria:"Comportamento e carreira",capa:"imagens/capa-02.webp"},
-    {mes:9,titulo:"O Animal Social",autor:"Elliot Aronson e Joshua Aronson",nota:5,formato:"Audiobook",categoria:"Comportamento e carreira",capa:"imagens/capa-03.jpg"},
-    {mes:9,titulo:"Drácula",autor:"Bram Stoker",nota:4,formato:"Audiobook",categoria:"Terror, mistério e fantasia",capa:"imagens/capa-dracula.jpg"},
+    {mes:9,titulo:"Storytelling com Dados",autor:"Cole Nussbaumer Knaflic",nota:5,formato:"Físico",categoria:"Design",capa:"imagens/capa-02.webp"},
+    {mes:9,titulo:"O Animal Social",autor:"Elliot Aronson e Joshua Aronson",nota:5,formato:"Audiobook",categoria:"Psicologia",capa:"imagens/capa-03.jpg"},
+    {mes:9,titulo:"Drácula",autor:"Bram Stoker",nota:4,formato:"Audiobook",categoria:"Terror",capa:"imagens/capa-dracula.jpg"},
     {mes:9,titulo:"Um Sopro de Vida",autor:"Clarice Lispector",nota:3,formato:"E-book",categoria:"Ficção literária",capa:"imagens/capa-04.jpg"},
-    {mes:9,titulo:"Conversas sobre Política",autor:"Rubem Alves",nota:4,formato:"Audiobook",categoria:"Sociedade e história",capa:"imagens/capa-conversas-sobre-politica.jpg"},
-    {mes:9,titulo:"A Lâmina Mais Cortante",autor:"Rebeca Sousa",nota:2,formato:"Audiobook",categoria:"Terror, mistério e fantasia",capa:"imagens/capa-a-lamina-mais-cortante.jpg"},
-    {mes:10,titulo:"A Arte e a Bíblia",autor:"Francis A. Schaeffer",nota:4.5,formato:"Audiobook",categoria:"Fé cristã",capa:"imagens/capa-a-arte-e-a-biblia.jpg"},
-    {mes:10,titulo:"A Estrada",autor:"Cormac McCarthy",nota:4.5,formato:"E-book",categoria:"Distopia e ficção científica",capa:"imagens/capa-01.webp"},
+    {mes:9,titulo:"Conversas sobre Política",autor:"Rubem Alves",nota:4,formato:"Audiobook",categoria:"Política",capa:"imagens/capa-conversas-sobre-politica.jpg"},
+    {mes:9,titulo:"A Lâmina Mais Cortante",autor:"Rebeca Sousa",nota:2,formato:"Audiobook",categoria:"Fantasia",capa:"imagens/capa-a-lamina-mais-cortante.jpg"},
+    {mes:10,titulo:"A Arte e a Bíblia",autor:"Francis A. Schaeffer",nota:4.5,formato:"Audiobook",categoria:"Teologia",capa:"imagens/capa-a-arte-e-a-biblia.jpg"},
+    {mes:10,titulo:"A Estrada",autor:"Cormac McCarthy",nota:4.5,formato:"E-book",categoria:"Ficção literária",capa:"imagens/capa-01.webp"},
     {mes:10,titulo:"A Desumanização",autor:"Valter Hugo Mãe",nota:4,formato:"E-book",categoria:"Ficção literária",capa:"imagens/capa-a-desumanizacao-brasil.jpg"},
     {mes:11,titulo:"Dieta da Poesia",autor:"Afonso Cruz",nota:3.5,formato:"E-book",categoria:"Ficção literária",capa:"imagens/capa-dieta-da-poesia.jpg"}
   ];
@@ -205,4 +208,37 @@
     if(e.key==="Escape"&&ativo!==null)limparSelecao();
   });
   selecionarMes(MES_INICIAL,false);
+
+  /* Resumo de cada mês no hover das barras. RASCUNHO: textos para o Mateus aprovar.
+     tit = manchete curta; txt = uma linha com o fato. Os números de formato vêm de LIVROS. */
+  // RASCUNHO: observações só nos meses em que há algo a dizer (o Mateus ainda vai aprovar)
+  const INSIGHTS={
+    2:{tit:"O único mês zerado",txt:"Depois de março, nenhum mês ficou sem livro."},
+    4:{tit:"A virada dos fones",txt:"Até abril, nenhum audiobook. De maio a outubro, eles foram maioria em todos os meses."},
+    6:{tit:"Começa o segundo semestre",txt:"Daqui até dezembro foram 23 livros, mais que o dobro dos 10 do primeiro semestre."},
+    9:{tit:"O mês dos extremos",txt:"O mês mais cheio teve duas notas 5 e também a nota mais baixa do ano."}
+  };
+  (function(){
+    const balao=document.createElement("div");balao.className="mes-balao";balao.setAttribute("aria-hidden","true");
+    chart.appendChild(balao);
+    function mostra(btn){
+      const i=Number(btn.dataset.month),r=INSIGHTS[i];
+      if(!r){balao.classList.remove("on");return}
+      balao.innerHTML='<p class="mes-balao__rot">'+esc(MESES[i].nome)+'</p><p class="mes-balao__tit">'+esc(r.tit)+'</p><p class="mes-balao__txt">'+esc(r.txt)+'</p>';
+      const cr=chart.getBoundingClientRect(),br=btn.getBoundingClientRect(),w=balao.offsetWidth;
+      let x=br.left-cr.left+br.width/2-w/2;x=Math.max(0,Math.min(cr.width-w,x));
+      const bar=btn.querySelector(".month-bar"),topo=(bar&&bar.getBoundingClientRect().height?bar.getBoundingClientRect().top:br.top+br.height*.7)-cr.top;
+      balao.style.left=Math.round(x)+"px";balao.style.top=Math.round(topo-30)+"px";
+      balao.classList.add("on");
+    }
+    const esconde=()=>balao.classList.remove("on");
+    chart.querySelectorAll(".month").forEach(btn=>{
+      if(INSIGHTS[Number(btn.dataset.month)])btn.classList.add("tem-insight");
+      btn.addEventListener("mouseenter",()=>mostra(btn));
+      btn.addEventListener("focus",()=>mostra(btn));
+      btn.addEventListener("mouseleave",esconde);
+      btn.addEventListener("blur",esconde);
+      btn.addEventListener("click",()=>{mostra(btn);if(matchMedia("(hover:none)").matches){clearTimeout(btn._t);btn._t=setTimeout(esconde,3200)}});
+    });
+  })();
 })();

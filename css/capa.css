@@ -181,3 +181,14 @@ body>section.estante-section{background:var(--carvao);color:var(--cinza-claro);b
   .capa-card{width:var(--cw);margin-left:-2.2vw}
   .capa-card:nth-child(4){margin-left:0}
 }
+
+/* assinatura da autora, como numa capa de livro: datas à esquerda, nome à direita */
+.capa-pe{align-self:end;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(40px,5vw,70px);padding-right:clamp(28px,4vw,60px)}
+.capa-pe .capa-data{margin:0;align-self:auto}
+.capa-autora{margin:0;text-align:right;font:italic 400 clamp(22px,2.6vw,40px)/1.1 var(--font-editorial,Fraunces),Georgia,serif}
+.capa-autora span{display:block;margin-bottom:6px;font:500 11px/1 var(--font-calm,'Space Grotesk'),sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:700px){
+  .capa-pe{flex-direction:column;align-items:flex-start;gap:18px;margin-top:8px;padding-inline:18px}
+  .capa-pe .capa-data{padding-inline:0}
+  .capa-autora{text-align:left;font-size:22px}
+}

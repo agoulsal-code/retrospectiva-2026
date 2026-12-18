@@ -326,6 +326,13 @@ document.querySelectorAll('.estante-filtro button').forEach(bt=>bt.addEventListe
   document.querySelectorAll('.estante-filtro button').forEach(x=>x.setAttribute('aria-pressed',String(x===bt)));
   items.forEach(i=>i.slot.classList.toggle('is-apagado',!!f&&i.slot.dataset.formato!==f));
 }));
+// passar o mouse num formato do placar dá uma prévia na estante, sem filtrar de verdade
+document.querySelectorAll('.conta-lista button').forEach(bt=>{
+  const row=document.getElementById('demoBooks');
+  bt.addEventListener('mouseenter',()=>{if(row&&!row.querySelector('.is-apagado'))row.dataset.previa=bt.dataset.formato});
+  bt.addEventListener('mouseleave',()=>{if(row)delete row.dataset.previa});
+  bt.addEventListener('click',()=>{if(row)delete row.dataset.previa});
+});
 function select(item){
   clearScrub();
   const previous=active;
