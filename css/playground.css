@@ -296,7 +296,7 @@ body.pg{background:var(--carvao);color:var(--claro);font-family:var(--t-texto);l
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ficha{transform:rotateY(-18deg)}}
 
 /* 07 · Resta Uma Opinião */
-.pg-atalhos a:last-child{grid-column:1/-1}
+/* 6 jogos: a grade fecha sem precisar esticar o último */
 .re-jogo{position:relative;width:100cqw;height:100cqh;display:grid;place-items:center}
 .re-tabuleiro{display:block;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;touch-action:manipulation}
 .re-cartao{position:absolute;inset:0;margin:auto;width:min(92%,470px);height:fit-content;z-index:5;background:var(--carvao);color:var(--claro);display:grid;grid-template-columns:auto 1fr;gap:10px 16px;padding:18px;align-items:center;animation:surge .35s cubic-bezier(.2,1.4,.4,1)}
@@ -308,7 +308,7 @@ body.pg{background:var(--carvao);color:var(--claro);font-family:var(--t-texto);l
 .re-texto{grid-column:1/-1;margin:0;font:400 italic 17px/1.45 var(--t-serif);color:var(--claro);border-left:4px solid var(--lima);padding-left:12px}
 .re-cartao button{grid-column:1/-1;justify-self:start;border:0;background:var(--lima);color:var(--carvao);padding:10px 18px;font-weight:700}
 @media (max-width:899px),(max-height:579px){
-  .pg-menu .pg-bt:last-child{grid-column:1/-1}
+  /* 6 jogos: 3 + 3, sem esticar o último */
   .re-jogo{width:100%;height:auto;min-height:200px}
 }
 /* cruzadas: palavra certa fica travada */
@@ -348,3 +348,54 @@ body.pg{background:var(--carvao);color:var(--claro);font-family:var(--t-texto);l
   .mi-maquina{width:min(100cqw,560px);padding:10px;gap:10px}
   .mi-led{font-size:22px}.mi-cara{width:46px;height:46px}
 }
+
+/* ===== 2026-12-18: ficha que destrava os jogos, 8 jogos, celular na largura toda ===== */
+body.pg[data-tela="inicio"] .pg-menu{display:none}
+.pg-pisca{font-size:clamp(28px,5vw,66px);max-width:14ch;text-wrap:balance}
+.pg-atalhos{grid-template-columns:repeat(4,1fr)}
+.pg-atalhos a:last-child{grid-column:auto}
+/* travados: cinza, sem cor, até a ficha entrar */
+.pg-atalhos.is-travado a{background:#2B2B2E;color:#6E6E70;border-bottom-color:#1F1F22;cursor:not-allowed}
+.pg-atalhos.is-travado a:hover{transform:none}
+.pg-atalhos.is-travado a::after{content:"";position:absolute;right:12px;top:12px;width:12px;height:12px;background:#6E6E70;
+  clip-path:polygon(25% 45%,25% 20%,35% 10%,65% 10%,75% 20%,75% 45%,62% 45%,62% 25%,38% 25%,38% 45%,100% 45%,100% 100%,0 100%,0 45%)}
+.pg-atalhos a{position:relative}
+.pg-atalhos.is-abrindo a{animation:acende .45s steps(3) backwards}
+.pg-atalhos.is-abrindo a:nth-child(2){animation-delay:.08s}.pg-atalhos.is-abrindo a:nth-child(3){animation-delay:.16s}.pg-atalhos.is-abrindo a:nth-child(4){animation-delay:.24s}
+.pg-atalhos.is-abrindo a:nth-child(5){animation-delay:.32s}.pg-atalhos.is-abrindo a:nth-child(6){animation-delay:.4s}.pg-atalhos.is-abrindo a:nth-child(7){animation-delay:.48s}.pg-atalhos.is-abrindo a:nth-child(8){animation-delay:.56s}
+@keyframes acende{0%{background:#2B2B2E;color:#6E6E70;transform:scale(.96)}60%{background:var(--claro);color:var(--carvao)}}
+.pg-moeda.chama{animation:balanca .45s steps(4)}
+@keyframes balanca{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+
+/* telas em pixel (Bookworm, Flappy Book, Só mais um capítulo) */
+.px-caixa{position:relative;width:100cqw;height:100cqh;display:grid;place-items:center}
+.px-tela{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;user-select:none;-webkit-user-select:none}
+.px-aviso{position:absolute;inset:0;margin:auto;width:min(84%,340px);height:fit-content;z-index:5;background:var(--carvao);color:var(--claro);
+  display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 16px;text-align:center;border:4px solid var(--lima);animation:surge .3s cubic-bezier(.2,1.4,.4,1)}
+.px-aviso[hidden]{display:none}
+.px-aviso__t{margin:0;font:700 26px/1 var(--pixg,var(--t-titulo));color:var(--lima);text-transform:uppercase;letter-spacing:.03em}
+.px-aviso__txt{margin:0;font-size:15px;line-height:1.4;color:#E2E2DE}
+.px-aviso button{border:0;padding:10px 18px;background:var(--lima);color:var(--carvao);font-family:var(--pix,var(--t-texto));font-size:14px;border-bottom:4px solid #93B51F;clip-path:var(--canto);--p:3px}
+.px-aviso button:active{border-bottom-width:1px;transform:translateY(3px)}
+[data-tela="capitulo"] .px-aviso{border-color:var(--laranja)}[data-tela="capitulo"] .px-aviso__t{color:var(--laranja)}
+[data-tela="voo"] .px-aviso{border-color:var(--lilas)}
+.ca-nivel{display:flex;gap:6px}
+.ca-nivel button{flex:1;border:0;background:#DEDED9;color:var(--carvao);padding:9px 6px 7px;font-family:var(--pix,var(--t-texto));font-size:13px;border-bottom:4px solid #B9B9B4;clip-path:var(--canto);--p:3px}
+.ca-nivel button[aria-pressed="true"]{background:var(--laranja);border-bottom-color:#B04312}
+.pg-placar{flex-wrap:wrap;row-gap:8px}
+
+@media (max-width:899px),(max-height:579px){
+  .px-caixa{width:100%;height:auto;min-height:200px}
+  /* no celular: título, instrução curta, o jogo logo depois e os controles embaixo */
+  .pg-painel h2{order:1}.pg-instr{order:2}.pg-tab{order:3}.ca-nivel{order:4}.pg-placar{order:5}.pg-acoes{order:6}.pg-status{order:7}.pg-dica{order:8}.me-achados{order:9}
+}
+@media (max-width:640px){
+  .pg-tela{margin:0 4px 6px}
+  .pg-jogo{padding-inline:8px;padding-bottom:18px}
+  .pg-atalhos{grid-template-columns:1fr 1fr}
+  .pg-menu{position:static;margin:4px 6px 16px;grid-template-columns:repeat(4,1fr)}
+  .pg-pisca{font-size:30px}
+}
+/* respiro em volta da ficha, entre o título e os botões */
+.pg-inicio .pg-moeda{margin:clamp(14px,3.2vh,40px) 0 clamp(22px,4.4vh,52px)}
+@media (max-width:640px){.pg-inicio .pg-moeda{margin:14px 0 24px}}

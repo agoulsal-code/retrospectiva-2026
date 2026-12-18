@@ -1,12 +1,13 @@
 /* PROPOSTA B · sprites de 8×8 nos botões e placar fixo no alto da tela */
 (function () {
   const S = {
-    cruzadas: ['11101110','10101010','11101110','00000000','11101110','10101010','11101110','00000000'],
-    garra:    ['00011000','00011000','00111100','01111110','11000011','10000001','10000001','11000011'],
     memoria:  ['11110000','10011110','10110010','10110010','11110010','00010010','00011110','00000000'],
     minado:   ['00000110','00011001','00111100','01111110','01111110','01111110','00111100','00000000'],
     pilha:    ['00111100','00111100','11110000','11110000','00111111','00111111','11111100','11111100'],
     forca:    ['01111110','11000011','11011011','11011011','11011011','11011011','11000011','01111110'],
+    minhoca:  ['00000110','00001111','00001101','01100111','11110110','10011110','10001100','00000000'],
+    voo:      ['10000001','11000011','11100111','11111111','01111110','00111100','00011000','00000000'],
+    capitulo: ['01111110','01011010','01111110','01011010','01111110','01011010','01111110','01100110'],
     resta:    ['00011000','00011000','00011000','11111111','11100111','00011000','00011000','00011000']
   };
   function spr(nome, cor) {
@@ -24,7 +25,7 @@
   const pinta = () => document.querySelectorAll('.pg-bt').forEach(a => a.querySelector('.spr').setAttribute('fill', a.getAttribute('aria-current') ? 'var(--tinta)' : 'var(--spr, var(--cor))'));
   window.addEventListener('hashchange', () => setTimeout(pinta)); setTimeout(pinta, 50);
   // placar do alto mostra o jogo da vez
-  const NOMES = {cruzadas: '01 · CRUZADAS', garra: '02 · GARRA', memoria: '03 · MEMÓRIA', minado: '04 · CAMPO MINADO', pilha: '05 · A PILHA', forca: '06 · FORCA', resta: '07 · RESTA UM'};
+  const NOMES = {memoria: '01 · MEMÓRIA', minado: '02 · CAMPO MINADO', pilha: '03 · A PILHA', forca: '04 · FORCA', resta: '05 · RESTA UM', minhoca: '06 · BOOKWORM', voo: '07 · FLAPPY BOOK', capitulo: '08 · SÓ MAIS UM CAPÍTULO'};
   const meio = tela.querySelector('.pg-hud span:nth-child(2)');
   const hud = () => { const j = location.hash.slice(1); meio.innerHTML = NOMES[j] ? '<b>' + NOMES[j] + '</b>' : 'PLAYGROUND <b>LITERÁRIO</b>'; };
   window.addEventListener('hashchange', hud); hud();
