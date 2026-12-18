@@ -125,3 +125,7 @@
 /* pontinho lima ao lado do nome dos meses que têm observação */
 .year-stats-section .month.tem-insight .month-name::after{content:"";display:inline-block;width:5px;height:5px;margin-left:4px;vertical-align:2px;border-radius:50%;background:#C6F432}
 @media(prefers-reduced-motion:reduce){.mes-balao{transition:none}}
+
+/* Tamanho do calendário: o padding e o raio usavam cqw, que aqui é medido pela seção inteira
+   (não pelo cartão). Em tela larga isso espremia os dias no meio. Agora são medidas fixas. */
+.year-stats-section .cartao-mes__cartao{padding:clamp(18px,2.2vw,28px) clamp(16px,2vw,26px) clamp(16px,2vw,24px);border-radius:clamp(22px,2.6vw,34px)}
