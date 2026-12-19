@@ -63,3 +63,5 @@
 @keyframes au-corre{to{transform:translateX(-50%)}}
 @media(max-width:620px){#audiobooks .au-cab{padding-right:0;margin-top:50px}#audiobooks .au-selo{width:104px;top:-48px}#audiobooks .au-barra{font-size:12px}#audiobooks .au-barra span{padding:0 8px}#audiobooks .au-s.meu::after,#audiobooks .au-n.meu::before{display:none}}
 @media(prefers-reduced-motion:reduce){#audiobooks .au-faixa div{animation:none}#audiobooks .au-selo{transition:opacity .2s}#audiobooks .au-player.au-entra{animation:none}#audiobooks .au-barra span{transition:none}}
+/* o selo começa ampliado (scale 1.6) e invisível; no celular ele passava da borda e criava a faixa lateral */
+body>section#audiobooks{overflow-x:clip}

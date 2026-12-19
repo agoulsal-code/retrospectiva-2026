@@ -23,3 +23,6 @@ h2,.conta-topo h2,.estante-cabecalho h2{font-size:clamp(30px,3.8vw,48px);line-he
 @media(max-width:620px){
   #elenco .quebra-nota{width:40%;font-size:max(11px,3.1cqw)}
 }
+
+/* rede de segurança: nada cria rolagem lateral na página */
+html{overflow-x:clip}

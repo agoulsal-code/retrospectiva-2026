@@ -52,7 +52,7 @@ body.pg{background:var(--carvao)}
 [data-tela="minado"]{--cj:#D4112E;--ct:#F2F2F0}[data-tela="pilha"]{--cj:#1A2FA0;--ct:#F2F2F0}[data-tela="forca"]{--cj:#171719;--ct:#C6F432}[data-tela="resta"]{--cj:#3A1C12;--ct:#F26122}
 /* título ousado: bloco chapado na cor do jogo */
 .pg-painel h2{align-self:flex-start;display:inline;background:var(--cj);color:var(--ct);padding:.12em .28em .05em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.18}
-.pg-painel h2 .mi-tarja{background:var(--carvao);color:var(--carvao)}
+.pg-painel h2 .mi-tarja{background:var(--carvao);color:#F2F2F0}
 .pg-num{display:none}
 .pg-instr{font-size:15.5px}
 /* cruzadas */
