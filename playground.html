@@ -1,10 +1,10 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=Pixelify+Sans:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"><title>Playground literário</title><meta name="description" content="Joguinhos sobre o meu ano de leitura: jogo da memória, campo minado de spoilers, a pilha de livros, a forca dos clássicos, o Resta Uma Opinião, o Bookworm, o Flappy Book e o Só mais um capítulo."><link rel="icon" href="imagens/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/playground.css?v=20261218-respiro-1"><link rel="stylesheet" href="css/playground-pixel.css?v=20261218-novos-1"></head>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=Pixelify+Sans:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"><title>Playground literário</title><meta name="description" content="Joguinhos sobre o meu ano de leitura: jogo da memória, campo minado de spoilers, a pilha de livros, a forca dos clássicos, o Resta Uma Opinião, o Bookworm, o Flappy Book e o Só mais um capítulo."><link rel="icon" href="imagens/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/playground.css?v=20261218-respiro-1"><link rel="stylesheet" href="css/playground-pixel.css?v=20261219-ficha-3"></head>
 <body class="pg">
 <header class="pg-topo">
   <a class="pg-voltar" href="index.html">← retrospectiva</a>
   <h1 class="pg-titulo"><a href="#">Playground literário</a></h1>
   <p class="pg-ficha">sem cadastro · sem placar</p>
-  <nav class="pg-menu" aria-label="Jogos">
+  <nav class="pg-menu is-travado" aria-label="Jogos">
     <a href="#memoria" class="pg-bt" data-jogo="memoria" style="--cor:#F26122"><i>01</i><span>Memória</span></a>
     <a href="#minado" class="pg-bt" data-jogo="minado" style="--cor:#D4112E;--tinta:#F2F2F0"><i>02</i><span>Campo minado</span></a>
     <a href="#pilha" class="pg-bt" data-jogo="pilha" style="--cor:#1A2FA0;--tinta:#F2F2F0"><i>03</i><span>A Pilha</span></a>
@@ -20,6 +20,7 @@
     <div class="pg-inicio__miolo">
       <p class="pg-pisca">Insira a ficha para jogar</p>
       <button type="button" class="pg-moeda" aria-label="Inserir ficha"><span class="ficha"><img class="ficha-frente" src="imagens/ficha-literaria.webp?v=2" alt=""><img class="ficha-verso" src="imagens/ficha-literaria.webp?v=2" alt=""><span class="ficha-borda"><i style="--a:0.0deg"></i><i style="--a:6.0deg"></i><i style="--a:12.0deg"></i><i style="--a:18.0deg"></i><i style="--a:24.0deg"></i><i style="--a:30.0deg"></i><i style="--a:36.0deg"></i><i style="--a:42.0deg"></i><i style="--a:48.0deg"></i><i style="--a:54.0deg"></i><i style="--a:60.0deg"></i><i style="--a:66.0deg"></i><i style="--a:72.0deg"></i><i style="--a:78.0deg"></i><i style="--a:84.0deg"></i><i style="--a:90.0deg"></i><i style="--a:96.0deg"></i><i style="--a:102.0deg"></i><i style="--a:108.0deg"></i><i style="--a:114.0deg"></i><i style="--a:120.0deg"></i><i style="--a:126.0deg"></i><i style="--a:132.0deg"></i><i style="--a:138.0deg"></i><i style="--a:144.0deg"></i><i style="--a:150.0deg"></i><i style="--a:156.0deg"></i><i style="--a:162.0deg"></i><i style="--a:168.0deg"></i><i style="--a:174.0deg"></i><i style="--a:180.0deg"></i><i style="--a:186.0deg"></i><i style="--a:192.0deg"></i><i style="--a:198.0deg"></i><i style="--a:204.0deg"></i><i style="--a:210.0deg"></i><i style="--a:216.0deg"></i><i style="--a:222.0deg"></i><i style="--a:228.0deg"></i><i style="--a:234.0deg"></i><i style="--a:240.0deg"></i><i style="--a:246.0deg"></i><i style="--a:252.0deg"></i><i style="--a:258.0deg"></i><i style="--a:264.0deg"></i><i style="--a:270.0deg"></i><i style="--a:276.0deg"></i><i style="--a:282.0deg"></i><i style="--a:288.0deg"></i><i style="--a:294.0deg"></i><i style="--a:300.0deg"></i><i style="--a:306.0deg"></i><i style="--a:312.0deg"></i><i style="--a:318.0deg"></i><i style="--a:324.0deg"></i><i style="--a:330.0deg"></i><i style="--a:336.0deg"></i><i style="--a:342.0deg"></i><i style="--a:348.0deg"></i><i style="--a:354.0deg"></i></span></span></button>
+      <div class="pg-fenda" aria-hidden="true"><span class="pg-fenda__boca"></span><span class="pg-fenda__txt">Ficha aqui</span></div>
       <div class="pg-atalhos is-travado">
         <a href="#memoria" style="--cor:#F26122" aria-disabled="true" tabindex="-1"><i>01</i>Jogo da memória</a>
         <a href="#minado" style="--cor:#D4112E;--tinta:#F2F2F0" aria-disabled="true" tabindex="-1"><i>02</i>Campo minado de spoilers</a>
@@ -107,42 +108,13 @@
     <div class="pg-painel">
       <p class="pg-num" style="--cor:#F2F2F0;--tinta:#171719" data-claro>04</p>
       <h2 id="t-fo">Forca dos clássicos</h2>
-      <p class="pg-instr">Adivinhe o título de um clássico, letra por letra. A cada erro, o leitor pega mais no sono. Acentos não contam.</p>
+      <p class="pg-instr">Adivinhe o título de um clássico, letra por letra. A cada erro, a leitora pega mais no sono. Acentos não contam.</p>
       <dl class="pg-placar"><div><dt>erros</dt><dd class="fo-erros">0/6</dd></div></dl>
       <div class="pg-acoes"><button type="button" data-fo="dica" class="pg-sec">Mostrar o autor</button><button type="button" data-fo="nova">Outro título</button></div>
       <p class="pg-status" aria-live="polite"></p>
     </div>
     <div class="pg-tab"><div class="fo-jogo">
-      <svg class="fo-cena" viewBox="0 0 64 40" shape-rendering="crispEdges" role="img" aria-label="Um leitor na poltrona, pegando no sono a cada erro">
-        <rect class="fo-fundo" width="64" height="40"/>
-        <rect x="0" y="34" width="64" height="6" fill="#3A1C12"/>
-        <polygon class="fo-luz" points="45,8 57,8 40,34 12,34"/>
-        <rect x="50" y="8" width="2" height="26" fill="#3A3A3D"/><rect x="46" y="33" width="10" height="2" fill="#3A3A3D"/>
-        <rect x="46" y="3" width="10" height="2" fill="#F26122"/><rect x="44" y="5" width="14" height="3" fill="#F26122"/><rect x="44" y="7" width="14" height="1" fill="#B04312"/>
-        <rect class="fo-lampada" x="48" y="8" width="6" height="1"/>
-        <rect x="14" y="12" width="22" height="20" fill="#D4112E"/><rect x="14" y="12" width="22" height="1" fill="#E8485F"/>
-        <rect x="12" y="25" width="26" height="7" fill="#8E0B1F"/>
-        <rect x="10" y="20" width="5" height="12" fill="#D4112E"/><rect x="35" y="20" width="5" height="12" fill="#D4112E"/>
-        <rect x="10" y="20" width="5" height="1" fill="#E8485F"/><rect x="35" y="20" width="5" height="1" fill="#E8485F"/>
-        <rect x="12" y="32" width="2" height="2" fill="#171719"/><rect x="36" y="32" width="2" height="2" fill="#171719"/>
-        <rect x="19" y="16" width="12" height="10" fill="#1A2FA0"/><rect x="17" y="26" width="16" height="3" fill="#101E6B"/>
-        <g class="fo-cabeca">
-          <rect x="21" y="8" width="8" height="8" fill="#F2F2F0"/><rect x="21" y="7" width="8" height="2" fill="#3A1C12"/><rect x="20" y="8" width="1" height="4" fill="#3A1C12"/>
-          <g class="fo-olho-aberto"><rect x="23" y="11" width="1" height="2" fill="#171719"/><rect x="26" y="11" width="1" height="2" fill="#171719"/></g>
-          <g class="fo-palpebra"><rect x="23" y="11" width="1" height="1" fill="#BDBDB8"/><rect x="26" y="11" width="1" height="1" fill="#BDBDB8"/></g>
-          <g class="fo-olho-fechado"><rect x="22" y="12" width="2" height="1" fill="#171719"/><rect x="26" y="12" width="2" height="1" fill="#171719"/></g>
-          <rect class="fo-boca" x="24" y="14" width="2" height="1" fill="#171719"/>
-          <rect class="fo-sorriso" x="23" y="14" width="4" height="1" fill="#171719"/>
-        </g>
-        <g class="fo-livrinho">
-          <rect x="19" y="18" width="12" height="7" fill="#C6F432"/><rect x="20" y="18" width="10" height="1" fill="#F2F2F0"/><rect x="25" y="18" width="1" height="7" fill="#93B51F"/>
-          <rect x="18" y="21" width="2" height="3" fill="#F2F2F0"/><rect x="30" y="21" width="2" height="3" fill="#F2F2F0"/>
-        </g>
-        <rect class="fo-escuro" width="64" height="40"/>
-        <g class="fo-zzz" fill="#7DEBDD"><rect x="31" y="6" width="4" height="1"/><rect x="33" y="7" width="1" height="1"/><rect x="32" y="8" width="1" height="1"/><rect x="31" y="9" width="4" height="1"/>
-          <rect x="37" y="1" width="5" height="1"/><rect x="40" y="2" width="1" height="1"/><rect x="39" y="3" width="1" height="1"/><rect x="38" y="4" width="1" height="1"/><rect x="37" y="5" width="5" height="1"/></g>
-        <g class="fo-ganhou" fill="#C6F432"><rect x="33" y="4" width="1" height="4"/><rect x="33" y="9" width="1" height="1"/><rect x="17" y="5" width="1" height="1"/><rect x="16" y="6" width="3" height="1"/><rect x="17" y="7" width="1" height="1"/></g>
-      </svg>
+      <div class="fo-cena" role="img" aria-label="Uma leitora na poltrona, pegando no sono a cada erro"><img class="fo-quadro" src="imagens/forca/leitora-01.webp" alt="" width="512" height="512"></div>
       <p class="fo-autor" hidden></p>
       <div class="fo-palavra" aria-live="polite"></div>
       <div class="fo-teclado"></div>
@@ -184,9 +156,9 @@
       <dl class="pg-placar"><div><dt>livros</dt><dd class="mh-pontos">0</dd></div><div><dt>recorde</dt><dd class="mh-recorde">0</dd></div></dl>
       <div class="pg-acoes"><button type="button" data-mh="jogar">Começar</button><button type="button" data-mh="pausa" class="pg-sec">Pausar</button></div>
       <p class="pg-status" aria-live="polite"></p>
-      <p class="pg-dica">No computador: setas ou WASD. No celular: deslize o dedo sobre o jogo.</p>
+      <p class="pg-dica">No computador: setas ou WASD. No celular: use as setas embaixo do jogo ou deslize o dedo sobre ele.</p>
     </div>
-    <div class="pg-tab"><div class="px-caixa mh-caixa"><canvas class="px-tela mh-tela" aria-label="Tabuleiro do Bookworm"></canvas></div></div>
+    <div class="pg-tab"><div class="px-caixa mh-caixa"><canvas class="px-tela mh-tela" aria-label="Tabuleiro do Bookworm"></canvas></div><div class="mh-setas" role="group" aria-label="Direção da minhoca"><button type="button" data-d="cima" aria-label="Cima"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 12H4z"/></svg></button><button type="button" data-d="esq" aria-label="Esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l12-8v16z"/></svg></button><button type="button" data-d="baixo" aria-label="Baixo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L4 7h16z"/></svg></button><button type="button" data-d="dir" aria-label="Direita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12L7 20V4z"/></svg></button></div></div>
   </section>
 
   <section class="pg-jogo" data-tela="voo" aria-labelledby="t-vo" hidden>
@@ -205,10 +177,11 @@
     <div class="pg-painel">
       <p class="pg-num" style="--cor:#F26122">08</p>
       <h2 id="t-ca">Só mais um capítulo</h2>
-      <p class="pg-instr">Já passou da hora de dormir, mas o prédio inteiro insiste em ler só mais um capítulo. Clique numa janela para virar a luz dela e a das vizinhas de cima, de baixo e dos lados. Apague todas.</p>
+      <p class="pg-instr">Já passou da hora de dormir, mas o prédio inteiro insiste em ler só mais um capítulo. Apague todas as luzes para o prédio dormir.</p>
+      <ul class="ca-regras"><li>Cada clique numa janela <b>inverte</b> a luz dela e das vizinhas de cima, de baixo e dos lados: o que está aceso apaga, o que está apagado acende.</li><li>Por isso não dá para apagar uma luz sozinha. Às vezes é preciso acender algumas para depois apagar tudo junto.</li><li>Travou? Peça uma <b>dica</b> e a janela certa pisca.</li></ul>
       <div class="ca-nivel" role="group" aria-label="Tamanho do prédio"><button type="button" data-n="3">3 × 3</button><button type="button" data-n="4">4 × 4</button><button type="button" data-n="5" aria-pressed="true">5 × 5</button></div>
       <dl class="pg-placar"><div><dt>movimentos</dt><dd class="ca-mov">0</dd></div><div><dt>luzes acesas</dt><dd class="ca-luzes">0</dd></div><div><dt>mínimo</dt><dd class="ca-min">0</dd></div></dl>
-      <div class="pg-acoes"><button type="button" data-ca="novo">Novo desafio</button><button type="button" data-ca="recomeca" class="pg-sec">Recomeçar</button></div>
+      <div class="pg-acoes"><button type="button" data-ca="novo">Novo desafio</button><button type="button" data-ca="dica" class="pg-sec">Dica</button><button type="button" data-ca="recomeca" class="pg-sec">Recomeçar</button></div>
       <p class="pg-status" aria-live="polite"></p>
     </div>
     <div class="pg-tab"><div class="px-caixa ca-caixa"><canvas class="px-tela ca-tela" aria-label="Prédio com janelas acesas e apagadas"></canvas></div></div>
@@ -227,14 +200,14 @@
   </div>
   <div class="mi-aviso__acoes"><button type="button" class="mi-ler">Ler o spoiler</button><button type="button" class="mi-poupa">Não, me poupa</button></div>
 </dialog>
-<script src="js/playground/nucleo.js?v=20261218-ficha-1"></script>
+<script src="js/playground/nucleo.js?v=20261219-ficha-3"></script>
 <script src="js/playground/memoria.js?v=20261215-piloto-1"></script>
 <script src="js/playground/minado.js?v=20261217-cara-1"></script>
-<script src="js/playground/pilha.js?v=20261217-livro-1"></script>
-<script src="js/playground/forca.js?v=20261217-sono-1"></script>
+<script src="js/playground/pilha.js?v=20261219-estante-2"></script>
+<script src="js/playground/forca.js?v=20261219-feliz-1"></script>
 <script src="js/playground/resta.js?v=20261217-resta-2"></script>
-<script src="js/playground/minhoca.js?v=20261218-1"></script>
-<script src="js/playground/voo.js?v=20261218-sepia-1"></script>
-<script src="js/playground/capitulo.js?v=20261218-laranja-1"></script>
+<script src="js/playground/minhoca.js?v=20261219-setas-1"></script>
+<script src="js/playground/voo.js?v=20261219-fundo-1"></script>
+<script src="js/playground/capitulo.js?v=20261219-dica-1"></script>
 <script src="js/playground/pixel.js?v=20261218-novos-1"></script>
 </body></html>

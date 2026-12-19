@@ -38,22 +38,52 @@ window.PG = {jogos: {}, prontos: {}, atual: 'inicio'};
   const inicio = document.querySelector('.pg-inicio');
   const pisca = inicio.querySelector('.pg-pisca');
   const atalhos = inicio.querySelector('.pg-atalhos');
+  const fenda = inicio.querySelector('.pg-fenda'), ficha = moeda.querySelector('.ficha');
+  let inserindo = false, creditos = 0;
   function destrava(anima) {
-    atalhos.classList.remove('is-travado');
+    atalhos.classList.remove('is-travado'); menu.classList.remove('is-travado');
+    fenda.classList.add('com-credito');
+    fenda.querySelector('.pg-fenda__txt').textContent = creditos + (creditos === 1 ? ' crédito' : ' créditos');
     if (anima) { atalhos.classList.add('is-abrindo'); setTimeout(() => atalhos.classList.remove('is-abrindo'), 1400); }
     atalhos.querySelectorAll('a').forEach(a => { a.removeAttribute('aria-disabled'); a.removeAttribute('tabindex'); });
     pisca.textContent = 'Escolha um jogo'; inicio.classList.add('escolhe');
-    moeda.setAttribute('aria-label', 'Ficha inserida');
-    try { sessionStorage.setItem('pg-ficha', '1'); } catch (e) {}
+    moeda.setAttribute('aria-label', 'Inserir mais uma ficha');
   }
-  atalhos.addEventListener('click', e => { if (atalhos.classList.contains('is-travado')) { e.preventDefault(); moeda.classList.remove('chama'); void moeda.offsetWidth; moeda.classList.add('chama'); } });
+  // jogo travado: a ficha balança para chamar atenção (no menu de cima, volta para a tela inicial)
+  function chama(e) {
+    if (!atalhos.classList.contains('is-travado')) return;
+    e.preventDefault();
+    if (PG.atual !== 'inicio') location.hash = '';
+    moeda.classList.remove('chama'); void moeda.offsetWidth; moeda.classList.add('chama');
+  }
+  atalhos.addEventListener('click', chama);
+  menu.addEventListener('click', e => { if (e.target.closest('.pg-bt')) chama(e); });
+  // inserir a ficha: ela para de girar, fica de lado (de perfil), desce até a fenda e some lá dentro.
+  // a fenda acende, os jogos ganham cor um por um e a ficha não volta.
   moeda.addEventListener('click', () => {
-    moeda.classList.remove('cai'); void moeda.offsetWidth; moeda.classList.add('cai');
-    const primeira = atalhos.classList.contains('is-travado');
-    setTimeout(() => destrava(primeira), 420);
-    setTimeout(() => { moeda.classList.remove('cai'); }, 1600);
+    if (inserindo) return;
+    inserindo = true;
+    const m = getComputedStyle(ficha).transform, v = m && m !== 'none' ? m.slice(m.indexOf('(') + 1).split(',').map(parseFloat) : [1, 0, 0];
+    const ang = Math.atan2(-v[2], v[0]) * 180 / Math.PI;            // ângulo atual do giro (rotateY)
+    const perfil = Math.ceil((ang - 90) / 180) * 180 + 90 + 180;    // próxima posição de perfil, meia volta adiante
+    ficha.style.animation = 'none'; ficha.style.transform = 'rotateY(' + ang + 'deg)';
+    void ficha.offsetWidth;
+    ficha.style.transition = 'transform .5s cubic-bezier(.3,.7,.3,1)'; ficha.style.transform = 'rotateY(' + perfil + 'deg)';
+    const rm = moeda.getBoundingClientRect(), rf = fenda.querySelector('.pg-fenda__boca').getBoundingClientRect();
+    const desce = rf.top + rf.height / 2 - (rm.top + rm.height / 2);
+    setTimeout(() => {
+      ficha.style.transition = 'transform .42s cubic-bezier(.5,0,.9,.6), opacity .14s linear .3s';
+      ficha.style.transform = 'translateY(' + (desce + rm.height * .3) + 'px) scale(.6) rotateY(' + perfil + 'deg)';
+      ficha.style.opacity = '0';
+    }, 520);
+    setTimeout(() => { fenda.classList.remove('engoliu'); void fenda.offsetWidth; fenda.classList.add('engoliu'); }, 880);
+    // a ficha entra e uma nova aparece girando no lugar (as fichas são infinitas); cada uma soma um crédito
+    setTimeout(() => {
+      creditos++; destrava(atalhos.classList.contains('is-travado') || creditos === 1); inserindo = false;
+      ficha.style.transition = 'none'; ficha.style.opacity = ''; ficha.style.transform = ''; ficha.style.animation = '';
+      moeda.classList.remove('volta'); void moeda.offsetWidth; moeda.classList.add('volta'); setTimeout(() => moeda.classList.remove('volta'), 600);
+    }, 1150);
   });
-  try { if (sessionStorage.getItem('pg-ficha')) destrava(false); } catch (e) {}
 
   PG.mistura = function (a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   PG.sem = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();

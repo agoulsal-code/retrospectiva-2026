@@ -86,7 +86,67 @@
     return {quadros, PAD, alt: ch};
   }
 
-  // ---------- fundo: céu sépia e ferro-velho ao longe ----------
+  // ---------- torres desenhadas (imagens) ----------
+  // três torres de TVs; embaixo ficam em pé (antena no vão), em cima ficam de ponta-cabeça (base no alto).
+  // se as imagens não carregarem, o jogo usa as pilhas desenhadas em código acima.
+  const TORRES = ['imagens/flappy/torre-tv-06.webp', 'imagens/flappy/torre-tv-07.webp', 'imagens/flappy/torre-tv-08.webp'].map(src => {
+    const im = new Image(); im.src = src + '?v=20261219-1'; return im;
+  });
+  const TORRE_LARG = 62;                 // largura da base da torre, em pixels do jogo
+  const torresProntas = () => TORRES.every(im => im.complete && im.naturalWidth);
+  // reduz a imagem em etapas (fica mais nítida que de uma vez só)
+  function reduz(im, w, h) {
+    let src = im, sw = im.naturalWidth, sh = im.naturalHeight;
+    while (sw / 2 >= w * 1.5) {
+      const c = document.createElement('canvas'); c.width = Math.round(sw / 2); c.height = Math.round(sh / 2);
+      const q = c.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(src, 0, 0, c.width, c.height);
+      src = c; sw = c.width; sh = c.height;
+    }
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const q = c.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(src, 0, 0, w, h);
+    return c;
+  }
+  // uma torre que cobre pelo menos 'alt' pixels; dir 'cima' = em pé no chão, 'baixo' = pendurada de ponta-cabeça
+  function torre(alt, dir) {
+    const precisa = alt + 14;
+    const servem = TORRES.filter(im => TORRE_LARG * im.naturalHeight / im.naturalWidth >= precisa);
+    const im = servem.length ? servem[rnd(0, servem.length - 1)] : TORRES[TORRES.length - 1];
+    const w = Math.max(TORRE_LARG, Math.ceil(precisa * im.naturalWidth / im.naturalHeight));
+    const h = Math.round(w * im.naturalHeight / im.naturalWidth);
+    let c = reduz(im, w, h);
+    if (dir === 'baixo') {
+      const v = document.createElement('canvas'); v.width = w; v.height = h;
+      const q = v.getContext('2d'); q.translate(0, h); q.scale(1, -1); q.drawImage(c, 0, 0); c = v;
+    }
+    // máscara de transparência para a colisão seguir o desenho (a torre afina perto da antena)
+    const dados = c.getContext('2d').getImageData(0, 0, w, h).data, cheio = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) cheio[i] = dados[i * 4 + 3] > 140 ? 1 : 0;
+    return {img: c, w, h, cheio};
+  }
+  // o livro (caixaLivro em volta de BX, y) encosta em algum pixel opaco da torre desenhada em (x0, y0)?
+  function tocaTorre(t, x0, y0) {
+    const cx = caixaLivro();
+    const ax = Math.max(Math.floor(BX + cx.e - x0), 0), bx = Math.min(Math.ceil(BX + cx.d - x0), t.w);
+    const ay = Math.max(Math.floor(y + cx.c - y0), 0), by = Math.min(Math.ceil(y + cx.b - y0), t.h);
+    for (let j = ay; j < by; j++) for (let i = ax; i < bx; i++) if (t.cheio[j * t.w + i]) return true;
+    return false;
+  }
+
+  // ---------- fundo desenhado (imagem): céu âmbar sobre sucata ----------
+  // a imagem não emenda nas pontas, então ela é repetida espelhada (normal + invertida): a emenda fica simétrica e some.
+  const imgFundo = new Image(); imgFundo.src = 'imagens/flappy/fundo-sucata.webp?v=20261219-1';
+  let fundoImagem = false;
+  function fundoDaImagem() {
+    if (!imgFundo.complete || !imgFundo.naturalWidth) return null;
+    const w = Math.round(imgFundo.naturalWidth * H / imgFundo.naturalHeight);
+    const c = document.createElement('canvas'); c.width = w * 2; c.height = H;
+    const q = c.getContext('2d'); q.imageSmoothingQuality = 'high';
+    q.drawImage(imgFundo, 0, 0, w, H);
+    q.save(); q.translate(w * 2, 0); q.scale(-1, 1); q.drawImage(imgFundo, 0, 0, w, H); q.restore();
+    return c;
+  }
+
+  // ---------- fundo de reserva: céu sépia e ferro-velho ao longe ----------
   function montaFundo() {
     const c = document.createElement('canvas'); c.width = W * 2; c.height = H;
     const q = c.getContext('2d');
@@ -112,7 +172,42 @@
     px(x - 2, y + 4, w + 4, 1, NUVEM2);
   }
 
-  // ---------- livro com asas de penas ----------
+  // ---------- livro voando (quadros desenhados) ----------
+  // folha com 12 quadros de 112x96 (6 colunas x 2 linhas), pivô em (56, 61). No jogo entram pela metade do tamanho.
+  // se a imagem não carregar, o jogo usa o livro com asas desenhado em código logo abaixo.
+  const QUADRO_MS = 75, ESC_LIVRO = .5;
+  const folhaLivro = new Image(); folhaLivro.src = 'imagens/flappy/livro-voo.png?v=20261219-1';
+  let quadrosLivro = null;
+  function preparaLivro() {
+    if (quadrosLivro || !folhaLivro.complete || !folhaLivro.naturalWidth) return;
+    const cw = 112, ch = 96, w = Math.round(cw * ESC_LIVRO), h = Math.round(ch * ESC_LIVRO);
+    quadrosLivro = [];
+    for (let i = 0; i < 12; i++) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const q = c.getContext('2d'); q.imageSmoothingQuality = 'high';
+      q.drawImage(folhaLivro, (i % 6) * cw, Math.floor(i / 6) * ch, cw, ch, 0, 0, w, h);
+      // volta a transparência para 0 ou 255, para continuar com cara de pixel art
+      const d = q.getImageData(0, 0, w, h);
+      for (let j = 3; j < d.data.length; j += 4) d.data[j] = d.data[j] >= 110 ? 255 : 0;
+      q.putImageData(d, 0, 0);
+      quadrosLivro.push(c);
+    }
+  }
+  folhaLivro.onload = preparaLivro;
+  // caixa de colisão do livro em relação ao centro (BX, y); cresce um pouco com o livro desenhado
+  const caixaLivro = () => quadrosLivro ? {e: -14, d: 14, c: -12, b: 6} : {e: -11, d: 11, c: -5, b: 7};
+  function livroDesenhado(t) {
+    preparaLivro();
+    if (!quadrosLivro) return false;
+    const x = Math.round(BX), yy = Math.round(y);
+    // o ciclo recomeça a cada batida de asa; caindo, o livro fica fechado
+    const n = estado === 'caindo' || estado === 'fim' ? 6 : Math.floor(Math.max(0, t - bate) / QUADRO_MS) % 12;
+    if ((estado === 'jogando' && t - bate < 300) || estado === 'pronto') { px(x - 30, yy - 2, 8, 1, '#FFF5E6'); px(x - 27, yy + 3, 10, 1, '#FFF5E6'); px(x - 32, yy - 7, 6, 1, '#FFF5E6'); }
+    g.drawImage(quadrosLivro[n], x - Math.round(56 * ESC_LIVRO), yy - Math.round(61 * ESC_LIVRO));
+    return true;
+  }
+
+  // ---------- livro com asas de penas (reserva) ----------
   function linha(x0, y0, x1, y1, esp, cor) {
     const n = Math.max(1, Math.round(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
     for (let s = 0; s <= n; s++) {
@@ -128,6 +223,7 @@
     angulos.forEach((a, i) => linha(rx, ry, ...fim(a, i, .35), 2, '#D8C7AE'));
   }
   function livro(t) {
+    if (livroDesenhado(t)) return;
     const x = Math.round(BX), yy = Math.round(y);
     const quadro = estado === 'caindo' || estado === 'fim' ? 'meio' : (t - bate < 90 ? 'baixo' : (t - bate < 200 ? 'meio' : (estado === 'pronto' ? (Math.floor(t / 200) % 2 ? 'cima' : 'meio') : 'cima')));
     const ANG = {cima: [-70, -52, -36, -22], meio: [-24, -12, -2, 8], baixo: [28, 18, 8, -2]}[quadro];
@@ -152,7 +248,11 @@
   function novoCano(x) {
     const vao = Math.max(76, 92 - pontos);
     const topo = Math.round(34 + Math.random() * (H - vao - 74));
-    return {x, topo, vao, passou: false, alto: pilha(topo, 'baixo'), baixo: pilha(H - topo - vao, 'cima')};
+    if (torresProntas()) {
+      const alto = torre(topo, 'baixo'), baixo = torre(H - topo - vao, 'cima');
+      return {x, topo, vao, passou: false, img: true, alto, baixo, larg: Math.max(alto.w, baixo.w)};
+    }
+    return {x, topo, vao, passou: false, alto: pilha(topo, 'baixo'), baixo: pilha(H - topo - vao, 'cima'), larg: LARG};
   }
   function placar() {
     raiz.querySelector('.vo-pontos').textContent = pontos;
@@ -178,9 +278,18 @@
     status.textContent = 'Fim de jogo: ' + pontos + (pontos === 1 ? ' ponto.' : ' pontos.');
   }
   function bateu() {
-    if (y + 8 >= H) return true;
-    if (y - 12 <= 0) return true;
-    return canos.some(c => BX + 11 > c.x + 4 && BX - 11 < c.x + LARG - 4 && (y - 5 < c.topo || y + 7 > c.topo + c.vao));
+    const cx = caixaLivro();
+    if (y + cx.b >= H) return true;
+    if (y + cx.c <= 0) return true;
+    return canos.some(c => {
+      if (c.img) {
+        // torres centradas no mesmo eixo das antigas; a de cima termina no vão, a de baixo começa nele
+        const meio = c.x + LARG / 2;
+        return tocaTorre(c.alto, Math.round(meio - c.alto.w / 2), c.topo - c.alto.h) ||
+               tocaTorre(c.baixo, Math.round(meio - c.baixo.w / 2), c.topo + c.vao);
+      }
+      return BX + cx.d > c.x + 4 && BX + cx.e < c.x + LARG - 4 && (y + cx.c < c.topo || y + cx.b > c.topo + c.vao);
+    });
   }
   function atualiza(dt) {
     if (estado === 'jogando' || estado === 'caindo') { vy = Math.min(MAXQ, vy + GRAV * dt); y += vy * dt; }
@@ -188,15 +297,15 @@
       rolagem += VEL * dt;
       canos.forEach(c => {
         c.x -= VEL * dt;
-        if (!c.passou && c.x + LARG < BX - 11) { c.passou = true; pontos++; placar(); }
+        if (!c.passou && c.x + LARG / 2 + c.larg / 2 < BX + caixaLivro().e) { c.passou = true; pontos++; placar(); }
       });
-      if (canos[0].x < -LARG - 30) { canos.shift(); canos.push(novoCano(canos[canos.length - 1].x + ESPACO)); }
+      if (canos[0].x < -LARG / 2 - canos[0].larg / 2 - 10) { canos.shift(); canos.push(novoCano(canos[canos.length - 1].x + ESPACO)); }
       if (bateu()) { estado = 'caindo'; morte = performance.now(); }
     } else if (estado === 'pronto') {
       rolagem += VEL * dt * .4;
       y = H * .4 + Math.round(Math.sin(performance.now() / 260) * 3);
     }
-    if (estado === 'caindo' && y + 8 >= H) { y = H - 8; encerra(); }
+    if (estado === 'caindo' && y + caixaLivro().b >= H) { y = H - caixaLivro().b; encerra(); }
   }
   function numero(n, cx, cy, e) {
     const s = String(n), larg = s.length * 4 * e - e;
@@ -209,13 +318,19 @@
   }
   function cena(t) {
     const quadro = Math.floor(t / 120) % 2;
-    const fx = Math.round((rolagem * .3) % (W * 2));
-    g.drawImage(fundo, -fx, 0); g.drawImage(fundo, W * 2 - fx, 0);
-    nuvens.forEach(n => {
+    const fw = fundo.width, fx = Math.round((rolagem * .3) % fw);
+    g.drawImage(fundo, -fx, 0); g.drawImage(fundo, fw - fx, 0);
+    if (!fundoImagem) nuvens.forEach(n => {
       const x = ((n.x - rolagem * .15) % (W + 80) + W + 80) % (W + 80) - 50;
       nuvem(Math.round(x), n.y, n.w);
     });
     canos.forEach(c => {
+      if (c.img) {
+        const meio = c.x + LARG / 2;
+        g.drawImage(c.alto.img, Math.round(meio - c.alto.w / 2), c.topo - c.alto.h);
+        g.drawImage(c.baixo.img, Math.round(meio - c.baixo.w / 2), c.topo + c.vao);
+        return;
+      }
       const cx = Math.round(c.x) - c.alto.PAD;
       g.drawImage(c.alto.quadros[quadro], cx, c.topo - c.alto.alt + 20);
       g.drawImage(c.baixo.quadros[quadro], cx, c.topo + c.vao - 12);
@@ -241,7 +356,8 @@
     iniciar(el) {
       raiz = el; caixa = el.querySelector('.vo-caixa'); cv = el.querySelector('.vo-tela'); status = el.querySelector('.pg-status');
       cv.width = W; cv.height = H; g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
-      fundo = montaFundo();
+      const fi = fundoDaImagem(); fundoImagem = !!fi; fundo = fi || montaFundo();
+      if (!fi) imgFundo.addEventListener('load', () => { const f = fundoDaImagem(); if (f) { fundo = f; fundoImagem = true; } });
       nuvens = [{x: 20, y: 46, w: 34}, {x: 130, y: 90, w: 42}, {x: 230, y: 30, w: 28}, {x: 80, y: 150, w: 36}];
       aviso = document.createElement('div'); aviso.className = 'px-aviso'; caixa.appendChild(aviso);
       aviso.addEventListener('pointerdown', e => { if (e.target.tagName !== 'BUTTON') { e.preventDefault(); toque(); } });
@@ -249,6 +365,8 @@
       document.addEventListener('keydown', tecla);
       new ResizeObserver(escala).observe(caixa);
       arruma(); escala();
+      // se as torres desenhadas chegarem depois, refaz as do começo com elas
+      Promise.all(TORRES.map(im => im.decode ? im.decode().catch(() => {}) : null)).then(() => { if (estado === 'pronto' && torresProntas()) arruma(); });
       mostraAviso('Flappy Book', 'Toque no jogo, clique ou aperte espaço para voar.', 'Voar');
       ultimo = performance.now(); requestAnimationFrame(laco);
     },

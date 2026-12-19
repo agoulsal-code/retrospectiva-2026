@@ -13,6 +13,7 @@ const COMPARACOES = ['5 dias e meio', '179 episódios de série', '67 filmes', '
 const MIN_VOTOS = 10;               // o placar só aparece a partir daqui
 const EXEMPLO = { conta: 31, nao: 12 }; // só enquanto a planilha não estiver ligada
 const MS_POR_PALAVRA = 260;
+const ATRASO_SELO = 600;            // quanto tempo depois de o player aparecer na tela o selo da faxina entra (ms)
 
 const raiz = document.getElementById('audiobooks'); if (!raiz) return;
 const $ = s => raiz.querySelector(s);
@@ -26,6 +27,26 @@ $('.au-faixa div').innerHTML = volta + volta;
 const CHAVE = 'audiobook-voto-2026';
 const guarda = { ler() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } },
                  salvar(v) { try { v ? localStorage.setItem(CHAVE, v) : localStorage.removeItem(CHAVE); } catch (e) {} } };
+/* ---- ordem: votação → player → selo ----
+   o player só aparece depois do voto; o selo entra alguns segundos depois que o player fica visível na tela */
+const player = $('.au-player'), faixa = $('.au-faixa'), selo = $('.au-selo');
+let seloTimer = null;
+function abrePlayer(rolar) {
+  if (!player.hidden) return;
+  // a faixa das comparações faz parte do player: aparece junto com ele
+  // a faixa das comparações faz parte do player: aparece junto com ele (o big number fica sempre visível)
+  [player, faixa].forEach(el => { el.hidden = false; el.classList.add('au-entra'); });
+  if (rolar) setTimeout(() => player.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 250);
+  // o relógio do selo só começa quando o player está mesmo à vista (quem já votou pode chegar rolando depois)
+  if (!('IntersectionObserver' in window)) { chamaSelo(); return; }
+  const olho = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { olho.disconnect(); chamaSelo(); } }, { threshold: .2 });
+  olho.observe(player);
+}
+function chamaSelo() {
+  if (seloTimer || selo.classList.contains('on')) return;
+  seloTimer = setTimeout(() => selo.classList.add('on'), ATRASO_SELO);
+}
+
 const area = $('.au-voto'), barra = $('.au-barra'), s = $('.au-s'), n = $('.au-n');
 let votos = URL_PLANILHA ? { conta: 0, nao: 0 } : { ...EXEMPLO }, meu = guarda.ler();
 
@@ -59,13 +80,13 @@ $('.au-botoes').addEventListener('click', e => {
   const v = b.dataset.v;
   if (antes !== v) { votos[v]++; if (antes) votos[antes] = Math.max(0, votos[antes] - 1); envia(v, antes); }
   meu = v; antes = null; guarda.salvar(v);
-  area.classList.add('votou'); placar();
+  area.classList.add('votou'); placar(); abrePlayer(true);
 });
 $('.au-mudar').addEventListener('click', () => {
   antes = meu; meu = null; area.classList.remove('votou');
   area.querySelector('.au-botoes button').focus();
 });
-if (meu) { area.classList.add('votou'); placar(); }
+if (meu) { area.classList.add('votou'); placar(); abrePlayer(false); } // quem já votou antes vê o player direto
 if (URL_PLANILHA) fetch(URL_PLANILHA, { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.votos) { votos = j.votos; if (meu) placar(); } }).catch(() => {});
 
 /* ---- player ---- */

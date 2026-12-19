@@ -134,9 +134,18 @@
     tx = t.clientX; ty = t.clientY;
   }
   function toqueFim() { tx = ty = null; }
+  // setas na tela (celular): respondem no toque, sem esperar o clique
+  function seta(e) {
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    e.preventDefault();
+    if (estado === 'pronto' || estado === 'fim') { if (estado === 'fim' && performance.now() - morte < 600) return; comeca(); }
+    if (estado === 'jogando') vira(b.dataset.d);
+    b.classList.add('ap'); setTimeout(() => b.classList.remove('ap'), 120);
+  }
 
   PG.jogos.minhoca = {
     iniciar(el) {
+      const setas = el.querySelector('.mh-setas'); if (setas) setas.addEventListener('pointerdown', seta);
       raiz = el; caixa = el.querySelector('.mh-caixa'); cv = el.querySelector('.mh-tela'); status = el.querySelector('.pg-status');
       btJogar = el.querySelector('[data-mh="jogar"]'); btPausa = el.querySelector('[data-mh="pausa"]');
       cv.width = W; cv.height = H; g = cv.getContext('2d'); g.imageSmoothingEnabled = false;

@@ -72,10 +72,18 @@
     const p = prox.getBoundingClientRect(); prox.width = p.width * dpr; prox.height = p.height * dpr; gp.setTransform(dpr, 0, 0, dpr, 0, 0);
     desenhaProx();
   }
+  // capas desenhadas: uma por formato de peça (são 6 capas para 7 peças, então a última repete a primeira).
+  // a cor de cada uma é usada no contorno da sombra que mostra onde a peça vai cair.
+  const CAPAS = [['terror', '#8A5A9A'], ['aventura', '#C0603A'], ['biografia', '#2F8A86'], ['brasileiro', '#3F8A4C'],
+    ['filosofia', '#4A63B0'], ['romance', '#C45C72'], ['terror', '#8A5A9A']].map(([n, cor]) => {
+    const im = new Image(); im.src = 'imagens/pilha/livro-' + n + '.webp?v=20261219-1'; return {im, cor};
+  });
+  const capaPronta = t => CAPAS[t].im.complete && CAPAS[t].im.naturalWidth;
   // cada casa é um livro visto de frente: lombada à esquerda, capa com etiqueta, páginas à direita
   function lombada(ctx, x, y, s, t, fantasma) {
     const [cor, det] = CORES[t];
-    if (fantasma) { ctx.strokeStyle = cor; ctx.lineWidth = 1.5; ctx.strokeRect(x + 2, y + 2, s - 4, s - 4); return; }
+    if (fantasma) { ctx.strokeStyle = capaPronta(t) ? CAPAS[t].cor : cor; ctx.lineWidth = 1.5; ctx.strokeRect(x + 2, y + 2, s - 4, s - 4); return; }
+    if (capaPronta(t)) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(CAPAS[t].im, x, y, s, s); return; }
     const u = s / 12, R = (a, b, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x + a * u), Math.round(y + b * u), Math.ceil(w * u), Math.ceil(h * u)); };
     R(0.5, 0.5, 11, 11, cor);                                   // capa
     R(9, 1.5, 2.5, 9, '#F2F2F0');                               // páginas
@@ -87,11 +95,27 @@
     R(3, 0.5, 6, .8, 'rgba(242,242,240,.4)');                    // luz no alto
     R(3, 10.7, 8.5, .8, 'rgba(23,23,25,.35)');                   // sombra embaixo
   }
+  // fundo de estante: cada linha é uma prateleira de madeira, sem laterais,
+  // como se a estante continuasse para os dois lados e para cima
+  function fundoEstante(w, h) {
+    g.fillStyle = '#24110B'; g.fillRect(0, 0, w, h);
+    const t = Math.max(3, Math.round(cel * .14));
+    for (let y = 0; y < LIN; y++) {
+      const base = (y + 1) * cel;
+      // veio da madeira no fundo e sombra da prateleira de cima
+      g.fillStyle = 'rgba(255,190,140,.035)'; g.fillRect(0, y * cel + cel * .35, w, 1); g.fillRect(0, y * cel + cel * .7, w, 1);
+      g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, y * cel, w, Math.max(2, t * .7));
+      // tábua: frente, luz no alto e borda escura
+      g.fillStyle = '#6B3A22'; g.fillRect(0, base - t, w, t);
+      g.fillStyle = '#8C5132'; g.fillRect(0, base - t, w, Math.max(1, t * .3));
+      g.fillStyle = '#3A1C12'; g.fillRect(0, base - 1, w, 1);
+    }
+    // divisórias leves a cada 5 casas, para lembrar módulos de estante
+    g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(Math.round(cel * 5) - 1, 0, 2, h);
+  }
   function desenha() {
     const w = cel * COL, h = cel * LIN;
-    g.fillStyle = '#171719'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(242,242,240,.06)'; g.lineWidth = 1;
-    for (let x = 1; x < COL; x++) { g.beginPath(); g.moveTo(x * cel, 0); g.lineTo(x * cel, h); g.stroke(); }
+    fundoEstante(w, h);
     if (!grade) return;
     grade.forEach((l, y) => l.forEach((t, x) => { if (t >= 0) lombada(g, x * cel, y * cel, cel, t); }));
     if (peca && rodando) {

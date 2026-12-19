@@ -322,8 +322,11 @@ function mostraFicha(){
 window.addEventListener('resize',posicionaFicha,{passive:true});
 const FORMATO_FRASE={'Audiobook':'Ouvido em audiobook','E-book':'Lido em e-book','Físico':'Lido no papel'};
 document.querySelectorAll('.estante-filtro button').forEach(bt=>bt.addEventListener('click',()=>{
-  const f=bt.dataset.formato;
-  document.querySelectorAll('.estante-filtro button').forEach(x=>x.setAttribute('aria-pressed',String(x===bt)));
+  // clicar de novo no formato que já está selecionado limpa o filtro (volta para os 33)
+  const limpa=bt.dataset.formato&&bt.getAttribute('aria-pressed')==='true';
+  const alvo=limpa?document.querySelector('.estante-filtro button[data-formato=""]'):bt;
+  const f=alvo.dataset.formato;
+  document.querySelectorAll('.estante-filtro button').forEach(x=>x.setAttribute('aria-pressed',String(x===alvo)));
   items.forEach(i=>i.slot.classList.toggle('is-apagado',!!f&&i.slot.dataset.formato!==f));
 }));
 // passar o mouse num formato do placar dá uma prévia na estante, sem filtrar de verdade

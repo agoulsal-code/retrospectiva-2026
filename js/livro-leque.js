@@ -180,7 +180,7 @@
   // legenda grande, usada no celular
   const legenda = document.createElement('ol');
   legenda.className = 'livro-leque__legenda';
-  legenda.innerHTML = fatias.map((f, k) => `<li><button type="button" data-k="${k}" aria-pressed="false"><span class="livro-leque__foto" style="background-image:url('${f.imagem || ''}');background-color:${f.cor};filter:url(#${uid}-d${k})"></span><b>${(f.pct / total * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%</b><span>${f.rotulo}</span></button></li>`).join('');
+  legenda.innerHTML = fatias.map((f, k) => `<li><button type="button" data-k="${k}" aria-pressed="false"><span class="livro-leque__foto" style="background-image:url('${f.imagem || ''}');background-color:${f.cor};filter:url(#${uid}-d${k})"></span><b>${(f.pct / total * 100).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}%</b><span>${f.rotulo}</span></button></li>`).join('');
   raiz.appendChild(legenda);
   // tocar numa linha da legenda destaca a fatia correspondente no leque
   let destaque = -1;

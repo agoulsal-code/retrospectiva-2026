@@ -131,3 +131,62 @@ body.pg{background:var(--carvao)}
 .re-fim__bt button{border-radius:0;clip-path:var(--canto);--p:3px;font-family:var(--pix)}
 [data-tela="minhoca"]{--cj:#C6F432;--ct:#171719}[data-tela="voo"]{--cj:#CBA6F7;--ct:#171719}[data-tela="capitulo"]{--cj:#F26122;--ct:#171719}
 .vo-tela{border:4px solid var(--carvao)}
+
+/* Bookworm: setas na tela, só no celular */
+.mh-setas{display:none}
+@media(max-width:640px){
+  .mh-setas{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin-top:14px}
+  .mh-setas button{border:0;background:var(--carvao);display:grid;place-items:center;border-bottom:5px solid #3A3A3D;clip-path:var(--canto);--p:4px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+  .mh-setas svg{width:46%;fill:var(--lima)}
+  .mh-setas [data-d="cima"]{grid-column:2;grid-row:1}
+  .mh-setas [data-d="esq"]{grid-column:1;grid-row:2}
+  .mh-setas [data-d="baixo"]{grid-column:2;grid-row:2}
+  .mh-setas [data-d="dir"]{grid-column:3;grid-row:2}
+  .mh-setas button.ap,.mh-setas button:active{border-bottom-width:1px;transform:translateY(3px)}
+}
+
+/* Só mais um capítulo: regras em tópicos curtos */
+.ca-regras{margin:0;padding:0 0 0 1.1em;font-family:var(--t-texto);font-size:13.5px;line-height:1.4}
+@media (max-width:899px),(max-height:579px){.ca-regras{order:2}}
+.ca-regras li{margin:0 0 6px}
+.ca-regras b{font-weight:700}
+
+/* Forca: a leitora em quadros desenhados (substitui a cena em SVG) */
+.fo-cena{position:relative;width:min(100%,300px,46cqh);aspect-ratio:1;border:4px solid var(--carvao);background:#200F0D;overflow:hidden}
+.fo-cena .fo-quadro{display:block;width:100%;height:100%;image-rendering:auto}
+.fo-cena.perdeu::after{content:"z z Z";position:absolute;left:34%;top:9%;font:400 clamp(14px,4cqw,22px)/1 var(--pix);color:#F2DDBE;letter-spacing:.1em;animation:zzz 1.2s steps(2) infinite}
+@media (max-width:899px),(max-height:579px){.fo-cena{width:min(100%,280px)}}
+
+/* Forca: placa de fim de jogo logo abaixo da cena, para não cobrir a leitora */
+.fo-fim.px-aviso{position:static;inset:auto;margin:0;width:min(100%,300px);padding:12px 14px;gap:8px;animation:fo-sobe .35s steps(4)}
+.fo-fim .px-aviso__t{font-size:20px}
+.fo-fim .px-aviso__txt{font-size:13px}
+.fo-fim b{color:var(--lima);font-weight:700}
+.fo-cena.perdeu + .fo-fim{border-color:#F2DDBE}.fo-cena.perdeu + .fo-fim .px-aviso__t{color:#F2DDBE}
+.fo-cena.ganhou .fo-quadro{animation:fo-brilho 1.4s steps(2) infinite}
+@keyframes fo-sobe{from{transform:translateY(30px);opacity:0}}
+@keyframes fo-brilho{50%{filter:brightness(1.1) saturate(1.1)}}
+@media(prefers-reduced-motion:reduce){.fo-fim,.fo-cena.ganhou .fo-quadro{animation:none}}
+
+/* ===== ficha: fenda de fliperama embaixo da moeda; a moeda entra nela e não volta ===== */
+.pg-inicio .pg-moeda{margin-bottom:10px;z-index:1}
+.pg-fenda{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(220px,70%);padding:12px 14px 10px;margin-bottom:clamp(18px,3.6vh,42px);
+  background:#232326;clip-path:var(--canto);--p:4px;border-bottom:4px solid #0E0E10;box-shadow:0 -2px 0 #3A3A3D inset}
+.pg-fenda__boca{display:block;width:62%;height:10px;background:#0E0E10;box-shadow:0 0 0 2px #3A3A3D,0 0 10px rgba(198,244,50,.35)}
+.pg-fenda__txt{font:400 11px/1 var(--pix);letter-spacing:.12em;text-transform:uppercase;color:var(--lima);animation:pisca 1.2s steps(1) infinite}
+.pg-fenda.engoliu .pg-fenda__boca{animation:fenda-acende .5s steps(2) 2}
+.pg-fenda.com-credito .pg-fenda__boca{background:var(--lima);box-shadow:0 0 0 2px #93B51F,0 0 14px rgba(198,244,50,.6)}
+.pg-fenda.com-credito .pg-fenda__txt{animation:none}
+@keyframes fenda-acende{50%{background:var(--lima);box-shadow:0 0 0 2px #93B51F,0 0 22px rgba(198,244,50,.9)}}
+/* depois de inserida, uma ficha nova surge girando no lugar */
+.pg-moeda.volta{animation:ficha-volta .5s steps(5) backwards}
+@keyframes ficha-volta{from{opacity:0;transform:translateY(-18px) scale(.9)}}
+/* menu de cima também começa travado */
+.pg-menu.is-travado .pg-bt{filter:grayscale(1);opacity:.45;cursor:not-allowed}
+.pg-menu.is-travado .pg-bt:hover{transform:none}
+.pg-menu .pg-bt{transition:filter .4s steps(3),opacity .4s steps(3)}
+
+/* menos coisa piscando na tela inicial: só a ficha se mexe */
+.pg-pisca,.pg-ficha{animation:none}
+.pg-fenda__txt{display:none}
+.pg-fenda.com-credito .pg-fenda__txt{display:block}

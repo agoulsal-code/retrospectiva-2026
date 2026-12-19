@@ -69,7 +69,8 @@
 .livro-leque__num.is-escura text{fill:#F2F2F0}
 @media(max-width:700px){
   .livro-leque__num{display:inline}
-  .livro-leque__legenda b{display:none}
-  .livro-leque__legenda button{grid-template-columns:48px 1fr}
+  /* porcentagem de cada gênero à esquerda do nome, na tipografia do 58% / 42% */
+  .livro-leque__legenda button{grid-template-columns:48px 66px 1fr;gap:12px}
+  .livro-leque__legenda b{display:block;font:800 24px/1 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.03em}
 }
 @media(prefers-reduced-motion:reduce){.livro-leque__num{transition:none}}

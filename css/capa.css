@@ -192,3 +192,8 @@ body>section.estante-section{background:var(--carvao);color:var(--cinza-claro);b
   .capa-pe .capa-data{padding-inline:0}
   .capa-autora{text-align:left;font-size:22px}
 }
+
+/* computador: os cartões dos capítulos encostam à direita, alinhados com o "2026" do título */
+@media(min-width:961px){
+  .capa-cards{justify-content:flex-end;padding-right:clamp(40px,5.2vw,96px)}
+}

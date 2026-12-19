@@ -7,7 +7,7 @@
   const PX0 = 18, PX1 = 150, PY0 = 44, PY1 = 196; // área das janelas na fachada
   const CEU = '#101E6B', PREDIO = '#3A1C12', TIJOLO = '#4C2619', ESCURA = '#171719', LUZ = '#F26122', LUZ2 = '#F79A6B', CARVAO = '#171719', CLARO = '#F2F2F0';
   let raiz, cv, g, caixa, aviso, status, k = 1;
-  let n = 5, luzes, inicial, mov = 0, minimo = 0, ganhou = false, sobre = -1, piscando = {}, estrelas = [];
+  let dica = null, n = 5, luzes, inicial, mov = 0, minimo = 0, ganhou = false, sobre = -1, piscando = {}, estrelas = [];
 
   function px(x, y, w, h, cor) { g.fillStyle = cor; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
   const idx = (c, l) => l * n + c;
@@ -17,16 +17,25 @@
       if (cc >= 0 && ll >= 0 && cc < n && ll < n) arr[idx(cc, ll)] ^= 1;
     });
   }
-  // menor número de cliques: testa todas as combinações da primeira linha e "persegue" as luzes para baixo
-  function resolve(arr) {
-    let melhor = Infinity;
+  // menor número de cliques: testa todas as combinações da primeira linha e "persegue" as luzes para baixo.
+  // cliques() devolve quais janelas clicar; resolve() só quantas
+  function cliques(arr) {
+    let melhor = null;
     for (let m = 0; m < (1 << n); m++) {
-      const a = arr.slice(); let cont = 0;
-      for (let c = 0; c < n; c++) if (m >> c & 1) { vira(a, c, 0); cont++; }
-      for (let l = 1; l < n; l++) for (let c = 0; c < n; c++) if (a[idx(c, l - 1)]) { vira(a, c, l); cont++; }
-      if (a.every(v => !v)) melhor = Math.min(melhor, cont);
+      const a = arr.slice(), lista = [];
+      for (let c = 0; c < n; c++) if (m >> c & 1) { vira(a, c, 0); lista.push(idx(c, 0)); }
+      for (let l = 1; l < n; l++) for (let c = 0; c < n; c++) if (a[idx(c, l - 1)]) { vira(a, c, l); lista.push(idx(c, l)); }
+      if (a.every(v => !v) && (!melhor || lista.length < melhor.length)) melhor = lista;
     }
     return melhor;
+  }
+  const resolve = arr => { const c = cliques(arr); return c ? c.length : Infinity; };
+  // dica: uma das janelas da solução mais curta a partir de agora pisca por um tempinho
+  function pedeDica() {
+    if (ganhou) return;
+    const c = cliques(luzes); if (!c || !c.length) return;
+    dica = {i: c[Math.floor(Math.random() * c.length)], t: performance.now()};
+    status.textContent = 'Clique na janela que está piscando em verde.';
   }
   function novo() {
     const faixa = {3: [3, 5], 4: [5, 8], 5: [7, 12]}[n];
@@ -39,7 +48,7 @@
     inicial = luzes.slice(); recomeca();
   }
   function recomeca() {
-    luzes = inicial.slice(); mov = 0; ganhou = false; aviso.hidden = true; status.textContent = ''; piscando = {}; placar();
+    luzes = inicial.slice(); dica = null; mov = 0; ganhou = false; aviso.hidden = true; status.textContent = ''; piscando = {}; placar();
   }
   function placar() {
     raiz.querySelector('.ca-mov').textContent = mov;
@@ -55,7 +64,7 @@
   function clica(i) {
     if (ganhou || i < 0) return;
     const c = i % n, l = Math.floor(i / n), t = performance.now();
-    vira(luzes, c, l); mov++;
+    vira(luzes, c, l); mov++; dica = null; if (!ganhou) status.textContent = '';
     [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dc, dl]) => { const cc = c + dc, ll = l + dl; if (cc >= 0 && ll >= 0 && cc < n && ll < n) piscando[idx(cc, ll)] = t; });
     placar();
     if (luzes.every(v => !v)) {
@@ -114,6 +123,18 @@
       }
       if (pisca) px(j.x, j.y, j.w, j.h, acesa ? CLARO : '#3A3A3D');
       px(j.x - 2, j.y + j.h + 1, j.w + 4, 2, '#24100A');
+      // prévia no computador: as vizinhas que também vão virar ganham um contorno fino
+      if (sobre >= 0 && !ganhou && i !== sobre) {
+        const sc = sobre % n, sl = Math.floor(sobre / n), c = i % n, l = Math.floor(i / n);
+        if (Math.abs(sc - c) + Math.abs(sl - l) === 1) {
+          px(j.x - 2, j.y - 2, j.w + 4, 1, '#93B51F'); px(j.x - 2, j.y + j.h + 1, j.w + 4, 1, '#93B51F');
+          px(j.x - 2, j.y - 2, 1, j.h + 4, '#93B51F'); px(j.x + j.w + 1, j.y - 2, 1, j.h + 4, '#93B51F');
+        }
+      }
+      if (dica && dica.i === i && !ganhou && Math.floor((t - dica.t) / 260) % 2 === 0) {
+        px(j.x - 4, j.y - 4, j.w + 8, 2, '#C6F432'); px(j.x - 4, j.y + j.h + 2, j.w + 8, 2, '#C6F432');
+        px(j.x - 4, j.y - 4, 2, j.h + 8, '#C6F432'); px(j.x + j.w + 2, j.y - 4, 2, j.h + 8, '#C6F432');
+      }
       if (i === sobre && !ganhou) {
         px(j.x - 3, j.y - 3, j.w + 6, 1, '#C6F432'); px(j.x - 3, j.y + j.h + 2, j.w + 6, 1, '#C6F432');
         px(j.x - 3, j.y - 3, 1, j.h + 6, '#C6F432'); px(j.x + j.w + 2, j.y - 3, 1, j.h + 6, '#C6F432');
@@ -139,6 +160,7 @@
       cv.addEventListener('pointerleave', () => { sobre = -1; });
       el.querySelector('[data-ca="novo"]').addEventListener('click', novo);
       el.querySelector('[data-ca="recomeca"]').addEventListener('click', recomeca);
+      el.querySelector('[data-ca="dica"]').addEventListener('click', pedeDica);
       el.querySelectorAll('.ca-nivel button').forEach(b => b.addEventListener('click', () => nivel(+b.dataset.n)));
       new ResizeObserver(escala).observe(caixa);
       novo(); escala(); requestAnimationFrame(laco);

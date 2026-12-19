@@ -123,7 +123,15 @@
 .mes-balao__tit{margin:0 0 4px;font:800 14px/1.05 var(--font-expressive,Archivo,Arial,sans-serif);font-stretch:125%;letter-spacing:-.01em;text-transform:uppercase}
 .mes-balao__txt{margin:0;font:italic 400 13px/1.35 var(--font-editorial,Fraunces),Georgia,serif;color:#3A3A3D}
 /* pontinho lima ao lado do nome dos meses que têm observação */
-.year-stats-section .month.tem-insight .month-name::after{content:"";display:inline-block;width:5px;height:5px;margin-left:4px;vertical-align:2px;border-radius:50%;background:#C6F432}
+/* o pontinho fica solto (absoluto): não ocupa espaço, então o nome do mês nunca quebra linha
+   e a barra continua na mesma base das outras */
+.year-stats-section .month.tem-insight .month-name::after{content:"";display:block;position:absolute;left:calc(100% + 4px);top:50%;width:5px;height:5px;margin:0;transform:translateY(-50%);border-radius:50%;background:#C6F432}
+.year-stats-section .month.tem-insight[aria-pressed="true"] .month-name::after{left:0;right:0;top:auto;bottom:-7px;width:100%;height:2px;transform:none;border-radius:0;background:#F04335}
+@media(max-width:700px){
+  /* no celular as colunas são estreitas: o pontinho vai para baixo do nome, centralizado */
+  .year-stats-section .month.tem-insight .month-name::after{left:50%;top:calc(100% + 4px);width:4px;height:4px;transform:translateX(-50%)}
+  .year-stats-section .month.tem-insight[aria-pressed="true"] .month-name::after{left:0;top:auto;width:100%;height:2px;transform:none}
+}
 @media(prefers-reduced-motion:reduce){.mes-balao{transition:none}}
 
 /* Tamanho do calendário: o padding e o raio usavam cqw, que aqui é medido pela seção inteira
