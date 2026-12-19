@@ -8,13 +8,13 @@
       spoiler: 'O conde é destruído no fim, pouco antes do pôr do sol: Jonathan Harker corta a garganta dele e Quincey Morris crava a faca no coração. Quincey morre logo depois, por causa dos ferimentos.', comentario: ''},
     {livro: 'O Conto da Aia', autor: 'Margaret Atwood', capa: 'imagens/capa-o-conto-da-aia.jpg',
       spoiler: 'A gente nunca descobre o que acontece com Offred: ela entra numa van sem saber se é resgate ou prisão. O epílogo revela que a história toda é a transcrição de fitas encontradas muitos anos depois.', comentario: ''},
-    {livro: 'Duna', autor: 'Frank Herbert', capa: 'imagens/capa-duna.jpg', spoiler: '', comentario: ''},
-    {livro: 'Eu que Nunca Conheci os Homens', autor: 'Jacqueline Harpman', capa: 'imagens/capa-06.jpg', spoiler: '', comentario: ''},
-    {livro: 'A Estrada', autor: 'Cormac McCarthy', capa: 'imagens/capa-01.webp', spoiler: '', comentario: ''},
-    {livro: 'Diário do Subsolo', autor: 'Fiódor Dostoiévski', capa: 'imagens/capa-diario-do-subsolo.jpg', spoiler: '', comentario: ''},
-    {livro: 'Blade Runner', autor: 'Philip K. Dick', capa: 'imagens/capa-blade-runner.jpg', spoiler: '', comentario: ''},
-    {livro: 'A Cor que Caiu do Espaço', autor: 'H. P. Lovecraft', capa: 'imagens/capa-a-cor-que-caiu-do-espaco.jpg', spoiler: '', comentario: ''},
-    {livro: 'As Intermitências da Morte', autor: 'José Saramago', capa: 'imagens/capa-as-intermitencias-da-morte.jpg', spoiler: '', comentario: ''}
+    {livro: 'Duna', autor: 'Frank Herbert', capa: 'imagens/capa-duna.jpg', spoiler: 'Paul Atreides vence um duelo e fica com o trono. E vem casamento com a filha do imperador como parte do acordo. Mesmo já estando em um relacionamento bem sério...', comentario: ''},
+    {livro: 'Eu que Nunca Conheci os Homens', autor: 'Jacqueline Harpman', capa: 'imagens/capa-06.jpg', spoiler: 'Todas as mulheres que escaparam de uma prisão subterrânea morrem, menos uma. Ela escreve sua história mas nunca descobre o que de fato aconteceu.', comentario: ''},
+    {livro: 'A Estrada', autor: 'Cormac McCarthy', capa: 'imagens/capa-01.webp', spoiler: 'O pai morre. Depois de passar três dias ao lado do corpo, o garoto segue com outra família que o encontrou.', comentario: ''},
+    {livro: 'Diário do Subsolo', autor: 'Fiódor Dostoiévski', capa: 'imagens/capa-diario-do-subsolo.jpg', spoiler: 'Quando finalmente o personagem principal recebe o amor da mulher que gostava, ele a rejeita e tenta humilhá-la, acabando sozinho mais uma vez. Vai entender...', comentario: ''},
+    {livro: 'Blade Runner', autor: 'Philip K. Dick', capa: 'imagens/capa-blade-runner.jpg', spoiler: 'Sem romantismo. Os androides realmente são maus aqui. Deckard perde sua única cabra verdadeira por vingança da Rachael.', comentario: ''},
+    {livro: 'A Cor que Caiu do Espaço', autor: 'H. P. Lovecraft', capa: 'imagens/capa-a-cor-que-caiu-do-espaco.jpg', spoiler: 'Toda a família Gardner é destruída pela entidade alienígena. A cor devora a vida da fazenda e sobe ao céu, mas Ammi vê um resto dela cair de volta no poço...', comentario: ''},
+    {livro: 'As Intermitências da Morte', autor: 'José Saramago', capa: 'imagens/capa-as-intermitencias-da-morte.jpg', spoiler: 'A própria Morte passa a noite com um violoncelista e queima a carta que anunciava a morte dele. No dia seguinte, ninguém morre. Que noite.', comentario: ''}
   ];
   const N = 8, MINAS = SPOILERS.length;
   const MARCA = '<svg viewBox="0 0 6 8" aria-hidden="true"><path d="M0 0h6v8h-2v-2h-2v2h-2z"/></svg>';

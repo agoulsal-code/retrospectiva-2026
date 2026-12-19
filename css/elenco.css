@@ -54,3 +54,5 @@ body>section#elenco{max-width:none;width:100%;margin:0;border-top:0;box-sizing:b
 #elenco.quebra-completo .quebra-status{color:#F2F2F0}
 #elenco+section{border-top:0}
 @media(max-width:700px){body>section#elenco{padding:44px 18px 52px}}
+/* peças montadas passavam ~8px da borda no celular e criavam rolagem lateral */
+body>section#elenco{overflow-x:clip}
