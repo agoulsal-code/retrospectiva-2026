@@ -20,13 +20,13 @@
   });
   document.querySelectorAll('.pg-atalhos a').forEach(a => a.insertAdjacentHTML('afterbegin', spr(a.getAttribute('href').slice(1), 'currentColor')));
   const tela = document.querySelector('.pg-tela');
-  tela.insertAdjacentHTML('afterbegin', '<div class="pg-hud" aria-hidden="true"><span>1UP</span><span>PLAYGROUND <b>LITERÁRIO</b></span><span>FICHAS <b>∞</b></span></div>');
+  tela.insertAdjacentHTML('afterbegin', '<div class="pg-hud" aria-hidden="true"><span>1UP</span><span></span><span>FICHAS <b>∞</b></span></div>');
   // sprite do botão ativo fica na cor do texto
   const pinta = () => document.querySelectorAll('.pg-bt').forEach(a => a.querySelector('.spr').setAttribute('fill', a.getAttribute('aria-current') ? 'var(--tinta)' : 'var(--spr, var(--cor))'));
   window.addEventListener('hashchange', () => setTimeout(pinta)); setTimeout(pinta, 50);
   // placar do alto mostra o jogo da vez
   const NOMES = {memoria: '01 · MEMÓRIA', minado: '02 · CAMPO MINADO', pilha: '03 · A PILHA', forca: '04 · FORCA', resta: '05 · RESTA UM', minhoca: '06 · BOOKWORM', voo: '07 · FLAPPY BOOK', capitulo: '08 · SÓ MAIS UM CAPÍTULO'};
   const meio = tela.querySelector('.pg-hud span:nth-child(2)');
-  const hud = () => { const j = location.hash.slice(1); meio.innerHTML = NOMES[j] ? '<b>' + NOMES[j] + '</b>' : 'PLAYGROUND <b>LITERÁRIO</b>'; };
+  const hud = () => { const j = location.hash.slice(1); meio.innerHTML = NOMES[j] ? '<b>' + NOMES[j] + '</b>' : ''; };
   window.addEventListener('hashchange', hud); hud();
 })();

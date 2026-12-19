@@ -196,7 +196,15 @@
   legenda.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) destaca(+b.dataset.k); });
   // no celular, o desenho fecha o enquadramento no leque para ele ficar grande
   const vbOriginal = svg.getAttribute('viewBox'), celular = matchMedia('(max-width:700px)');
-  const enquadra = () => svg.setAttribute('viewBox', celular.matches ? `${CX - R - 18} ${CY - R - 24} ${2 * R + 36} ${R + 40}` : vbOriginal);
+  // no computador, com o livro fechado, o desenho recorta só o livro (sem o vão reservado para o leque)
+  // e as porcentagens de ficção e não ficção aparecem dos lados, como prévia (CSS: .livro-leque[data-fechado])
+  const LIVRO_FECHADO = '250 380 420 150', LIVRO_FECHADO_CEL = '160 370 600 170';  // no celular, o livro fechado também sem o vão
+  let aberto = false, esperaFecha = 0;
+  const enquadra = () => {
+    clearTimeout(esperaFecha);
+    if (aberto) delete raiz.dataset.fechado; else raiz.dataset.fechado = '';
+    svg.setAttribute('viewBox', celular.matches ? (aberto ? `${CX - R - 18} ${CY - R - 24} ${2 * R + 36} ${R + 40}` : LIVRO_FECHADO_CEL) : aberto ? vbOriginal : LIVRO_FECHADO);
+  };
   celular.addEventListener('change', enquadra); enquadra();
   function desenha(t) {
     const G = linhas.map((_, i) => geo(i, t));
@@ -229,7 +237,6 @@
       f.img.style.transition = `opacity ${on ? FADE_FOTO : 150}ms ease`;
       f.img.style.opacity = on ? 1 : 0; });
   }
-  let aberto = false;
   function vaiPara(v, dur) { alvo = v; de = t; inicio = 0; duracaoAtual = dur; cancelAnimationFrame(raf); raf = requestAnimationFrame(anima); }
   btn.addEventListener('click', () => {
     aberto = !aberto;
@@ -238,6 +245,8 @@
     btn.setAttribute('aria-pressed', String(aberto));
     btn.setAttribute('aria-label', aberto ? 'Fechar o livro' : 'Abrir o livro e ver o gráfico');
     vaiPara(aberto ? 1 : 0, DURACAO);
+    // ao abrir, o desenho inteiro volta na hora; ao fechar, espera o leque terminar de fechar para recortar
+    if (aberto) enquadra(); else { clearTimeout(esperaFecha); esperaFecha = setTimeout(enquadra, (reduz ? 0 : DURACAO) + 150); }
   });
   // ao passar o mouse, a capa levanta um pouquinho
   btn.addEventListener('pointerenter', e => { if (!aberto && e.pointerType === 'mouse' && !reduz) vaiPara(.07, 380); });
