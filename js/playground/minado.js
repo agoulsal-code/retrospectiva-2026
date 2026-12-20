@@ -65,7 +65,7 @@
   function marca(i) {
     const x = casas[i]; if (x.aberta || acabou) return;
     x.marca = !x.marca; const b = botao(i);
-    b.innerHTML = x.marca ? MARCA : ''; b.setAttribute('aria-label', x.marca ? 'casa marcada' : 'casa fechada');
+    PG.som('marca'); b.innerHTML = x.marca ? MARCA : ''; b.setAttribute('aria-label', x.marca ? 'casa marcada' : 'casa fechada');
     placar();
   }
   function clica(i) {
@@ -75,10 +75,10 @@
     if (!comecou) planta(i);
     if (casas[i].mina > -1) { explode(i); return; }
     abre(i); placar();
-    if (abertas === N * N - MINAS) ganha();
+    if (abertas === N * N - MINAS) ganha(); else PG.som('clique');
   }
   function explode(i) {
-    acabou = true; grade.classList.add('perdeu'); para(); rosto('chocado');
+    acabou = true; grade.classList.add('perdeu'); para(); rosto('chocado'); PG.som('bomba');
     casas.forEach((x, j) => {
       if (x.mina < 0) return;
       const b = botao(j), s = SPOILERS[x.mina];
@@ -89,7 +89,7 @@
     mostraAviso(i);
   }
   function ganha() {
-    acabou = true; para(); rosto('ganhou');
+    acabou = true; para(); rosto('ganhou'); PG.som('vitoria');
     casas.forEach((x, j) => { if (x.mina > -1 && !x.marca) { x.marca = true; botao(j).innerHTML = MARCA; } });
     placar();
     status.textContent = 'Passou pelo campo inteiro sem nenhum spoiler. Pode ler todos os livros em paz.';

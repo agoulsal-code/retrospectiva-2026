@@ -56,11 +56,11 @@
     if (nx < 0 || ny < 0 || nx >= G || ny >= G) return fim('Bateu na estante!');
     if (resto.some(p => p[0] === nx && p[1] === ny)) return fim('A minhoca se enrolou!');
     corpo.unshift([nx, ny]);
-    if (come) { pontos++; passo = Math.max(70, 170 - pontos * 6); placar(); novoLivro(); }
+    if (come) { PG.som('come'); pontos++; passo = Math.max(70, 170 - pontos * 6); placar(); novoLivro(); }
     else corpo.pop();
   }
   function fim(titulo) {
-    estado = 'fim'; morte = performance.now(); btPausa.disabled = true;
+    estado = 'fim'; morte = performance.now(); btPausa.disabled = true; PG.som('derrota');
     const n = pontos === 1 ? '1 livro' : pontos + ' livros';
     const rec = PG.recorde('minhoca');
     mostraAviso(titulo, 'Ela devorou ' + n + '.' + (pontos && pontos >= rec ? ' É o seu recorde!' : ''), 'Jogar de novo');

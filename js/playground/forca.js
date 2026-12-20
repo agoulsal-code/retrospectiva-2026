@@ -73,10 +73,11 @@
     b.className = tem ? 'certa' : 'errada';
     if (tem) certas.add(l);
     else { erros++; sono(); }
+    PG.som(tem ? 'acerto' : 'erro');
     const faltam = [...letra(atual.t)].filter(c => /[A-Z]/.test(c) && !certas.has(c));
-    if (!faltam.length) { acabou = true; const t = (livro.classList.add('ganhou'), desperta()); status.textContent = 'Acertou! É ' + atual.t + ', de ' + atual.a + '.';
+    if (!faltam.length) { acabou = true; PG.som('vitoria'); const t = (livro.classList.add('ganhou'), desperta()); status.textContent = 'Acertou! É ' + atual.t + ', de ' + atual.a + '.';
       placa('Acordada!', '<b>' + atual.t + '</b>, de ' + atual.a + '. ' + FRASE_GANHOU[Math.min(erros, 5)], 'Outro título', t); }
-    else if (erros >= MAX) { acabou = true; livro.classList.add('perdeu'); status.textContent = 'A leitora dormiu. Era ' + atual.t + ', de ' + atual.a + '.';
+    else if (erros >= MAX) { acabou = true; PG.som('derrota'); livro.classList.add('perdeu'); status.textContent = 'A leitora dormiu. Era ' + atual.t + ', de ' + atual.a + '.';
       placa('Boa noite…', 'Era <b>' + atual.t + '</b>, de ' + atual.a + '. Fica para amanhã.', 'Tentar outro'); }
     desenha();
   }

@@ -111,7 +111,7 @@
     const r = restam();
     if (r === 1) ganha();
     else {
-      status.textContent = 'Fim de jogo: sobraram ' + r + ' livros e nenhum pode pular mais.';
+      status.textContent = 'Fim de jogo: sobraram ' + r + ' livros e nenhum pode pular mais.'; PG.som('derrota');
       fimJan.querySelector('.re-fim__txt').textContent = 'Sobraram ' + r + ' livros e nenhum tem para onde pular. A opinião continua guardada.';
       fimJan.hidden = false;
     }
@@ -119,7 +119,7 @@
   function ganha() {
     if (!fila.length) fila = PG.mistura(OPINIOES);
     const o = fila.pop();
-    status.textContent = 'Restou um! Opinião liberada.';
+    status.textContent = 'Restou um! Opinião liberada.'; PG.som('vitoria');
     cartao.querySelector('img').src = o.capa;
     cartao.querySelector('h3').textContent = o.livro;
     cartao.querySelector('.re-autor').textContent = o.autor;
@@ -131,7 +131,7 @@
     historico.push(JSON.stringify(mesa));
     const comido = mesa[mc + ',' + ml];
     delete mesa[sel[0] + ',' + sel[1]]; delete mesa[mc + ',' + ml]; mesa[c + ',' + l] = p;
-    anim = {p, comido, de: sel, para: [c, l], meio: [mc, ml], t0: performance.now()};
+    anim = {p, comido, de: sel, para: [c, l], meio: [mc, ml], t0: performance.now()}; PG.som('pulo');
     sel = null; status.textContent = '';
   }
   function toque(e) {
@@ -150,7 +150,7 @@
     const [c, l] = alvo;
     if (tem(c, l)) {
       if (sel && sel[0] === c && sel[1] === l) { sel = null; return; }
-      sel = destinos(c, l).length ? [c, l] : null;
+      sel = destinos(c, l).length ? [c, l] : null; PG.som(sel ? 'clique' : 'erro');
       status.textContent = sel ? '' : 'O livro ' + mesa[c + ',' + l].n + ' não tem para onde pular.';
     } else if (sel && destinos(...sel).some(([a, b]) => a === c && b === l)) joga(c, l);
     else sel = null;

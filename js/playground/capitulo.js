@@ -64,11 +64,11 @@
   function clica(i) {
     if (ganhou || i < 0) return;
     const c = i % n, l = Math.floor(i / n), t = performance.now();
-    vira(luzes, c, l); mov++; dica = null; if (!ganhou) status.textContent = '';
+    vira(luzes, c, l); mov++; PG.som('clique'); dica = null; if (!ganhou) status.textContent = '';
     [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dc, dl]) => { const cc = c + dc, ll = l + dl; if (cc >= 0 && ll >= 0 && cc < n && ll < n) piscando[idx(cc, ll)] = t; });
     placar();
     if (luzes.every(v => !v)) {
-      ganhou = true;
+      ganhou = true; PG.som('vitoria');
       const extra = mov - minimo;
       const txt = 'Você apagou o prédio em ' + mov + (mov === 1 ? ' movimento' : ' movimentos') + '. ' +
         (extra <= 0 ? 'Foi o menor número possível!' : 'Dava para fazer em ' + minimo + '.');

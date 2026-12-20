@@ -33,7 +33,7 @@
   function vira(b) {
     if (trava || b.classList.contains('virada') || b.classList.contains('feita')) return;
     b.classList.add('virada'); b.removeAttribute('aria-label');
-    abertas.push(b);
+    abertas.push(b); PG.som('vira');
     if (abertas.length < 2) return;
     jogadas++;
     const [a, c] = abertas; abertas = [];
@@ -44,14 +44,15 @@
       const li = document.createElement('li'); li.style.setProperty('--ac', p.bg);
       li.innerHTML = '<span><i>' + p.livro + '</i>, ' + p.autor + '</span>';
       raiz.querySelector('.me-achados').appendChild(li);
-      status.textContent = 'Par!';
+      status.textContent = 'Par!'; PG.som('acerto');
       if (feitos === PARES.length) setTimeout(() => {
+        PG.som('vitoria');
         fim.querySelector('small').textContent = 'Os 8 pares em ' + jogadas + ' jogadas.';
         fim.hidden = false; fim.querySelector('button').focus();
       }, 600);
     } else {
       trava = true; status.textContent = '';
-      setTimeout(() => { [a, c].forEach(x => x.classList.add('nao')); }, 450);
+      setTimeout(() => { [a, c].forEach(x => x.classList.add('nao')); PG.som('erro'); }, 450);
       setTimeout(() => { [a, c].forEach(x => { x.classList.remove('virada', 'nao'); x.setAttribute('aria-label', 'Carta virada'); }); trava = false; }, 1100);
     }
     placar();

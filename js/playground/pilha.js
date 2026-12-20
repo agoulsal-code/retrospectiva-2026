@@ -36,6 +36,7 @@
     let fora = false;
     peca.b.forEach(([px, py]) => { const y = py + peca.y; if (y < 0) fora = true; else grade[y][px + peca.x] = peca.t; });
     if (fora) return perde();
+    PG.som('encaixe');
     let n = 0;
     for (let y = LIN - 1; y >= 0; y--) if (grade[y].every(c => c >= 0)) { grade.splice(y, 1); grade.unshift(Array(COL).fill(-1)); n++; y++; }
     if (n) { for (let i = 0; i < n; i++) lido(); }
@@ -44,14 +45,14 @@
   }
   function lido() {
     if (!fila.length) fila = PG.mistura(TITULOS);
-    const t = fila.pop(); lidos++;
+    const t = fila.pop(); lidos++; PG.som('acerto');
     raiz.querySelector('.pi-lidos').textContent = lidos;
     aviso.textContent = 'Um a menos na pilha: ' + t;
     aviso.classList.remove('vem'); void aviso.offsetWidth; aviso.classList.add('vem');
     tempo = Math.max(140, 720 - lidos * 35);
   }
   function perde() {
-    rodando = false; fim = true;
+    rodando = false; fim = true; PG.som('derrota');
     status.textContent = lidos ? 'A pilha venceu, mas você leu ' + lidos + (lidos > 1 ? ' livros' : ' livro') + ' antes. Igualzinho à vida real.' : 'A pilha venceu. Igualzinho à vida real.';
     raiz.querySelector('.pi-capa').hidden = false;
     raiz.querySelector('.pi-capa p').textContent = 'A pilha venceu';

@@ -199,3 +199,7 @@ body.pg{background:var(--carvao)}
   .pg-pisca{font-size:clamp(26px,4.2vw,52px)}
   .pg-fenda{margin-bottom:16px}
 }
+
+/* TESTE 20/12: botão de som no HUD */
+.pg-som{pointer-events:auto;font:inherit;color:inherit;background:none;border:0;padding:4px 8px;margin-right:10px;cursor:pointer;letter-spacing:inherit;text-transform:inherit}
+.pg-som[aria-pressed="true"]{color:#C6F432}

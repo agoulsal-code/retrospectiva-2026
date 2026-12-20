@@ -264,7 +264,7 @@
     const b = aviso.querySelector('button'); if (b) b.addEventListener('click', e => { e.stopPropagation(); comeca(); bateAsas(); });
   }
   function comeca() { arruma(); estado = 'jogando'; aviso.hidden = true; status.textContent = ''; ultimo = performance.now(); }
-  function bateAsas() { if (estado !== 'jogando') return; vy = PULO; bate = performance.now(); }
+  function bateAsas() { if (estado !== 'jogando') return; vy = PULO; bate = performance.now(); PG.som('pulo'); }
   function toque() {
     if (estado === 'pronto') { comeca(); bateAsas(); }
     else if (estado === 'jogando') bateAsas();
@@ -297,10 +297,10 @@
       rolagem += VEL * dt;
       canos.forEach(c => {
         c.x -= VEL * dt;
-        if (!c.passou && c.x + LARG / 2 + c.larg / 2 < BX + caixaLivro().e) { c.passou = true; pontos++; placar(); }
+        if (!c.passou && c.x + LARG / 2 + c.larg / 2 < BX + caixaLivro().e) { c.passou = true; pontos++; placar(); PG.som('ponto'); }
       });
       if (canos[0].x < -LARG / 2 - canos[0].larg / 2 - 10) { canos.shift(); canos.push(novoCano(canos[canos.length - 1].x + ESPACO)); }
-      if (bateu()) { estado = 'caindo'; morte = performance.now(); }
+      if (bateu()) { estado = 'caindo'; morte = performance.now(); PG.som('bomba'); }
     } else if (estado === 'pronto') {
       rolagem += VEL * dt * .4;
       y = H * .4 + Math.round(Math.sin(performance.now() / 260) * 3);
