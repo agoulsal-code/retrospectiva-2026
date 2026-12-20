@@ -4,7 +4,7 @@
    DADOS — é só mexer aqui
    ===================================================================== */
 // o meu texto, que vai acendendo palavra por palavra no player
-const TEXTO = 'Como a disposição para abrir um livro no fim do dia andava meio escassa, os audiobooks se tornaram grandes amigos. Com eles, consegui aproveitar momentos da rotina em que normalmente não estaria lendo: na academia, enquanto cozinhava e, principalmente, durante a faxina de domingo! Nem preciso conferir os números pra saber que meu recorde de horas ouvindo audiobooks foi num domingo.\n\nAinda prefiro ler alguns livros com calma, podendo voltar a certos trechos (às vezes fazia isso até com o áudio), grifar e fazer anotações. Mas, pra mim, são experiências diferentes, e cada uma tem seu valor.';
+const TEXTO = 'No fim do dia, nem sempre sobrava disposição pra abrir um livro. Mas dava pra ouvir na academia, cozinhando e, principalmente, nas faxinas de domingo. Meu recorde com certeza foi num domingo.\n\nAinda prefiro ler com calma, grifar e fazer anotações. Mas vejo como jeitos diferentes de aproveitar um livro, e cada um tem seu valor.';
 const RESPOSTA = {
   conta: 'Concordamos. Pra mim, conta. E conta muito.',
   nao: 'Respeito, mas discordo. Pra mim, conta. E conta muito.'
