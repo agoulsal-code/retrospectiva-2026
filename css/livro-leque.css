@@ -95,3 +95,6 @@
   .categories-section>h2{margin-bottom:10px}
   .cat-manchete{margin:0 0 22px;font-size:34px}
 }
+
+/* celular: um respiro entre a dica e o livro */
+@media(max-width:700px){.livro-leque__btn{margin-top:22px}}

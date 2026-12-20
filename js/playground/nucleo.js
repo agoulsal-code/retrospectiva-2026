@@ -21,6 +21,11 @@ window.PG = {jogos: {}, prontos: {}, atual: 'inicio'};
       PG.jogos[existe].iniciar(document.querySelector('[data-tela="' + existe + '"]'));
     }
     if (existe !== 'inicio' && PG.jogos[existe].aoMostrar) PG.jogos[existe].aoMostrar();
+    // ao trocar de jogo, enquadra a tela a partir do topo (placar, número, título e descrição)
+    if (antes !== existe && tela.getBoundingClientRect().top < 0) {
+      const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() => tela.scrollIntoView({behavior: calmo ? 'auto' : 'smooth', block: 'start'}));
+    }
   }
   window.addEventListener('hashchange', mostra);
   document.addEventListener('DOMContentLoaded', mostra);
