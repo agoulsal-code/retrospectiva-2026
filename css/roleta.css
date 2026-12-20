@@ -89,3 +89,7 @@
 /* ---- pra quem ---- */
 #roleta .rl-praquem{font:400 15px/1.45 'Space Grotesk',sans-serif;margin:12px 0 0;color:var(--suave)}
 #roleta .rl-praquem b{display:block;font:500 11px/1.3 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;color:inherit}
+
+/* ---- temas em duas perguntas ---- */
+#roleta .rl-grupo{flex-basis:100%;font:500 11px/1.3 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-top:10px}
+#roleta .rl-grupo:first-child{margin-top:0}
