@@ -346,6 +346,23 @@ function select(item){
   mostraFicha();
   if(active && window.matchMedia('(max-width:700px)').matches){
     active.slot.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+    // no celular, depois que o livro termina de abrir, empurra a fileira para a capa caber inteira na tela
+    clearTimeout(empurraTimer);
+    const alvo=active;
+    empurraTimer=setTimeout(()=>{if(active===alvo)empurraParaDentro(alvo)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:850);
   }
+}
+let empurraTimer=0;
+function empurraParaDentro(item){
+  // quem rola é o primeiro contêiner acima do livro que tem rolagem lateral
+  let sc=item.slot.parentElement;
+  while(sc&&sc!==document.body&&!(sc.scrollWidth>sc.clientWidth+1&&/auto|scroll/.test(getComputedStyle(sc).overflowX)))sc=sc.parentElement;
+  if(!sc||sc===document.body)return;
+  const r=item.slot.getBoundingClientRect(),v=sc.getBoundingClientRect(),pad=14;
+  const extra=parseFloat(getComputedStyle(item.slot).getPropertyValue('--lado-extra'))||0;
+  let dx=0;
+  if(r.right+extra>v.right-pad)dx=r.right+extra-(v.right-pad);
+  if(r.left-dx<v.left+pad)dx=r.left-(v.left+pad);
+  if(Math.abs(dx)>2){sc.scrollBy({left:dx,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(posicionaFicha,450)}
 }
 })();

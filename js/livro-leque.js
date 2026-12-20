@@ -247,6 +247,12 @@
     vaiPara(aberto ? 1 : 0, DURACAO);
     // ao abrir, o desenho inteiro volta na hora; ao fechar, espera o leque terminar de fechar para recortar
     if (aberto) enquadra(); else { clearTimeout(esperaFecha); esperaFecha = setTimeout(enquadra, (reduz ? 0 : DURACAO) + 150); }
+    // no celular, ao abrir, rola um pouco para baixo até as porcentagens de ficção e não ficção aparecerem
+    if (aberto && celular.matches) setTimeout(() => {
+      const fn = raiz.querySelector('.leque-fn'); if (!fn || !aberto) return;
+      const falta = fn.getBoundingClientRect().bottom + 20 - window.innerHeight;
+      if (falta > 0) window.scrollBy({top: falta, behavior: reduz ? 'auto' : 'smooth'});
+    }, reduz ? 0 : 350);
   });
   // ao passar o mouse, a capa levanta um pouquinho
   btn.addEventListener('pointerenter', e => { if (!aberto && e.pointerType === 'mouse' && !reduz) vaiPara(.07, 380); });
