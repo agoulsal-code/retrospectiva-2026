@@ -4,7 +4,7 @@
    DADOS — é só mexer aqui
    ===================================================================== */
 // o meu texto, que vai acendendo palavra por palavra no player
-const TEXTO = 'No fim do dia, nem sempre sobrava disposição pra abrir um livro. Mas dava pra ouvir na academia, cozinhando e, principalmente, nas faxinas de domingo. Meu recorde com certeza foi num domingo.\n\nAinda prefiro ler com calma, grifar e fazer anotações. Mas vejo como jeitos diferentes de aproveitar um livro, e cada um tem seu valor.';
+const TEXTO = 'No fim do dia, nem sempre sobrava disposição pra abrir um livro. Mas dava pra ouvir na academia, cozinhando e, principalmente, nas faxinas de domingo. Meu recorde com certeza foi num domingo!\n\nAinda prefiro ler com calma, grifar e fazer anotações. Mas vejo como jeitos diferentes de aproveitar um livro, e cada um tem seu valor.';
 const RESPOSTA = {
   conta: 'Concordamos. Pra mim, conta. E conta muito.',
   nao: 'Respeito, mas discordo. Pra mim, conta. E conta muito.'
