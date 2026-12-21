@@ -125,7 +125,7 @@
       aviso.querySelector('.mi-poupa').addEventListener('click', () => aviso.close());
       aviso.addEventListener('click', e => { if (e.target === aviso) aviso.close(); });
       const modo = el.querySelector('.mi-modo');
-      modo.addEventListener('click', () => { modoMarca = !modoMarca; modo.setAttribute('aria-pressed', modoMarca); });
+      modo.addEventListener('click', () => { modoMarca = !modoMarca; modo.setAttribute('aria-pressed', modoMarca); modo.lastChild.textContent = modoMarca ? 'Marcador ligado' : 'Modo marcador'; });
       el.querySelector('[data-mi="limpar"]').addEventListener('click', monta);
       cara = el.querySelector('.mi-cara'); cara.addEventListener('click', monta);
       // a carinha prende a respiração enquanto o dedo está numa casa

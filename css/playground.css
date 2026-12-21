@@ -37,7 +37,7 @@ body.pg{background:var(--carvao);color:var(--claro);font-family:var(--t-texto);l
 .pg-dica{margin:0;font-size:13px;color:var(--suave)}
 .pg-acoes{display:flex;flex-wrap:wrap;gap:8px}
 .pg-acoes button{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--carvao);background:var(--carvao);color:var(--claro);border-radius:999px;padding:8px 15px;font-weight:700;font-size:14px}
-.pg-acoes button:hover{background:var(--lima);color:var(--carvao)}
+@media(hover:hover){.pg-acoes button:hover{background:var(--lima);color:var(--carvao)}}  /* no toque, o hover ficava preso e o botão parecia ligado */
 .pg-acoes button.pg-sec{background:transparent;color:var(--carvao)}
 .pg-acoes button.pg-sec:hover{background:var(--carvao);color:var(--claro)}
 .pg-status{margin:0;min-height:1.4em;font-weight:700;font-size:15px}

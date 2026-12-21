@@ -85,10 +85,15 @@ window.PG = {jogos: {}, prontos: {}, atual: 'inicio'};
     // a ficha entra e uma nova aparece girando no lugar (as fichas são infinitas); cada uma soma um crédito
     setTimeout(() => {
       creditos++; destrava(atalhos.classList.contains('is-travado') || creditos === 1); inserindo = false;
+      try { sessionStorage.setItem('pg-creditos', creditos); } catch (e) {}
       ficha.style.transition = 'none'; ficha.style.opacity = ''; ficha.style.transform = ''; ficha.style.animation = '';
       moeda.classList.remove('volta'); void moeda.offsetWidth; moeda.classList.add('volta'); setTimeout(() => moeda.classList.remove('volta'), 600);
     }, 1150);
   });
+
+  // atualizar a página no meio do jogo não trava tudo de novo: a ficha vale até fechar a aba.
+  // uma visita nova (outra aba, ou voltar outro dia) começa travada, com a brincadeira de inserir a ficha
+  try { const guardados = +sessionStorage.getItem('pg-creditos') || 0; if (guardados > 0) { creditos = guardados; destrava(false); } } catch (e) {}
 
   PG.mistura = function (a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   PG.sem = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
