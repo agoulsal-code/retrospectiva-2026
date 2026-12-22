@@ -130,3 +130,4 @@
 .ad-img:has(img[src*="livro-mordido"]),.ad-img:has(img[src*="perturbado"]){width:calc(var(--w)*1.5*var(--k,1))}
 .ad-img:has(img[src*="terra-seca"]),.ad-img:has(img[src*="terror"]){width:calc(var(--w)*1.25*var(--k,1))}
 .ad-img:has(img[src*="quem-e-esse"]){width:calc(var(--w)*1.25*var(--k,1))}
+.ad-img:has(img[src*="selo-exausta"]){width:calc(var(--w)*1.25*var(--k,1))}

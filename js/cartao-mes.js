@@ -210,9 +210,9 @@
   });
   selecionarMes(MES_INICIAL,false);
 
-  /* Resumo de cada mês no hover das barras. RASCUNHO: textos para o Mateus aprovar.
+  /* Resumo de cada mês no hover das barras (textos aprovados em 22/12).
      tit = manchete curta; txt = uma linha com o fato. Os números de formato vêm de LIVROS. */
-  // RASCUNHO: observações só nos meses em que há algo a dizer (o Mateus ainda vai aprovar)
+  // observações só nos meses em que há algo a dizer
   const INSIGHTS={
     2:{tit:"O único mês zerado",txt:"Depois de março, nenhum mês ficou sem livro."},
     4:{tit:"A virada dos fones",txt:"Até abril, nenhum audiobook. De maio a outubro, eles foram maioria em todos os meses."},

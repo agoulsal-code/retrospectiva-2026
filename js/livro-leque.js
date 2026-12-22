@@ -137,7 +137,6 @@
   }
   const sRotulos = fatias.map(f => {
     const t = el('g', { opacity: 0, 'text-anchor': 'middle', fill: COR_TEXTO }, g);
-    el('text', { class: 'livro-leque__pct', y: -2 }, t).textContent = (f.pct / total * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
     quebra(t, f.rotulo, 20);
     return t;
   });
@@ -198,15 +197,24 @@
   const vbOriginal = svg.getAttribute('viewBox'), celular = matchMedia('(max-width:700px)');
   // no computador, com o livro fechado, o desenho recorta só o livro (sem o vão reservado para o leque)
   // e as porcentagens de ficção e não ficção aparecem dos lados, como prévia (CSS: .livro-leque[data-fechado])
-  const LIVRO_FECHADO = '250 380 420 150', LIVRO_FECHADO_CEL = '160 370 600 170';  // no celular, o livro fechado também sem o vão
-  let aberto = false, esperaFecha = 0;
-  const enquadra = () => {
-    clearTimeout(esperaFecha);
-    if (aberto) delete raiz.dataset.fechado; else raiz.dataset.fechado = '';
-    svg.setAttribute('viewBox', celular.matches ? (aberto ? `${CX - R - 18} ${CY - R - 24} ${2 * R + 36} ${R + 40}` : LIVRO_FECHADO_CEL) : aberto ? vbOriginal : LIVRO_FECHADO);
-  };
-  celular.addEventListener('change', enquadra); enquadra();
+  // o enquadramento acompanha a abertura: recorta só o livro fechado e vai abrindo até mostrar o leque inteiro,
+  // no mesmo ritmo da animação (sem pulo). No computador o livro também cresce na linha [58% | livro | 42%].
+  const VB_FECHADO = [250, 380, 420, 150], VB_FECHADO_CEL = [206, 372, 480, 130];
+  const VB_ABERTO = vbOriginal.split(/[ ,]+/).map(Number), VB_ABERTO_CEL = [CX - R - 18, CY - R - 24, 2 * R + 36, R + 40];
+  let aberto = false;
+  const fn = raiz.querySelector('.leque-fn');
+  function enquadra(t) {
+    let s = Math.max(0, Math.min(1, (t - .1) / .9));  // a capa levantando no hover não mexe no enquadramento
+    s = 1 - (1 - s) * (1 - s);  // abre o enquadramento um pouco à frente da capa, para ela não sair do quadro
+    const a = celular.matches ? VB_FECHADO_CEL : VB_FECHADO, b = celular.matches ? VB_ABERTO_CEL : VB_ABERTO;
+    svg.setAttribute('viewBox', a.map((v, i) => (v + (b[i] - v) * s).toFixed(2)).join(' '));
+    // no computador o livro cresce no meio da seção, e o 58% / 42% embaixo dele acompanha a largura
+    const larg = celular.matches ? '' : `calc(min(360px, 30vw) + (min(900px, 60vw) - min(360px, 30vw)) * ${s.toFixed(4)})`;
+    btn.style.width = larg; if (fn) fn.style.width = larg && `max(520px, ${larg})`;
+  }
+  celular.addEventListener('change', () => enquadra(t));
   function desenha(t) {
+    enquadra(t);
     const G = linhas.map((_, i) => geo(i, t));
     G.forEach((p, i) => { const s = sLinhas[i]; if (!linhas[i].capa) s.setAttribute('stroke-opacity', .22 + .78 * passo(i, t)); s.setAttribute('x1', p.bx); s.setAttribute('y1', p.by); s.setAttribute('x2', p.fx); s.setAttribute('y2', p.fy); });
     macos.forEach(([a, b], k) => sMacos[k].setAttribute('d', papel(G, a, b)));
@@ -245,14 +253,18 @@
     btn.setAttribute('aria-pressed', String(aberto));
     btn.setAttribute('aria-label', aberto ? 'Fechar o livro' : 'Abrir o livro e ver o gráfico');
     vaiPara(aberto ? 1 : 0, DURACAO);
-    // ao abrir, o desenho inteiro volta na hora; ao fechar, espera o leque terminar de fechar para recortar
-    if (aberto) enquadra(); else { clearTimeout(esperaFecha); esperaFecha = setTimeout(enquadra, (reduz ? 0 : DURACAO) + 150); }
-    // no celular, ao abrir, rola um pouco para baixo até as porcentagens de ficção e não ficção aparecerem
-    if (aberto && celular.matches) setTimeout(() => {
-      const fn = raiz.querySelector('.leque-fn'); if (!fn || !aberto) return;
-      const falta = fn.getBoundingClientRect().bottom + 20 - window.innerHeight;
+    // no celular, ao abrir, já começa a rolar junto com a abertura até as porcentagens de ficção e não ficção caberem na tela
+    if (aberto && celular.matches) {
+      const fn = raiz.querySelector('.leque-fn'), caixa = svg.getBoundingClientRect();
+      const cresce = caixa.width * VB_ABERTO_CEL[3] / VB_ABERTO_CEL[2] - caixa.height;
+      const falta = fn ? fn.getBoundingClientRect().bottom + cresce + 20 - window.innerHeight : 0;
       if (falta > 0) window.scrollBy({top: falta, behavior: reduz ? 'auto' : 'smooth'});
-    }, reduz ? 0 : 350);
+    } else if (aberto) {  // no computador, rola junto até o leque aberto e o 58% / 42% caberem na tela
+      const caixa = btn.getBoundingClientRect(), larg = Math.min(900, innerWidth * .6);
+      const cresce = larg * VB_ABERTO[3] / VB_ABERTO[2] - caixa.height;
+      const falta = (fn ? fn.getBoundingClientRect().bottom : caixa.bottom) + cresce + 24 - window.innerHeight;
+      if (falta > 0) window.scrollBy({top: Math.min(falta, caixa.top - 16), behavior: reduz ? 'auto' : 'smooth'});
+    }
   });
   // ao passar o mouse, a capa levanta um pouquinho
   btn.addEventListener('pointerenter', e => { if (!aberto && e.pointerType === 'mouse' && !reduz) vaiPara(.07, 380); });

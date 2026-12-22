@@ -59,7 +59,7 @@ const ARTE = {
   'Quem é esse mesmo?': 'selo-quem-e-esse.webp', 'Essa é a pele de um assassino, Bella': 'selo-pele-assassino.webp',
   'Teoria da conspiração': 'selo-conspiracao.webp',  // selo só com imagem
   'Tamo aí na relatividade': 'selo-relatividade-2.webp', 'O terror do INSS tá confirmado': 'selo-inss.webp',
-  'Encantada': 'selo-encantado.webp', 'Cinco estrelas': 'selo-cinco-estrelas.webp', 'Androide cansado': 'selo-androide.webp', 'A guerra nunca muda': 'selo-guerra.webp'  // selos só com imagem
+  'Encantada': 'selo-encantado.webp', 'Cinco estrelas': 'selo-cinco-estrelas.webp', 'Androide cansado': 'selo-androide.webp', 'A guerra nunca muda': 'selo-guerra.webp', 'Estou exausta': 'selo-exausta.webp'  // selos só com imagem
 };
 const ADESIVOS = {
   'A Arte da Guerra': ['Tudo friamente calculado', 'A guerra nunca muda'],
@@ -87,7 +87,7 @@ const ADESIVOS = {
   'O Deus Pródigo': ['Faltou me bater', 'Vai te converter, terra seca'],
   'O Deus que Destrói Sonhos': ['É verdade esse bilete', 'Vai te converter, terra seca'],
   'Sapiens': ['Tampinha de Fallout fez todo sentido', RATO],
-  'Sociedade do Cansaço': ['Li com o Google aberto', RATO],
+  'Sociedade do Cansaço': ['Li com o Google aberto', RATO, 'Estou exausta'],
   'Storytelling com Dados': ['Morte aos gráficos de pizza?', 'Tudo é importante'],
   'Vamos Comprar um Poeta': ['100% de aprovação', 'Encantada', 'Cinco estrelas'],
   'Duna': ['Tive que ler pra entender o filme', 'Quem é esse mesmo?']

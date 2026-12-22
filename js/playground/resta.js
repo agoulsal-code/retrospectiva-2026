@@ -2,10 +2,18 @@
    Um livro pula outro (na horizontal ou na vertical) e cai num buraco vazio; o livro pulado sai da mesa.
    Sobrou um livro só: a pessoa ganha uma opinião polêmica minha. */
 (function () {
-  // OPINIOES: texto em rascunho, aguardando aprovação do Mateus
+  // OPINIOES: opiniões polêmicas dela (aprovadas em 22/12); sai uma por vitória, sem repetir até acabar a fila
   const OPINIOES = [
     {livro: 'Sociedade do Cansaço', autor: 'Byung-Chul Han', capa: 'imagens/capa-sociedade-do-cansaco.jpg',
-      texto: 'Sociedade do Cansaço me cansou. Senti o autor tentando parecer intelectual, escolhendo palavras difíceis de propósito pra dizer coisas que cabiam num jeito simples.'}
+      texto: 'O livro é curto. A escrita é desnecessariamente complicada. Tem hora que parece que o autor tá mais preocupado em parecer inteligente do que em ser entendido.'},
+    {livro: 'Um Sopro de Vida', autor: 'Clarice Lispector', capa: 'imagens/capa-04.jpg',
+      texto: 'Eu tentei, Clarice. Mas que livro chato. Parece que alguém jogou um monte de poemas no liquidificador e me deixou a tarefa de descobrir o que aquilo tudo queria dizer.'},
+    {livro: 'Sapiens', autor: 'Yuval Noah Harari', capa: 'imagens/capa-sapiens.jpg',
+      texto: 'O Harari tira umas conclusões sobre a humanidade inteira com uma confiança que eu queria ter na vida. O problema é que nem sempre ele deixa claro onde termina a evidência e começa o achismo.'},
+    {livro: 'Fausto (reconto)', autor: 'Del Candeias', capa: 'imagens/capa-fausto.jpg',
+      texto: 'A história tinha tudo pra ser boa e descambou pra uma bobajada sem tamanho. Eu queria refletir sobre as ambições humanas, não ficar esperando o livro voltar a fazer sentido.'},
+    {livro: 'O Nariz', autor: 'Nikolai Gógol', capa: 'imagens/capa-o-nariz.jpg',
+      texto: 'Eu entendi a piada. Eu entendi a crítica social. Eu só não achei graça nenhuma. E conseguir me entediar tanto com um livro tão curto é quase um feito.'}
   ];
   // tabuleiro em cruz: 33 casas
   const N = 7, dentro = (c, l) => c >= 0 && l >= 0 && c < N && l < N && ((c >= 2 && c <= 4) || (l >= 2 && l <= 4));

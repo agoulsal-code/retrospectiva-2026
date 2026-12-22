@@ -98,3 +98,19 @@
 
 /* celular: um respiro entre a dica e o livro */
 @media(max-width:700px){.livro-leque__btn{margin-top:22px}}
+
+/* 22/12: abrir sem pulo e com a mesma estética do celular. O livro cresce no meio da seção (largura controlada
+   pelo livro-leque.js), a % de cada gênero fica dentro da fatia, o nome fica fora, e o 58% / 42% fica embaixo. */
+@media(min-width:701px){
+  .livro-leque__btn{margin:40px auto 0}
+  .leque-fn{margin:18px auto 0;padding:0;opacity:1;transition:none}
+  .leque-fn b{font-size:clamp(44px,4.6vw,72px)}
+  .leque-fn__frase{font-size:clamp(16px,1.4vw,19px)}
+  .livro-leque__num{display:inline}
+  .livro-leque__txt{font-size:14px}
+}
+/* celular: as porcentagens de ficção e não ficção já aparecem com o livro fechado (sem buraco embaixo dele) */
+@media(max-width:700px){
+  .leque-fn{opacity:1;transition:none}
+}
+.livro-leque__dica::after{content:""!important}
