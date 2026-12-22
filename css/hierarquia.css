@@ -26,3 +26,17 @@ h2,.conta-topo h2,.estante-cabecalho h2{font-size:clamp(30px,3.8vw,48px);line-he
 
 /* rede de segurança: nada cria rolagem lateral na página */
 html{overflow-x:clip}
+
+/* respiro maior no topo e na base de cada seção (21/12): cerca de +24px no computador e +16px no celular */
+html body #acervo{padding-top:88px;padding-bottom:72px}
+html body #categorias,html body #audiobooks,html body #roleta{padding-top:72px;padding-bottom:72px}
+html body #expectativa,html body #elenco{padding-top:100px;padding-bottom:100px}
+html body #conclusao{padding-top:112px;padding-bottom:112px}
+html body #mural{padding-top:92px;padding-bottom:112px}
+@media(max-width:700px){
+  html body #acervo{padding-top:56px;padding-bottom:46px}
+  html body #categorias,html body #audiobooks,html body #roleta{padding-top:52px;padding-bottom:56px}
+  html body #expectativa,html body #elenco{padding-top:60px;padding-bottom:68px}
+  html body #conclusao{padding-top:64px;padding-bottom:68px}
+  html body #mural{padding-top:58px;padding-bottom:72px}
+}
