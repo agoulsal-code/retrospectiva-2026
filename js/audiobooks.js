@@ -62,6 +62,8 @@ function placar() {
   barra.hidden = false;
   const ps = Math.round(votos.conta / total * 100), pn = 100 - ps;
   s.textContent = `${ps}% conta`; n.textContent = `${pn}% não`;
+  // com 100% de um lado, o outro lado some e a barra fica inteira de uma cor só
+  s.style.display = ps ? '' : 'none'; n.style.display = pn ? '' : 'none';
   s.style.flexBasis = '50%'; n.style.flexBasis = '50%';
   requestAnimationFrame(() => requestAnimationFrame(() => { s.style.flexBasis = ps + '%'; n.style.flexBasis = pn + '%'; }));
   $('.au-total').textContent = total === 1 ? '1 voto' : `${total} votos`;
