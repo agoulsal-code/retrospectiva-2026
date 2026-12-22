@@ -107,3 +107,26 @@
 /* ---- temas em duas perguntas ---- */
 #roleta .rl-grupo{flex-basis:100%;font:500 11px/1.3 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-top:10px}
 #roleta .rl-grupo:first-child{margin-top:0}
+
+/* "Li com o Google aberto": barrinha de pesquisa */
+.ad-busca{width:max-content;max-width:calc(var(--w)*2.3*var(--k,1))}
+.ad-busca .c{display:flex;align-items:center;gap:calc(var(--w)*.07);padding:calc(var(--w)*.09) calc(var(--w)*.16) calc(var(--w)*.09) calc(var(--w)*.12);border:1.5px solid #D9D9D6;border-radius:999px;background:#fff;color:#171719;font:400 calc(var(--w)*.125)/1.1 'Space Grotesk',Arial,sans-serif;white-space:nowrap}
+.ad-busca .lupa{flex:none;width:calc(var(--w)*.15);height:calc(var(--w)*.15);fill:none;stroke:#6E6E70;stroke-width:2.6;stroke-linecap:round}
+.ad-busca .cursor{flex:none;width:1.5px;height:1.1em;margin-left:-.1em;background:#1A2FA0;animation:rl-pisca 1s steps(1) infinite}
+@keyframes rl-pisca{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ad-busca .cursor{animation:none}}
+
+/* selo tipográfico: só as letras, com o contorno branco de adesivo */
+.ad-tipo{width:max-content;max-width:calc(var(--w)*1.8*var(--k,1))}
+.ad-tipo .c{color:var(--fg);font:800 calc(var(--w)*.21)/.86 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;letter-spacing:-.03em;text-align:left;padding:2px 4px;transform:rotate(-4deg)}
+/* botão da cartela com cara de adesivo */
+#roleta .rl-adesivo{display:flex;flex-direction:column;gap:2px;padding:9px 14px 10px;border-radius:10px;outline:0;background:var(--lima,#C6F432);color:var(--carvao,#171719);
+  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)}
+#roleta .rl-adesivo span{font:500 11px/1.2 'Space Grotesk',sans-serif;letter-spacing:.02em}
+#roleta .rl-adesivo b{font:800 14px/1 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;letter-spacing:-.01em}
+#roleta .rl-adesivo:hover{background:var(--lima,#C6F432);transform:rotate(1deg) scale(1.04)}
+#roleta .rl-adesivo:focus-visible{outline:2px solid var(--carvao,#171719);outline-offset:5px}
+/* artes deitadas (mais largas que altas) ganham mais largura, para não ficarem miudinhas */
+.ad-img:has(img[src*="livro-mordido"]),.ad-img:has(img[src*="perturbado"]){width:calc(var(--w)*1.5*var(--k,1))}
+.ad-img:has(img[src*="terra-seca"]),.ad-img:has(img[src*="terror"]){width:calc(var(--w)*1.25*var(--k,1))}
+.ad-img:has(img[src*="quem-e-esse"]){width:calc(var(--w)*1.25*var(--k,1))}

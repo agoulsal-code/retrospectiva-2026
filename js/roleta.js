@@ -20,7 +20,7 @@ const LIVROS = [
   {"titulo": "Diário do Subsolo", "autor": "Fiódor Dostoiévski", "nota": 4.0, "capa": "imagens/capa-diario-do-subsolo.jpg", "porque": "A princípio, o protagonista só me deu raiva. Dias depois, achei genial o jeito como ele defende uma coisa, faz outra e continua sendo incapaz de se perceber e agir coerentemente com o que pensa.", "praQuem": "Quem gosta de ficção psicológica e tem paciência pra um narrador difícil de aguentar.", "temas": ["Clássicos", "Histórias humanas", "Pra ler com calma"], "genero": "Ficção literária"},
   {"titulo": "Em Guarda", "autor": "William Lane Craig", "nota": 5.0, "capa": "imagens/capa-07.jpg", "porque": "Me ajudou a pensar nas razões da minha fé. É livro de estudar, voltar e, no meu caso, ler com o Google aberto.", "praQuem": "Cristãos e curiosos que queiram examinar argumentos sobre a existência de Deus, com tempo pra pensar neles.", "temas": ["Fé cristã", "Pra ler com calma"], "genero": "Teologia"},
   {"titulo": "O Conto da Aia", "autor": "Margaret Atwood", "nota": 4.5, "capa": "imagens/capa-o-conto-da-aia.jpg", "porque": "Uma distopia que dá medo sem parecer distante: mostra como direitos que a gente toma como garantidos podem ser desmontados aos poucos, quando ideias perigosas ganham proporção, se utilizando da distorção de algo originalmente bom, como a fé.", "praQuem": "Quem procura uma distopia tensa sobre poder e direitos das mulheres.", "temas": ["Distopia e ficção científica", "Clássicos", "Com tensão"], "genero": "Ficção científica"},
-  {"titulo": "Duna", "autor": "Frank Herbert", "nota": 4.5, "capa": "imagens/capa-duna.jpg", "porque": "", "praQuem": "Quem quer mergulhar numa ficção científica com intriga política e num mundo cheio de regras próprias.", "temas": ["Distopia e ficção científica", "Clássicos", "Pra ler com calma"], "genero": "Ficção científica"},
+  {"titulo": "Duna", "autor": "Frank Herbert", "nota": 4.5, "capa": "imagens/capa-duna.jpg", "porque": "Pela riqueza do universo que Frank Herbert construiu: mesmo num cenário fictício, poder, recursos naturais e religião parecem muito reais. Levanta reflexões que continuam pós-leitura.", "praQuem": "Quem quer mergulhar numa ficção científica com intriga política e num mundo cheio de regras próprias.", "temas": ["Distopia e ficção científica", "Clássicos", "Pra ler com calma"], "genero": "Ficção científica"},
   {"titulo": "As Intermitências da Morte", "autor": "José Saramago", "nota": 4.5, "capa": "imagens/capa-as-intermitencias-da-morte.jpg", "porque": "Num país onde ninguém mais morre, até o governo e as funerárias precisam se reinventar. O que eu mais gostei foi ver Saramago levar essa ideia absurda a sério até nas consequências mais práticas.", "praQuem": "Quem gosta de ficção que faz pensar sobre como a sociedade funciona e sobre o lugar da morte na nossa vida.", "temas": ["Sociedade e história", "Histórias humanas"], "genero": "Ficção literária"},
   {"titulo": "Guia Prático do Eneagrama", "autor": "Beatrice Chestnut e Urânio Paes", "nota": 4.5, "capa": "imagens/capa-guia-pratico-do-eneagrama.jpg", "porque": "O guia apresenta os nove tipos do eneagrama e explica as motivações, os pontos fortes e as dificuldades que o modelo associa a cada um. Gostei de usar a leitura pra pensar no meu jeito de ser e no das pessoas à minha volta.", "praQuem": "Quem tem curiosidade sobre personalidade e gosta de observar o próprio jeito de reagir e conviver.", "temas": ["Comportamento e autoconhecimento", "Pra usar na vida e no trabalho"], "genero": "Métodos e estratégias"},
   {"titulo": "O Deus que Destrói Sonhos", "autor": "Rodrigo Bibo", "nota": 4.5, "capa": "imagens/capa-o-deus-que-destroi-sonhos.jpg", "porque": "É uma leitura curta e acessível que confronta a ideia de que, se eu obedeço, Deus me deve alguma coisa. Gostei de como o livro tira o foco da recompensa e põe a pergunta em quem Deus é.", "praQuem": "Cristãos que querem conhecer melhor quem Deus é e aprofundar a fé, em vez de tratar a relação com Ele como obediência em troca de recompensa.", "temas": ["Fé cristã"], "genero": "Teologia"},
@@ -47,21 +47,33 @@ const LIVROS = [
 // No cartão aparecem até 3; se o livro tiver mais, sorteia 3 a cada rodada.
 // Frases que se repetem em 2 livros ou mais viram "Livros pela vibe" na cartela.
 const RATO = 'Achei muito intelectual';  // esse tem arte própria (o ratinho)
+// selos com arte própria (foto + frase), no lugar do adesivo desenhado
+const ARTE = {
+  [RATO]: 'selo-rato.webp', 'Vou ter que reler': 'selo-reler.webp',
+  'Depressão à vista': 'selo-depressao.webp', 'Vai te converter, terra seca': 'selo-terra-seca.webp',
+  'Eu nunca fiz isso': 'selo-nunca-fiz.webp', 'Nunca seja como essa pessoa, filho': 'selo-nunca-seja.webp',
+  'Não perturbe. Já sou perturbado o suficiente': 'selo-perturbado.webp', 'Você é uma máquina de vencer': 'selo-maquina.webp',
+  'Um misto de revolta e tristeza': 'selo-misto.webp', 'Tô bem': 'selo-to-bem.webp', 'Absolute terror psicológico': 'selo-terror.webp',
+  'Menino com crucifixo': 'selo-crucifixo.webp', 'Trágico': 'selo-tragico.webp', 'Tudo é importante': 'selo-tudo-importante.webp',
+  'Homem chorando': 'selo-choro.webp', 'Livro mordido': 'selo-livro-mordido.webp',  // selos só com imagem
+  'Quem é esse mesmo?': 'selo-quem-e-esse.webp'
+};
 const ADESIVOS = {
+  'Drácula': ['Menino com crucifixo', 'Valamedeus'],  // selo só com imagem, sem frase escrita
   'A Arte e a Bíblia': ['Vai te converter, terra seca', 'Não sufoque o artista'],
   'A Arte da Guerra': ['A gente vai pegar ele', 'Estratégia, do grego, estrategie'],
   'A Cabeça do Santo': ['Brazuquinha', 'Não perturbe. Já sou perturbado o suficiente'],
-  'A Cor que Caiu do Espaço': ['Socorro, mas continua'],
+  'A Cor que Caiu do Espaço': ['Socorro, mas continua', 'Absolute terror psicológico'],
   'A Desumanização': ['Amei e odiei, nessa ordem e ao mesmo tempo'],
   'A Estrada': ['Depressão à vista', 'Choro livre para todos os públicos', 'Tô bem'],
-  'As Intermitências da Morte': ['Talvez a morte não tenha cara feia', 'Se não tem problema, a gente arruma'],
+  'As Intermitências da Morte': ['Talvez a morte não tenha cara feia', 'Trágico'],
   'Até que Nada Mais Importe': ['Faltou me bater', 'Vai te converter, terra seca'],
   'Blade Runner': ['Odiava o filme, perdão'],
-  'Capitães da Areia': ['Um misto de revolta e tristeza'],
+  'Capitães da Areia': ['Um misto de revolta e tristeza', 'Homem chorando'],
   'Conversas sobre Política': ['Rubem, o professor que eu queria'],
-  'Diário do Subsolo': ['Marrapais', 'Nunca seja como essa pessoa, filho', 'Nem eu explico', 'Eu nunca fiz isso', '???'],
-  'Dieta da Poesia': ['Gostosinho'],
-  'E Eu Não Sou uma Mulher?': ['Depressão à vista', 'Choro livre para todos os públicos', 'Que mulher!'],
+  'Diário do Subsolo': ['Marrapais', 'Nunca seja como essa pessoa, filho', 'Eu nunca fiz isso', '???'],
+  'Dieta da Poesia': ['Gostosinho', 'Livro mordido'],
+  'E Eu Não Sou uma Mulher?': ['Depressão à vista', 'Choro livre para todos os públicos', 'E que mulher!'],
   'E Não Sobrou Nenhum': ['Quem é esse mesmo?', 'Enfim, a hipocrisia'],
   'Em Guarda': ['Li com o Google aberto', 'Vou ter que reler', RATO],
   'Eu que Nunca Conheci os Homens': ['Mas porque????', 'Só mais um capítulo'],
@@ -72,7 +84,7 @@ const ADESIVOS = {
   'O Deus que Destrói Sonhos': ['É verdade esse bilete'],
   'Sapiens': ['Discordei com carinho', 'Tampinha de Fallout fez todo sentido', RATO],
   'Sociedade do Cansaço': ['Li com o Google aberto', RATO],
-  'Storytelling com Dados': ['Morte aos gráficos de pizza?'],
+  'Storytelling com Dados': ['Morte aos gráficos de pizza?', 'Tudo é importante'],
   'Vamos Comprar um Poeta': ['100% de aprovação'],
   'Duna': ['Tive que ler pra entender o filme']
 };
@@ -80,9 +92,13 @@ const ADESIVOS = {
 const CORES = [['#C6F432', '#171719'], ['#1A2FA0', '#F2F2F0'], ['#D4112E', '#F2F2F0'], ['#CBA6F7', '#171719'], ['#F26122', '#171719'], ['#171719', '#C6F432'], ['#7DEBDD', '#171719'], ['#F76BAE', '#171719']];
 const hash = t => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 function visual(t) {
-  if (t === RATO) return { f: 'img', t };
+  if (ARTE[t]) return { f: 'img', t };
+  if (t === 'Li com o Google aberto') return { f: 'busca', t };
+  if (t === 'Me irritou daqui') return { f: 'tipo', t, fg: '#D4112E' };  // só as letras, recortadas
   const h = hash(t), [bg, fg] = CORES[h % CORES.length], n = t.length;
-  const f = n <= 12 ? ['estrela', 'oval'][h % 2] : n <= 24 ? ['circulo', 'etiqueta', 'oval'][h % 3] : ['etiqueta', 'oval'][h % 2];
+  // estrela só cabe palavras curtas (até 7 letras); palavra longa vai para o oval, que cresce com o texto
+  const longa = Math.max(...t.split(/\s+/).map(p => p.length)) > 7;
+  const f = n <= 12 ? (longa ? 'oval' : ['estrela', 'oval'][h % 2]) : n <= 24 ? ['circulo', 'etiqueta', 'oval'][h % 3] : ['etiqueta', 'oval'][h % 2];
   return { f, t, bg, fg };
 }
 let nArco = 0;
@@ -91,7 +107,9 @@ function adesivoHTML(t) {
   let miolo;
   if (a.f === 'circulo') { const id = 'rl-arco' + (++nArco);
     miolo = `<div class="c"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="${id}" d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"/></defs><text><textPath href="#${id}" textLength="205" lengthAdjust="spacingAndGlyphs">${esc(t)} ★ </textPath></text><path class="estrelinha" d="M50 38l3.5 8.5 9 .6-7 5.8 2.3 8.8L50 56.8l-7.8 4.9 2.3-8.8-7-5.8 9-.6z"/></svg></div>`; }
-  else if (a.f === 'img') miolo = `<img src="imagens/selo-rato.webp" alt="">`;
+  else if (a.f === 'tipo') miolo = `<div class="c">${esc(t).replace(' daqui', '<br>daqui')}</div>`;
+  else if (a.f === 'busca') miolo = `<div class="c"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg><span>${esc(t)}</span><i class="cursor"></i></div>`;
+  else if (a.f === 'img') miolo = `<img src="imagens/${ARTE[t]}" alt="">`;
   else miolo = `<div class="c">${esc(t)}</div>`;
   return `<span class="ad ad-${a.f}" role="img" aria-label="Selo: ${esc(t)}" style="--bg:${a.bg || '#fff'};--fg:${a.fg || '#171719'}">${miolo}</span>`;
 }
@@ -152,7 +170,7 @@ function mostra(l) {
     `<p class="rl-porque${l.porque ? '' : ' prov'}">${l.porque ? esc(l.porque) : 'Aqui entra o meu porquê, em uma ou duas frases. (provisório)'}</p>` +
     (l.praQuem ? `<p class="rl-praquem"><b>Pra quem</b>${esc(l.praQuem)}</p>` : '') + `</div>` +
     `<div class="rl-pe">${ads.length ? `<div class="ad-camada">${ads.map(adesivoHTML).join('')}</div>` : ''}` +
-    `<button type="button" class="rl-adesivo">Quer mais livros pela vibe? <u>Clica aqui</u></button></div></div>`;
+    `<button type="button" class="rl-adesivo"><span>Quer mais livros pela vibe?</span><b>Clica aqui ↗</b></button></div></div>`;
   const cartao = rec.firstChild;
   cartao.querySelectorAll('.ad').forEach((el, i) => { const L = LUGAR[i];
     el.style.setProperty('--r', L.rot + 'deg'); el.style.setProperty('--k', L.k); el.style.top = L.dy + 'px'; el.style.zIndex = 3 - i; });
