@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /**
  * Planilha da retrospectiva 2026: mural de recomendações e votação dos audiobooks.
  * Cole este código no Apps Script da planilha (Extensões > Apps Script) e publique como app da web.
