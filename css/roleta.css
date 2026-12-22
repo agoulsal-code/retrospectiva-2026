@@ -117,8 +117,8 @@
 @media(prefers-reduced-motion:reduce){.ad-busca .cursor{animation:none}}
 
 /* selo tipográfico: só as letras, com o contorno branco de adesivo */
-.ad-tipo{width:max-content;max-width:calc(var(--w)*1.8*var(--k,1))}
-.ad-tipo .c{color:var(--fg);font:800 calc(var(--w)*.21)/.86 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;letter-spacing:-.03em;text-align:left;padding:2px 4px;transform:rotate(-4deg)}
+.ad-tipo{width:max-content}
+.ad-tipo .c{white-space:nowrap;color:var(--fg);font:800 calc(var(--w)*.21)/.86 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;letter-spacing:-.03em;text-align:left;padding:2px 4px;transform:rotate(-4deg)}
 /* botão da cartela com cara de adesivo */
 #roleta .rl-adesivo{display:flex;flex-direction:column;gap:2px;padding:9px 14px 10px;border-radius:10px;outline:0;background:var(--lima,#C6F432);color:var(--carvao,#171719);
   filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)}

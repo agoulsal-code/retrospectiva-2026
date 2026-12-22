@@ -56,45 +56,51 @@ const ARTE = {
   'Um misto de revolta e tristeza': 'selo-misto.webp', 'Tô bem': 'selo-to-bem.webp', 'Absolute terror psicológico': 'selo-terror.webp',
   'Menino com crucifixo': 'selo-crucifixo.webp', 'Trágico': 'selo-tragico.webp', 'Tudo é importante': 'selo-tudo-importante.webp',
   'Homem chorando': 'selo-choro.webp', 'Livro mordido': 'selo-livro-mordido.webp',  // selos só com imagem
-  'Quem é esse mesmo?': 'selo-quem-e-esse.webp'
+  'Quem é esse mesmo?': 'selo-quem-e-esse.webp', 'Essa é a pele de um assassino, Bella': 'selo-pele-assassino.webp',
+  'Teoria da conspiração': 'selo-conspiracao.webp',  // selo só com imagem
+  'Tamo aí na relatividade': 'selo-relatividade-2.webp', 'O terror do INSS tá confirmado': 'selo-inss.webp',
+  'Encantada': 'selo-encantado.webp', 'Cinco estrelas': 'selo-cinco-estrelas.webp', 'Androide cansado': 'selo-androide.webp'  // selos só com imagem
 };
 const ADESIVOS = {
-  'Drácula': ['Menino com crucifixo', 'Valamedeus'],  // selo só com imagem, sem frase escrita
-  'A Arte e a Bíblia': ['Vai te converter, terra seca', 'Não sufoque o artista'],
-  'A Arte da Guerra': ['A gente vai pegar ele', 'Estratégia, do grego, estrategie'],
+  'A Arte da Guerra': ['Tudo friamente calculado'],
+  'A Coragem de Envelhecer': ['Tamo aí na relatividade', 'Faz o favor fia', 'O terror do INSS tá confirmado'],
+  'Drácula': ['Menino com crucifixo', 'Valamedeus', 'Essa é a pele de um assassino, Bella'],  // selo só com imagem, sem frase escrita
+  'A Arte e a Bíblia': ['Vai te converter, terra seca', 'Não sufoque o artista', 'Encantada'],
   'A Cabeça do Santo': ['Brazuquinha', 'Não perturbe. Já sou perturbado o suficiente'],
-  'A Cor que Caiu do Espaço': ['Socorro, mas continua', 'Absolute terror psicológico'],
-  'A Desumanização': ['Amei e odiei, nessa ordem e ao mesmo tempo'],
+  'A Cor que Caiu do Espaço': ['Socorro, mas continua', 'Absolute terror psicológico', 'Teoria da conspiração'],
+  'A Desumanização': ['Amei e odiei, nessa ordem e ao mesmo tempo', 'Depressão à vista', 'Um misto de revolta e tristeza'],
   'A Estrada': ['Depressão à vista', 'Choro livre para todos os públicos', 'Tô bem'],
   'As Intermitências da Morte': ['Talvez a morte não tenha cara feia', 'Trágico'],
   'Até que Nada Mais Importe': ['Faltou me bater', 'Vai te converter, terra seca'],
-  'Blade Runner': ['Odiava o filme, perdão'],
+  'Blade Runner': ['Odiava o filme, perdão', 'Androide cansado'],
   'Capitães da Areia': ['Um misto de revolta e tristeza', 'Homem chorando'],
-  'Conversas sobre Política': ['Rubem, o professor que eu queria'],
+  'Conversas sobre Política': ['Rubem, o professor que eu queria', 'Encantada'],
   'Diário do Subsolo': ['Marrapais', 'Nunca seja como essa pessoa, filho', 'Eu nunca fiz isso', '???'],
   'Dieta da Poesia': ['Gostosinho', 'Livro mordido'],
   'E Eu Não Sou uma Mulher?': ['Depressão à vista', 'Choro livre para todos os públicos', 'E que mulher!'],
-  'E Não Sobrou Nenhum': ['Quem é esse mesmo?', 'Enfim, a hipocrisia'],
+  'E Não Sobrou Nenhum': ['Quem é esse mesmo?', 'Enfim, a hipocrisia', 'Teoria da conspiração'],
   'Em Guarda': ['Li com o Google aberto', 'Vou ter que reler', RATO],
-  'Eu que Nunca Conheci os Homens': ['Mas porque????', 'Só mais um capítulo'],
+  'Eu que Nunca Conheci os Homens': ['Mas porque????', 'Só mais um capítulo', 'Depressão à vista', 'Cinco estrelas'],
   'Guia Prático do Eneagrama': ['Diagnostiquei a família toda', 'Você é uma máquina de vencer'],
-  'O Animal Social': ['Essa gente inventa cada coisa', 'Eu nunca fiz isso'],
+  'O Animal Social': ['Essa gente inventa cada coisa', 'Eu nunca fiz isso', 'Cinco estrelas'],
   'O Conto da Aia': ['Depressão à vista', 'Me irritou daqui'],
-  'O Deus Pródigo': ['Faltou me bater'],
-  'O Deus que Destrói Sonhos': ['É verdade esse bilete'],
-  'Sapiens': ['Discordei com carinho', 'Tampinha de Fallout fez todo sentido', RATO],
+  'O Deus Pródigo': ['Faltou me bater', 'Vai te converter, terra seca'],
+  'O Deus que Destrói Sonhos': ['É verdade esse bilete', 'Vai te converter, terra seca'],
+  'Sapiens': ['Tampinha de Fallout fez todo sentido', RATO],
   'Sociedade do Cansaço': ['Li com o Google aberto', RATO],
   'Storytelling com Dados': ['Morte aos gráficos de pizza?', 'Tudo é importante'],
-  'Vamos Comprar um Poeta': ['100% de aprovação'],
-  'Duna': ['Tive que ler pra entender o filme']
+  'Vamos Comprar um Poeta': ['100% de aprovação', 'Encantada', 'Cinco estrelas'],
+  'Duna': ['Tive que ler pra entender o filme', 'Quem é esse mesmo?']
 };
 // a cara de cada frase (forma e cor) sai da própria frase, então ela é igual no cartão e na cartela
+// selos só de letras: cor e onde quebra a linha
+const TIPO = { 'Me irritou daqui': ['#D4112E', ['Me irritou', 'daqui']], 'Faz o favor fia': ['#1A2FA0', ['Faz o', 'favor', 'fia']], 'Mas porque????': ['#F26122', ['Mas', 'porque????']], 'E que mulher!': ['#1A2FA0', ['E que', 'mulher!']], 'Tudo friamente calculado': ['#171719', ['Tudo', 'friamente', 'calculado']] };
 const CORES = [['#C6F432', '#171719'], ['#1A2FA0', '#F2F2F0'], ['#D4112E', '#F2F2F0'], ['#CBA6F7', '#171719'], ['#F26122', '#171719'], ['#171719', '#C6F432'], ['#7DEBDD', '#171719'], ['#F76BAE', '#171719']];
 const hash = t => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 function visual(t) {
   if (ARTE[t]) return { f: 'img', t };
   if (t === 'Li com o Google aberto') return { f: 'busca', t };
-  if (t === 'Me irritou daqui') return { f: 'tipo', t, fg: '#D4112E' };  // só as letras, recortadas
+  if (TIPO[t]) return { f: 'tipo', t, fg: TIPO[t][0] };  // só as letras, recortadas
   const h = hash(t), [bg, fg] = CORES[h % CORES.length], n = t.length;
   // estrela só cabe palavras curtas (até 7 letras); palavra longa vai para o oval, que cresce com o texto
   const longa = Math.max(...t.split(/\s+/).map(p => p.length)) > 7;
@@ -107,7 +113,7 @@ function adesivoHTML(t) {
   let miolo;
   if (a.f === 'circulo') { const id = 'rl-arco' + (++nArco);
     miolo = `<div class="c"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="${id}" d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"/></defs><text><textPath href="#${id}" textLength="205" lengthAdjust="spacingAndGlyphs">${esc(t)} ★ </textPath></text><path class="estrelinha" d="M50 38l3.5 8.5 9 .6-7 5.8 2.3 8.8L50 56.8l-7.8 4.9 2.3-8.8-7-5.8 9-.6z"/></svg></div>`; }
-  else if (a.f === 'tipo') miolo = `<div class="c">${esc(t).replace(' daqui', '<br>daqui')}</div>`;
+  else if (a.f === 'tipo') miolo = `<div class="c">${TIPO[t][1].map(esc).join('<br>')}</div>`;
   else if (a.f === 'busca') miolo = `<div class="c"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg><span>${esc(t)}</span><i class="cursor"></i></div>`;
   else if (a.f === 'img') miolo = `<img src="imagens/${ARTE[t]}" alt="">`;
   else miolo = `<div class="c">${esc(t)}</div>`;
