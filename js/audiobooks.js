@@ -10,7 +10,7 @@ const RESPOSTA = {
   nao: 'Respeito, mas discordo. Pra mim, conta. E conta muito.'
 };
 const COMPARACOES = ['5 dias e meio', '179 episódios de série', '67 filmes', '8.083 minutos'];
-const MIN_VOTOS = 10;               // o placar só aparece a partir daqui
+const MIN_VOTOS = 1;                // o placar aparece desde o primeiro voto (pedido dela, 21/12)
 const EXEMPLO = { conta: 31, nao: 12 }; // só enquanto a planilha não estiver ligada
 const MS_POR_PALAVRA = 260;
 const ATRASO_SELO = 600;            // quanto tempo depois de o player aparecer na tela o selo da faxina entra (ms)
@@ -64,7 +64,7 @@ function placar() {
   s.textContent = `${ps}% conta`; n.textContent = `${pn}% não`;
   s.style.flexBasis = '50%'; n.style.flexBasis = '50%';
   requestAnimationFrame(() => requestAnimationFrame(() => { s.style.flexBasis = ps + '%'; n.style.flexBasis = pn + '%'; }));
-  $('.au-total').textContent = `${total} votos`;
+  $('.au-total').textContent = total === 1 ? '1 voto' : `${total} votos`;
 }
 async function envia(v, antes) {
   if (!URL_PLANILHA) return;
