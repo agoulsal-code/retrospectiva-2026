@@ -68,13 +68,24 @@ function placar() {
   requestAnimationFrame(() => requestAnimationFrame(() => { s.style.flexBasis = ps + '%'; n.style.flexBasis = pn + '%'; }));
   $('.au-total').textContent = total === 1 ? '1 voto' : `${total} votos`;
 }
+// cada clique ganha um número: só a resposta do clique mais recente mexe no placar,
+// e a leitura inicial da planilha não apaga um voto que já foi dado nesta visita (22/12)
+let ultimo = 0;
 async function envia(v, antes) {
   if (!URL_PLANILHA) return;
+  const eu = ++ultimo;
   try {
     const r = await fetch(URL_PLANILHA, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tipo: 'voto', v, antes }) });
     const j = await r.json();
-    if (j.ok && j.votos) { votos = j.votos; placar(); }
+    if (eu === ultimo && j.ok && j.votos) { votos = j.votos; placar(); return; }
   } catch (e) {}
+  // sem resposta confiável: mantém a conta local e confere a planilha de novo daqui a pouco
+  if (eu === ultimo) setTimeout(() => { if (eu === ultimo) le(eu); }, 2500);
+}
+function le(eu) {
+  return fetch(URL_PLANILHA, { cache: 'no-store' }).then(r => r.json()).then(j => {
+    if (j.votos && eu === ultimo) { votos = j.votos; if (meu) placar(); }
+  }).catch(() => {});
 }
 let antes = null;
 $('.au-botoes').addEventListener('click', e => {
@@ -89,7 +100,7 @@ $('.au-mudar').addEventListener('click', () => {
   area.querySelector('.au-botoes button').focus();
 });
 if (meu) { area.classList.add('votou'); placar(); abrePlayer(false); } // quem já votou antes vê o player direto
-if (URL_PLANILHA) fetch(URL_PLANILHA, { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.votos) { votos = j.votos; if (meu) placar(); } }).catch(() => {});
+if (URL_PLANILHA) le(0);  // se a pessoa votar antes de a planilha responder, essa leitura é ignorada
 
 /* ---- player ---- */
 const leg = $('.au-leg'), play = $('.au-play'), prog = $('.au-progresso i');

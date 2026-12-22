@@ -114,3 +114,14 @@
   .leque-fn{opacity:1;transition:none}
 }
 .livro-leque__dica::after{content:""!important}
+/* 22/12: rótulo em duas partes. No computador fica numa linha só ("Ficção · 19 livros", "Não ficção · 14 livros →");
+   no celular, as duas colunas quebram igual ("← Ficção" / "19 livros" e "Não ficção →" / "14 livros"), e o 58% e o 42% ficam alinhados */
+.leque-fn__qtd::before{content:" · "}
+.leque-fn>div+div .leque-fn__rot{display:flex;justify-content:flex-end;gap:.35em}
+.leque-fn>div+div .leque-fn__rot i{order:3}
+.leque-fn>div+div .leque-fn__qtd::before{content:"· "}
+@media(max-width:700px){
+  .leque-fn__qtd{display:block}
+  .leque-fn__qtd::before,.leque-fn>div+div .leque-fn__qtd::before{content:none}
+  .leque-fn>div+div .leque-fn__rot{display:block}
+}
