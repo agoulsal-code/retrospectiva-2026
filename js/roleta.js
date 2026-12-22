@@ -18,7 +18,7 @@ const LIVROS = [
   {"titulo": "E Não Sobrou Nenhum", "autor": "Agatha Christie", "nota": 4.0, "capa": "imagens/capa-08.jpg", "porque": "Demorei a me entender com tantos personagens, mas depois quis descobrir quem estava por trás de tudo. O que mais me interessou foi a fragilidade e hipocrisia da justiça humana na história.", "praQuem": "Quem gosta de mistério em lugar isolado, de desconfiar de todo mundo e de juntar pistas.", "temas": ["Mistério e terror", "Clássicos", "Com tensão"], "genero": "Terror e mistério"},
   {"titulo": "A Cabeça do Santo", "autor": "Socorro Acioli", "nota": 4.5, "capa": "imagens/capa-09.webp", "porque": "Ri com um realismo mágico em que eu pescava as referências e as piadas. O final não me convenceu, mas o caminho até lá valeu a leitura.", "praQuem": "Quem quer uma história brasileira leve, divertida e com uma boa dose de absurdo.", "temas": ["Histórias humanas", "Pra rir", "Leve ou curtinho"], "genero": "Ficção literária"},
   {"titulo": "Diário do Subsolo", "autor": "Fiódor Dostoiévski", "nota": 4.0, "capa": "imagens/capa-diario-do-subsolo.jpg", "porque": "A princípio, o protagonista só me deu raiva. Dias depois, achei genial o jeito como ele defende uma coisa, faz outra e continua sendo incapaz de se perceber e agir coerentemente com o que pensa.", "praQuem": "Quem gosta de ficção psicológica e tem paciência pra um narrador difícil de aguentar.", "temas": ["Clássicos", "Histórias humanas", "Pra ler com calma"], "genero": "Ficção literária"},
-  {"titulo": "Em Guarda", "autor": "William Lane Craig", "nota": 5.0, "capa": "imagens/capa-07.jpg", "porque": "Me ajudou a pensar nas razões da minha fé. É livro de estudar, voltar e, no meu caso, ler com o Google aberto.", "praQuem": "Cristãos e curiosos que queiram examinar argumentos sobre a existência de Deus, com tempo pra pensar neles.", "temas": ["Fé cristã", "Pra ler com calma"], "genero": "Teologia"},
+  {"titulo": "Em Guarda", "autor": "William Lane Craig", "nota": 5.0, "capa": "imagens/capa-07.jpg", "porque": "Me apresentou à apologética cristã e me ajudou a pensar sobre os fundamentos racionais da minha fé. Gosto de como o autor reúne argumentos filosóficos e científicos para tratar de questões tão profundas como a existência de Deus. É um livro daqueles de ler, pensar e voltar muitas vezes.", "praQuem": "Cristãos e curiosos que queiram examinar argumentos sobre a existência de Deus, com tempo pra pensar neles.", "temas": ["Fé cristã", "Pra ler com calma"], "genero": "Teologia"},
   {"titulo": "O Conto da Aia", "autor": "Margaret Atwood", "nota": 4.5, "capa": "imagens/capa-o-conto-da-aia.jpg", "porque": "Uma distopia que dá medo sem parecer distante: mostra como direitos que a gente toma como garantidos podem ser desmontados aos poucos, quando ideias perigosas ganham proporção, se utilizando da distorção de algo originalmente bom, como a fé.", "praQuem": "Quem procura uma distopia tensa sobre poder e direitos das mulheres.", "temas": ["Distopia e ficção científica", "Clássicos", "Com tensão"], "genero": "Ficção científica"},
   {"titulo": "Duna", "autor": "Frank Herbert", "nota": 4.5, "capa": "imagens/capa-duna.jpg", "porque": "Pela riqueza do universo que Frank Herbert construiu: mesmo num cenário fictício, poder, recursos naturais e religião parecem muito reais. Levanta reflexões que continuam pós-leitura.", "praQuem": "Quem quer mergulhar numa ficção científica com intriga política e num mundo cheio de regras próprias.", "temas": ["Distopia e ficção científica", "Clássicos", "Pra ler com calma"], "genero": "Ficção científica"},
   {"titulo": "As Intermitências da Morte", "autor": "José Saramago", "nota": 4.5, "capa": "imagens/capa-as-intermitencias-da-morte.jpg", "porque": "Num país onde ninguém mais morre, até o governo e as funerárias precisam se reinventar. O que eu mais gostei foi ver Saramago levar essa ideia absurda a sério até nas consequências mais práticas.", "praQuem": "Quem gosta de ficção que faz pensar sobre como a sociedade funciona e sobre o lugar da morte na nossa vida.", "temas": ["Sociedade e história", "Histórias humanas"], "genero": "Ficção literária"},
@@ -59,10 +59,10 @@ const ARTE = {
   'Quem é esse mesmo?': 'selo-quem-e-esse.webp', 'Essa é a pele de um assassino, Bella': 'selo-pele-assassino.webp',
   'Teoria da conspiração': 'selo-conspiracao.webp',  // selo só com imagem
   'Tamo aí na relatividade': 'selo-relatividade-2.webp', 'O terror do INSS tá confirmado': 'selo-inss.webp',
-  'Encantada': 'selo-encantado.webp', 'Cinco estrelas': 'selo-cinco-estrelas.webp', 'Androide cansado': 'selo-androide.webp'  // selos só com imagem
+  'Encantada': 'selo-encantado.webp', 'Cinco estrelas': 'selo-cinco-estrelas.webp', 'Androide cansado': 'selo-androide.webp', 'A guerra nunca muda': 'selo-guerra.webp'  // selos só com imagem
 };
 const ADESIVOS = {
-  'A Arte da Guerra': ['Tudo friamente calculado'],
+  'A Arte da Guerra': ['Tudo friamente calculado', 'A guerra nunca muda'],
   'A Coragem de Envelhecer': ['Tamo aí na relatividade', 'Faz o favor fia', 'O terror do INSS tá confirmado'],
   'Drácula': ['Menino com crucifixo', 'Valamedeus', 'Essa é a pele de um assassino, Bella'],  // selo só com imagem, sem frase escrita
   'A Arte e a Bíblia': ['Vai te converter, terra seca', 'Não sufoque o artista', 'Encantada'],
@@ -97,11 +97,13 @@ const ADESIVOS = {
 const TIPO = { 'Me irritou daqui': ['#D4112E', ['Me irritou', 'daqui']], 'Faz o favor fia': ['#1A2FA0', ['Faz o', 'favor', 'fia']], 'Mas porque????': ['#F26122', ['Mas', 'porque????']], 'E que mulher!': ['#1A2FA0', ['E que', 'mulher!']], 'Tudo friamente calculado': ['#171719', ['Tudo', 'friamente', 'calculado']] };
 const CORES = [['#C6F432', '#171719'], ['#1A2FA0', '#F2F2F0'], ['#D4112E', '#F2F2F0'], ['#CBA6F7', '#171719'], ['#F26122', '#171719'], ['#171719', '#C6F432'], ['#7DEBDD', '#171719'], ['#F76BAE', '#171719']];
 const hash = t => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const COR = { 'Valamedeus': ['#D4112E', '#F2F2F0'] };
 function visual(t) {
   if (ARTE[t]) return { f: 'img', t };
   if (t === 'Li com o Google aberto') return { f: 'busca', t };
   if (TIPO[t]) return { f: 'tipo', t, fg: TIPO[t][0] };  // só as letras, recortadas
-  const h = hash(t), [bg, fg] = CORES[h % CORES.length], n = t.length;
+  let h = hash(t), [bg, fg] = CORES[h % CORES.length], n = t.length;
+  if (COR[t]) [bg, fg] = COR[t];  // cor escolhida por ela
   // estrela só cabe palavras curtas (até 7 letras); palavra longa vai para o oval, que cresce com o texto
   const longa = Math.max(...t.split(/\s+/).map(p => p.length)) > 7;
   const f = n <= 12 ? (longa ? 'oval' : ['estrela', 'oval'][h % 2]) : n <= 24 ? ['circulo', 'etiqueta', 'oval'][h % 3] : ['etiqueta', 'oval'][h % 2];
