@@ -9,12 +9,12 @@
   // ordem: as fatias de ficção primeiro (lado esquerdo do leque), depois as de não ficção (lado direito).
   // Gêneros principais do registro consolidado (Leituras_2026_consolidado.md). A nota 58% x 42% fica no index.html.
   const DADOS = [
-    { rotulo: 'Ficção literária', pct: 10, cor: '#FCA47E', imagem: 'imagens/generos/ficcao_literaria.webp?v=20261214-2', foco: [.35, .38], zoom: 1 }, // Desumanização, Capitães da Areia, Diário do Subsolo, A Cabeça do Santo, Um Sopro de Vida, O Nariz, Vamos Comprar um Poeta, Dieta da Poesia, A Estrada, As Intermitências da Morte
+    { rotulo: 'Ficção literária', pct: 10, cor: '#FCA47E', imagem: 'imagens/generos/ficcao_cafe.webp?v=20261222-1', foco: [.52, .38], zoom: 1.6 }, // Desumanização, Capitães da Areia, Diário do Subsolo, A Cabeça do Santo, Um Sopro de Vida, O Nariz, Vamos Comprar um Poeta, Dieta da Poesia, A Estrada, As Intermitências da Morte
     { rotulo: 'Terror, fantasia e mistério', pct: 5, cor: '#7DEBDD', imagem: 'imagens/generos/terror_misterio_fantasia.webp?v=20261214-2', foco: [.32, .44], zoom: 1.5 }, // A Cor que Caiu do Espaço, Drácula, A Lâmina Mais Cortante, Fausto, E Não Sobrou Nenhum
     { rotulo: 'Ficção científica', pct: 4, cor: '#91A1F8', imagem: 'imagens/generos/distopia.webp?v=20261214-2' }, // O Conto da Aia, Blade Runner, Eu que Nunca Conheci os Homens, Duna
-    { rotulo: 'Humanidades', pct: 6, cor: '#FA8092', imagem: 'imagens/generos/sociedade.webp?v=20261214-2', foco: [.6, .45], zoom: 1.4 }, // Sapiens, E Eu Não Sou uma Mulher?, Conversas sobre Política, Sociedade do Cansaço, O Animal Social, A Coragem de Envelhecer
+    { rotulo: 'Humanidades', pct: 6, cor: '#FA8092', imagem: 'imagens/generos/humanidades_filosofos.webp?v=20261222-1', foco: [.67, .21], zoom: 1.7 }, // Sapiens, E Eu Não Sou uma Mulher?, Conversas sobre Política, Sociedade do Cansaço, O Animal Social, A Coragem de Envelhecer
     { rotulo: 'Teologia', pct: 5, cor: '#C6F432', imagem: 'imagens/generos/fe_crista.webp?v=20261214-2' }, // A Arte e a Bíblia, Em Guarda, Até que Nada Mais Importe, O Deus Pródigo, O Deus que Destrói Sonhos
-    { rotulo: 'Métodos e estratégias', pct: 3, cor: '#CBA6F7', imagem: 'imagens/generos/comportamento_carreira.webp?v=20261214-2', foco: [.42, .72], zoom: 1.6 }, // Guia Prático do Eneagrama, Storytelling com Dados, A Arte da Guerra
+    { rotulo: 'Métodos e estratégias', pct: 3, cor: '#CBA6F7', imagem: 'imagens/generos/metodos_xadrez_b.webp?v=2', foco: [.45, .8], zoom: 1.3 }, // Guia Prático do Eneagrama, Storytelling com Dados, A Arte da Guerra
   ];
   const COR_CAPA  = '#171719';
   const COR_PAG   = '#F2F2F0';
