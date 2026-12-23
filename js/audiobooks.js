@@ -55,8 +55,9 @@ function placar() {
   $('.au-resp').textContent = RESPOSTA[meu] || '';
   s.classList.toggle('meu', meu === 'conta'); n.classList.toggle('meu', meu === 'nao');
   if (total < MIN_VOTOS) {
+    // zerado com um voto guardado = a planilha ainda não respondeu (ou foi zerada): não inventa "primeiro voto"
     barra.hidden = true;
-    $('.au-total').textContent = total <= 1 ? 'primeiro voto!' : `${total} votos até agora`;
+    $('.au-total').textContent = meu ? '' : total <= 1 ? 'primeiro voto!' : `${total} votos até agora`;
     return;
   }
   barra.hidden = false;
@@ -84,8 +85,12 @@ async function envia(v, antes) {
 }
 function le(eu) {
   return fetch(URL_PLANILHA, { cache: 'no-store' }).then(r => r.json()).then(j => {
-    if (j.votos && eu === ultimo) { votos = j.votos; if (meu) placar(); }
-  }).catch(() => {});
+    if (!j.votos || eu !== ultimo) return;
+    votos = j.votos;
+    // voto guardado neste aparelho que a planilha não tem mais (ela zerou os votos): volta os botões (22/12)
+    if (eu === 0 && meu && !(votos[meu] > 0)) { meu = null; guarda.salvar(null); area.classList.remove('votou'); placar(); return; }
+    if (meu) { placar(); if (eu === 0) abrePlayer(false); }
+  }).catch(() => { if (eu === 0 && meu === guarda.ler() && meu) abrePlayer(false); });
 }
 let antes = null;
 $('.au-botoes').addEventListener('click', e => {
@@ -99,7 +104,8 @@ $('.au-mudar').addEventListener('click', () => {
   antes = meu; meu = null; area.classList.remove('votou');
   area.querySelector('.au-botoes button').focus();
 });
-if (meu) { area.classList.add('votou'); placar(); abrePlayer(false); } // quem já votou antes vê o player direto
+// quem já votou antes vê o voto e o player direto; com a planilha ligada, o player espera ela confirmar o voto
+if (meu) { area.classList.add('votou'); placar(); if (!URL_PLANILHA) abrePlayer(false); }
 if (URL_PLANILHA) le(0);  // se a pessoa votar antes de a planilha responder, essa leitura é ignorada
 
 /* ---- player ---- */
