@@ -108,13 +108,13 @@
 #roleta .rl-grupo{flex-basis:100%;font:500 11px/1.3 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-top:10px}
 #roleta .rl-grupo:first-child{margin-top:0}
 
-/* "Li com o Google aberto": barrinha de pesquisa */
-.ad-busca{width:max-content;max-width:calc(var(--w)*2.3*var(--k,1))}
-.ad-busca .c{display:flex;align-items:center;gap:calc(var(--w)*.07);padding:calc(var(--w)*.09) calc(var(--w)*.16) calc(var(--w)*.09) calc(var(--w)*.12);border:1.5px solid #D9D9D6;border-radius:999px;background:#fff;color:#171719;font:400 calc(var(--w)*.125)/1.1 'Space Grotesk',Arial,sans-serif;white-space:nowrap}
-.ad-busca .lupa{flex:none;width:calc(var(--w)*.15);height:calc(var(--w)*.15);fill:none;stroke:#6E6E70;stroke-width:2.6;stroke-linecap:round}
-.ad-busca .cursor{flex:none;width:1.5px;height:1.1em;margin-left:-.1em;background:#1A2FA0;animation:rl-pisca 1s steps(1) infinite}
-@keyframes rl-pisca{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.ad-busca .cursor{animation:none}}
+/* "Li com o Google aberto": barra cobalto com lupa, GOOGLE e cursor em lima (parado) */
+.ad-busca{width:max-content}
+.ad-busca .c{display:flex;align-items:center;gap:.47em;padding:.58em .9em .58em .74em;border-radius:999px;background:#1A2FA0;color:#F2F2F0;transform:rotate(-5deg);white-space:nowrap;font-size:calc(var(--w)*.1*var(--k,1))}
+.ad-busca .lupa{flex:none;width:1.1em;height:1.1em;fill:none;stroke:#C6F432;stroke-width:3;stroke-linecap:round}
+.ad-busca span{font:italic 400 1em/1 Fraunces,Georgia,serif}
+.ad-busca em{font:800 .87em/1 Archivo,sans-serif;font-style:normal;font-stretch:125%;text-transform:uppercase;color:#C6F432}
+.ad-busca .cursor{flex:none;width:.16em;height:1.2em;background:#C6F432}
 
 /* selo tipográfico: só as letras, com o contorno branco de adesivo */
 .ad-tipo{width:max-content}

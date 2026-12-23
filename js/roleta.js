@@ -116,16 +116,17 @@ function adesivoHTML(t) {
   if (a.f === 'circulo') { const id = 'rl-arco' + (++nArco);
     miolo = `<div class="c"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="${id}" d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"/></defs><text><textPath href="#${id}" textLength="205" lengthAdjust="spacingAndGlyphs">${esc(t)} ★ </textPath></text><path class="estrelinha" d="M50 38l3.5 8.5 9 .6-7 5.8 2.3 8.8L50 56.8l-7.8 4.9 2.3-8.8-7-5.8 9-.6z"/></svg></div>`; }
   else if (a.f === 'tipo') miolo = `<div class="c">${TIPO[t][1].map(esc).join('<br>')}</div>`;
-  else if (a.f === 'busca') miolo = `<div class="c"><svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg><span>${esc(t)}</span><i class="cursor"></i></div>`;
+  // "Li com o Google aberto": barra parada (cobalto + lima), aprovada por ela em 22/12; sem animação
+  else if (a.f === 'busca') miolo = `<div class="c" aria-hidden="true"><svg class="lupa" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg><span>li com o <em>Google</em> aberto</span><i class="cursor"></i></div>`;
   else if (a.f === 'img') miolo = `<img src="imagens/${ARTE[t]}" alt="">`;
   else miolo = `<div class="c">${esc(t)}</div>`;
   return `<span class="ad ad-${a.f}" role="img" aria-label="Selo: ${esc(t)}" style="--bg:${a.bg || '#fff'};--fg:${a.fg || '#171719'}">${miolo}</span>`;
 }
-// cartela: frases que juntam 2 livros ou mais (só livros que estão na roleta)
+// cartela: TESTE 22/12 com todas as frases (antes: só as que juntam 2 livros ou mais); só livros que estão na roleta
 const VIBES = (() => { const m = new Map();
   Object.entries(ADESIVOS).forEach(([titulo, fr]) => fr.forEach(t => { if (!m.has(t)) m.set(t, []); m.get(t).push(titulo); }));
   return [...m].map(([txt, livros]) => ({ txt, livros: livros.filter(x => LIVROS.some(l => l.titulo === x && l.porque)) }))
-    .filter(v => v.livros.length >= 2).sort((a, b) => b.livros.length - a.livros.length); })();
+    .filter(v => v.livros.length >= 1).sort((a, b) => b.livros.length - a.livros.length); })();
 const LUGAR = [{ rot: -7, k: 1, dy: 0 }, { rot: 6, k: .9, dy: 10 }, { rot: -4, k: .92, dy: -4 }];
 const AJUSTES = { MAX_TEMAS: 3, MIN_CAPAS: 8, VOLTAS: 5, GIRO_MS: 4400, INCLINACAO: 16 };
 
